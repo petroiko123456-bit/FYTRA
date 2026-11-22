@@ -478,12 +478,30 @@ class FytraStepsWidgetProvider : AppWidgetProvider() {
                         // όπως επιβεβαιώθηκε στο log). Είναι ΠΟΛΥ προτιμότερο να δείχνει 0/αρχή μιας νέας μέρας
                         // παρά να μένει κολλημένο δείχνοντας τη ΧΘΕΣΙΝΗ τιμή σαν να είναι σημερινή.
                         if (baselineDayKey.isNotEmpty() && baselineDayKey != todayKey) {
-                            android.util.Log.d("FytraDebug", "hardwareCatchUpCore/oneShotListener: ΝΕΑ ΜΕΡΑ εντοπίστηκε αυτόνομα (baselineDayKey=" + baselineDayKey + " != todayKey=" + todayKey + ") -> reset widget σε 0, νέα βάση raw=" + rawValue)
-                            closedAppPrefs.edit()
-                                .putString(FytraStepCounterPlugin.KEY_DAILY_BASELINE_DAYKEY, todayKey)
-                                .putInt(FytraStepCounterPlugin.KEY_DAILY_BASELINE_STEPS, 0)
-                                .putFloat(FytraStepCounterPlugin.KEY_LAST_RAW_STEP_COUNTER, rawValue)
-                                .apply()
+                            // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG ΑΠΩΛΕΙΑΣ ΒΗΜΑΤΩΝ (22/11, εντοπίστηκε από πραγματικό log
+                            // του χρήστη: "0 βήματα για 3 ολόκληρες μέρες που περπάτησε κανονικά, χωρίς να
+                            // ανοίξει καθόλου την εφαρμογή"): ΕΔΩ, ΠΑΛΙΟΤΕΡΑ, γράφαμε το rawValue ΚΑΤΕΥΘΕΙΑΝ στο
+                            // closedAppPrefs/FytraStepCounterPlugin.KEY_LAST_RAW_STEP_COUNTER (+KEY_DAILY_BASELINE_
+                            // DAYKEY/STEPS) -- το ΙΔΙΟ, ΚΟΙΝΟ σημείο αναφοράς που χρησιμοποιεί ΑΠΟΚΛΕΙΣΤΙΚΑ το
+                            // checkClosedAppSteps() (καλείται από το index.html) για να υπολογίσει ΚΑΙ να
+                            // μοιράσει σωστά σε κάθε ημέρα το delta βημάτων όσο η εφαρμογή ήταν κλειστή (βλ.
+                            // getDailyStepSnapshots + hardware_delta_weighted_split στο index.html). Επειδή αυτό
+                            // το widget catch-up τρέχει ΑΥΤΟΝΟΜΑ, ΧΩΡΙΣ JS/WebView (π.χ. μέσω AlarmManager τα
+                            // μεσάνυχτα, ή tap-to-refresh, ΠΡΙΝ ο χρήστης ανοίξει ξανά την εφαρμογή), όποτε έτρεχε
+                            // ΠΡΙΝ ανοίξει η εφαρμογή "προκαταλάμβανε" (fast-forward) το κοινό σημείο αναφοράς
+                            // στο ΤΩΡΙΝΟ raw διάβασμα -- έτσι, όταν η εφαρμογή άνοιγε μετά και καλούσε η ίδια το
+                            // checkClosedAppSteps(), το delta που υπολόγιζε ήταν ΠΑΝΤΑ 0 (storedValueBefore ==
+                            // rawValue ΗΔΗ), χάνοντας ΜΟΝΙΜΑ όλα τα πραγματικά βήματα των ενδιάμεσων ημερών --
+                            // ΑΚΡΙΒΩΣ το bug που αναφέρθηκε. ΔΙΟΡΘΩΣΗ: το widget μηδενίζει ΤΩΡΑ ΜΟΝΟ τη ΔΙΚΗ ΤΟΥ,
+                            // καθαρά οπτική κατάσταση εμφάνισης (widgetPrefs/WIDGET_PREFS_NAME παρακάτω) -- ΔΕΝ
+                            // αγγίζει ΠΟΤΕ πλέον το closedAppPrefs/KEY_LAST_RAW_STEP_COUNTER/KEY_DAILY_BASELINE_*,
+                            // που ανήκει ΑΠΟΚΛΕΙΣΤΙΚΑ στο checkClosedAppSteps()/index.html. Έτσι, όποτε ανοίξει η
+                            // εφαρμογή, θα δει την ΠΡΑΓΜΑΤΙΚΗ, παλιά τιμή βάσης (αμετάβλητη από το widget) και θα
+                            // υπολογίσει/μοιράσει σωστά ΟΛΟ το πραγματικό delta στις σωστές ημέρες, όπως ήδη
+                            // σχεδιάστηκε -- χωρίς να το "τρώει" το widget πρώτο. Η επιτυχία αυτής της απόπειρας
+                            // ελέγχεται ΤΩΡΑ από το KEY_WIDGET_DAYKEY (βλ. FytraMidnightSnapshotReceiver.kt /
+                            // FytraMidnightWidgetCatchUpService.kt), ΟΧΙ πια από το closedAppPrefs dayKey.
+                            android.util.Log.d("FytraDebug", "hardwareCatchUpCore/oneShotListener: ΝΕΑ ΜΕΡΑ εντοπίστηκε αυτόνομα (baselineDayKey=" + baselineDayKey + " != todayKey=" + todayKey + ") -> ΜΗΔΕΝΙΖΕΤΑΙ ΜΟΝΟ η εμφάνιση του widget· ΤΟ closedAppPrefs/KEY_LAST_RAW_STEP_COUNTER ΔΕΝ αγγίζεται πλέον (raw=" + rawValue + ", παραμένει για το checkClosedAppSteps())")
                             val widgetPrefs = appCtx.getSharedPreferences(WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
                             widgetPrefs.edit()
                                 .putInt(KEY_WIDGET_STEPS, 0)

@@ -213,7 +213,14 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
             val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().time)
             val closedAppPrefs = context.getSharedPreferences(FytraStepCounterPlugin.CLOSED_APP_PREFS_NAME, Context.MODE_PRIVATE)
             val baselineDayKeyBefore = closedAppPrefs.getString(FytraStepCounterPlugin.KEY_DAILY_BASELINE_DAYKEY, "") ?: ""
-            if (baselineDayKeyBefore == todayKey) {
+            // ΔΙΟΡΘΩΣΗ (22/11, βλ. πλήρες σχόλιο στο hardwareCatchUpCore/oneShotListener στο
+            // FytraStepsWidgetProvider.kt): το closedAppPrefs dayKey πλέον ΔΕΝ αλλάζει ποτέ ΜΟΝΟ από αυτό το
+            // widget catch-up (ανήκει αποκλειστικά στο checkClosedAppSteps()/index.html) -- "ήδη OK" σημαίνει
+            // ΤΩΡΑ είτε ότι η ίδια η εφαρμογή άνοιξε και το τακτοποίησε η ίδια (closedAppPrefs dayKey), είτε
+            // ότι το widget έδειξε ήδη σωστά 0 για σήμερα από προηγούμενη απόπειρα/tap (widget dayKey).
+            val widgetDayKeyBefore = context.getSharedPreferences(FytraStepsWidgetProvider.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(FytraStepsWidgetProvider.KEY_WIDGET_DAYKEY, "") ?: ""
+            if (baselineDayKeyBefore == todayKey || widgetDayKeyBefore == todayKey) {
                 Log.d(TAG, "attemptMidnightWidgetRollover(#$attempt): ήδη σημερινή μέρα ($todayKey) -> καμία ενέργεια, διορθώθηκε ήδη από αλλού")
                 FytraStepCounterPlugin.appendSnapshotDiag(context, "WIDGET_ROLLOVER #$attempt: ήδη OK, καμία ενέργεια")
                 return
@@ -243,8 +250,12 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
                 val wakeLock = acquireShortWakeLock(context, "MidnightWidgetRollover")
                 FytraStepsWidgetProvider.hardwareCatchUpCore(context, 8000L) {
                     try {
-                        val baselineDayKeyAfter = closedAppPrefs.getString(FytraStepCounterPlugin.KEY_DAILY_BASELINE_DAYKEY, "") ?: ""
-                        if (baselineDayKeyAfter == todayKey) {
+                        // ΔΙΟΡΘΩΣΗ (22/11): ελέγχουμε ΤΩΡΑ το KEY_WIDGET_DAYKEY (η πραγματική, μετρήσιμη
+                        // συνέπεια αυτής της κλήσης) -- ΟΧΙ πια το closedAppPrefs dayKey, που αυτή η κλήση
+                        // ΔΕΝ το αγγίζει πλέον σκόπιμα (βλ. σχόλιο στο hardwareCatchUpCore).
+                        val widgetDayKeyAfter = context.getSharedPreferences(FytraStepsWidgetProvider.WIDGET_PREFS_NAME, Context.MODE_PRIVATE)
+                            .getString(FytraStepsWidgetProvider.KEY_WIDGET_DAYKEY, "") ?: ""
+                        if (widgetDayKeyAfter == todayKey) {
                             Log.d(TAG, "attemptMidnightWidgetRollover(#$attempt): ΠΕΤΥΧΕ (fallback) -> widget μηδενίστηκε για $todayKey")
                             FytraStepCounterPlugin.appendSnapshotDiag(context, "WIDGET_ROLLOVER #$attempt: ΠΕΤΥΧΕ (fallback), widget μηδενίστηκε")
                         } else if (attempt < FytraStepCounterPlugin.MIDNIGHT_WIDGET_RETRY_MAX_ATTEMPTS) {
