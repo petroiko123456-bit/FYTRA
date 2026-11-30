@@ -2593,6 +2593,23 @@
   .tutvid-body video { width: 100%; border-radius: 12px; background: #000; display: block; }
   .tutvid-loading { font-size: 11.5px; color: #B8AED6; text-align: center; padding: 18px 0; }
 
+  /* ΝΕΟ (ζητήθηκε ρητά): "αύρα" στο tutvid-item όσο παίζει το βίντεό του (ακόμα κι αν είναι collapsed) +
+     καθολικό floating banner (εκτός panel, ορατό από ΟΠΟΥΔΗΠΟΤΕ) όταν ο χρήστης φύγει από το tab ενώ
+     κάτι ακόμα παίζει. Βλ. updateTutvidNowPlayingBanner() στο JS. */
+  @keyframes tutvidAuraPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,255,0.55), 0 0 18px 2px rgba(201,168,255,0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(201,168,255,0), 0 0 28px 6px rgba(201,168,255,0.55); }
+  }
+  .tutvid-item.playing { border-color: rgba(201,168,255,0.9); animation: tutvidAuraPulse 1.8s ease-in-out infinite; }
+  .tutvid-now-playing-banner {
+    position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #5B2AA3, #2C1352); color: #fff; padding: 14px 18px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px;
+    z-index: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease;
+    cursor: pointer; max-width: 86%; text-align: center; border: 1px solid rgba(201,168,255,0.5);
+  }
+  .tutvid-now-playing-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
   /* ============================================================================
      ΠΡΟΣΩΠΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ — πλήρης ανασχεδιασμός (23/11, ζητήθηκε ρητά ξανά μετά από ανεπαρκές
      προηγούμενο αποτέλεσμα): έμπνευση από τις κορυφαίες εφαρμογές σημειώσεων στον κόσμο (Apple Notes,
@@ -11598,6 +11615,12 @@
 
 <div class="support-reply-toast" id="supportReplyToast">
   <div class="support-reply-toast-text">Έχετε ένα νέο μήνυμα από την ομάδα υποστήριξης</div>
+</div>
+
+<!-- ΝΕΟ (ζητήθηκε ρητά): banner "παίζει βιντεάκι σε εξέλιξη" -> ΕΚΤΟΣ του #panel-tutorials επίτηδες,
+     ώστε να φαίνεται ανεξάρτητα από το ποιο tab είναι ανοιχτό. Βλ. updateTutvidNowPlayingBanner() στο JS. -->
+<div class="tutvid-now-playing-banner" id="tutvidNowPlayingBanner">
+  <div id="tutvidNowPlayingText">🎬 Παίζει βιντεάκι</div>
 </div>
 
 <div class="support-reply-toast notes-star-toast" id="notesReminderToastEl">
@@ -34681,6 +34704,29 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   // ώστε να μη φορτώνονται/parse-άρονται πολλά βίντεο ταυτόχρονα. Κλείνοντας ένα item, το video απλά
   // παίρνει pause (όχι destroy) -> αν το ξανανοίξει ο χρήστης συνεχίζει από εκεί που έμεινε, χωρίς νέο
   // network request. Καμία εξάρτηση από Firebase/auth -> δουλεύει ανεξάρτητα, σε όλους τους χρήστες.
+  // ΝΕΟ (ζητήθηκε ρητά): το βίντεο μπορεί σκόπιμα να συνεχίσει να παίζει στο background αν ο χρήστης
+  // κλείσει το accordion item του (collapse) ή αλλάξει tab -> οπότε χρειάζεται να ΞΕΡΕΙ ότι κάτι παίζει:
+  // 1) «αύρα» (pulsing περίγραμμα) πάνω στο ίδιο το item όσο παίζει, ορατή ακόμα κι όταν είναι collapsed.
+  // 2) καθολικό banner (#tutvidNowPlayingBanner, εκτός του #panel-tutorials ώστε να φαίνεται από ΟΠΟΥΔΗΠΟΤΕ)
+  //    μόλις ο χρήστης φύγει από το tab "Ανάλυση του app" όσο κάτι παίζει -> πατώντας το, τον πάει κατευθείαν
+  //    πίσω στο σωστό, ανοιχτό βιντεάκι. Μόνο ένα βίντεο μπορεί να παίζει τη φορά (το already-υπάρχον
+  //    "κλείνουμε τα υπόλοιπα ανοιχτά" παρακάτω το εγγυάται), άρα αρκεί μία μεταβλητή, όχι λίστα.
+  let tutvidCurrentPlayingItem = null;
+  function updateTutvidNowPlayingBanner() {
+    const banner = document.getElementById('tutvidNowPlayingBanner');
+    if (!banner) return;
+    const panelEl = document.getElementById('panel-tutorials');
+    const panelActive = panelEl && panelEl.classList.contains('active');
+    if (tutvidCurrentPlayingItem && !panelActive) {
+      const titleEl = tutvidCurrentPlayingItem.querySelector('.tutvid-title');
+      const title = titleEl ? titleEl.textContent : '';
+      const textEl = document.getElementById('tutvidNowPlayingText');
+      if (textEl) textEl.innerHTML = '🎬 Παίζει βιντεάκι: <b>' + title + '</b> — πάτα για να το δεις/κλείσεις';
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+  }
   function initTutorialVideosPanel() {
     document.querySelectorAll('#panel-tutorials .tutvid-item').forEach(item => {
       const header = item.querySelector('.tutvid-header');
@@ -34703,12 +34749,45 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
           video.playsInline = true;
           video.preload = 'metadata'; // ΜΟΝΟ μεταδεδομένα μέχρι ο χρήστης να πατήσει πραγματικά play
           video.src = src;
+          video.addEventListener('play', () => {
+            tutvidCurrentPlayingItem = item;
+            item.classList.add('playing');
+            updateTutvidNowPlayingBanner();
+          });
+          video.addEventListener('pause', () => {
+            item.classList.remove('playing');
+            if (tutvidCurrentPlayingItem === item) tutvidCurrentPlayingItem = null;
+            updateTutvidNowPlayingBanner();
+          });
+          video.addEventListener('ended', () => {
+            item.classList.remove('playing');
+            if (tutvidCurrentPlayingItem === item) tutvidCurrentPlayingItem = null;
+            updateTutvidNowPlayingBanner();
+          });
           body.appendChild(video);
         } else if (willOpen) {
           const v = body.querySelector('video');
           if (v) v.currentTime = v.currentTime; // no-op, απλά σιγουρευόμαστε ότι υπάρχει ήδη, καμία ενέργεια
         }
       });
+    });
+    const banner = document.getElementById('tutvidNowPlayingBanner');
+    if (banner) {
+      banner.addEventListener('click', () => {
+        if (!tutvidCurrentPlayingItem) return;
+        const item = tutvidCurrentPlayingItem;
+        const tutTab = document.querySelector('.tab[data-tab="tutorials"]');
+        if (tutTab) tutTab.click();
+        item.classList.add('open');
+        setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+        updateTutvidNowPlayingBanner();
+      });
+    }
+    // Κάθε αλλαγή tab (πατώντας οπουδήποτε .tab/.home-box) -> ξανατσεκάρουμε αν πρέπει να δείξουμε/κρύψουμε το banner.
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.tab, .home-box')) {
+        setTimeout(updateTutvidNowPlayingBanner, 150);
+      }
     });
   }
   initTutorialVideosPanel(); // το <script> αυτό τρέχει ήδη στο τέλος του DOM (ίδιο pattern με τα υπόλοιπα init παρακάτω) -> όχι DOMContentLoaded, θα ήταν ήδη περασμένο.
