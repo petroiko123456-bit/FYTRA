@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "1016879112343",
+    "firebase_url": "https://befit-app-ed4be-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "befit-app-ed4be",
+    "storage_bucket": "befit-app-ed4be.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1016879112343:android:37ec6eb4cff93a934e89d2",
+        "android_client_info": {
+          "package_name": "com.fytra.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1016879112343-aftav88o5o59bjv7j11q834pqadci6k2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFI3RWkv2l0vCNOZIvgfGEXX1wSaL_19E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1016879112343-aftav88o5o59bjv7j11q834pqadci6k2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
