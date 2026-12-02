@@ -21,6 +21,7 @@
   "dependencies": {
     "@capacitor-community/admob": "^7.0.3",
     "@capacitor/android": "^8.5.0",
+    "@capawesome/capacitor-google-sign-in": "^0.1.2",
     "@capacitor/cli": "^8.5.0",
     "@capacitor/core": "^8.5.0",
     "@capacitor/ios": "^8.5.0",
