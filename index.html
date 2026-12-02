@@ -2593,23 +2593,6 @@
   .tutvid-body video { width: 100%; border-radius: 12px; background: #000; display: block; }
   .tutvid-loading { font-size: 11.5px; color: #B8AED6; text-align: center; padding: 18px 0; }
 
-  /* ΝΕΟ (ζητήθηκε ρητά): "αύρα" στο tutvid-item όσο παίζει το βίντεό του (ακόμα κι αν είναι collapsed) +
-     καθολικό floating banner (εκτός panel, ορατό από ΟΠΟΥΔΗΠΟΤΕ) όταν ο χρήστης φύγει από το tab ενώ
-     κάτι ακόμα παίζει. Βλ. updateTutvidNowPlayingBanner() στο JS. */
-  @keyframes tutvidAuraPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,255,0.55), 0 0 18px 2px rgba(201,168,255,0.35); }
-    50% { box-shadow: 0 0 0 6px rgba(201,168,255,0), 0 0 28px 6px rgba(201,168,255,0.55); }
-  }
-  .tutvid-item.playing { border-color: rgba(201,168,255,0.9); animation: tutvidAuraPulse 1.8s ease-in-out infinite; }
-  .tutvid-now-playing-banner {
-    position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
-    background: linear-gradient(135deg, #5B2AA3, #2C1352); color: #fff; padding: 14px 18px; border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px;
-    z-index: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease;
-    cursor: pointer; max-width: 86%; text-align: center; border: 1px solid rgba(201,168,255,0.5);
-  }
-  .tutvid-now-playing-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-
   /* ============================================================================
      ΠΡΟΣΩΠΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ — πλήρης ανασχεδιασμός (23/11, ζητήθηκε ρητά ξανά μετά από ανεπαρκές
      προηγούμενο αποτέλεσμα): έμπνευση από τις κορυφαίες εφαρμογές σημειώσεων στον κόσμο (Apple Notes,
@@ -7634,16 +7617,6 @@
       <div class="auth-error" id="authError"></div>
       <div class="auth-switch" id="authSwitchLink">Έχεις ήδη λογαριασμό; Σύνδεση</div>
       <div class="auth-switch" id="forgotPasswordLink" style="display:none; margin-top:6px; color:#8B899E;">Ξέχασες τον κωδικό σου;</div>
-      <!-- ΝΕΟ (2/12, ζητήθηκε ρητά): Google Sign-In ΕΠΙΠΛΕΟΝ επιλογή, παράλληλα με email/κωδικό (δεν το αντικαθιστά). -->
-      <div style="display:flex; align-items:center; gap:10px; margin:14px 0 10px;">
-        <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
-        <span style="font-size:11.5px; color:#8B899E;">ή</span>
-        <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
-      </div>
-      <button type="button" class="act" id="googleSignInBtn" style="background:#fff; color:#1F1F1F; display:flex; align-items:center; justify-content:center; gap:10px;">
-        <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0;"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
-        <span>Σύνδεση με Google</span>
-      </button>
     </div>
     <div class="welcome-note" id="welcomeNote"></div>
   </div>
@@ -11625,12 +11598,6 @@
 
 <div class="support-reply-toast" id="supportReplyToast">
   <div class="support-reply-toast-text">Έχετε ένα νέο μήνυμα από την ομάδα υποστήριξης</div>
-</div>
-
-<!-- ΝΕΟ (ζητήθηκε ρητά): banner "παίζει βιντεάκι σε εξέλιξη" -> ΕΚΤΟΣ του #panel-tutorials επίτηδες,
-     ώστε να φαίνεται ανεξάρτητα από το ποιο tab είναι ανοιχτό. Βλ. updateTutvidNowPlayingBanner() στο JS. -->
-<div class="tutvid-now-playing-banner" id="tutvidNowPlayingBanner">
-  <div id="tutvidNowPlayingText">🎬 Παίζει βιντεάκι</div>
 </div>
 
 <div class="support-reply-toast notes-star-toast" id="notesReminderToastEl">
@@ -34320,71 +34287,6 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
       catch (err) { authError.textContent = translateAuthError(err.code, err.message); console.error('Auth error:', err); }
     }
   });
-
-  // ---- ΝΕΟ (2/12, ζητήθηκε ρητά): Σύνδεση/Εγγραφή με Google, ΕΠΙΠΛΕΟΝ επιλογή παράλληλα με email/κωδικό ----
-  // Native plugin: @capawesome/capacitor-google-sign-in -> window.Capacitor.Plugins.GoogleSignInPlugin
-  // Παίρνει idToken από το Google, και τον χρησιμοποιεί για να συνδεθεί στο ΙΔΙΟ fbAuth (compat SDK) που
-  // χρησιμοποιεί ήδη όλη η εφαρμογή -> καμία επίδραση σε presence/XP/nickname μηχανισμούς, μόνο νέος τρόπος
-  // να αποκτήσει κάποιος ένα Firebase user (cred.user) αντί για email+password.
-  const GOOGLE_WEB_CLIENT_ID = '1016879112343-aftav88o5o59bjv7j11q834pqadci6k2.apps.googleusercontent.com';
-  let googleSignInInitPromise = null;
-  function getGoogleSignInPlugin() {
-    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleSignInPlugin) || null;
-  }
-  async function ensureGoogleSignInInit() {
-    const plugin = getGoogleSignInPlugin();
-    if (!plugin) return null;
-    if (!googleSignInInitPromise) {
-      googleSignInInitPromise = plugin.initialize({ clientId: GOOGLE_WEB_CLIENT_ID }).catch(e => {
-        console.warn('GoogleSignIn initialize failed:', e);
-        googleSignInInitPromise = null; // επίτρεψε νέα προσπάθεια αργότερα
-        throw e;
-      });
-    }
-    try { await googleSignInInitPromise; return plugin; } catch (e) { return null; }
-  }
-  // Για νέο χρήστη μέσω Google (δεν περνάει ποτέ από το πεδίο nickname) -> αυτόματη, μοναδική ανάθεση
-  // nickname βασισμένου στο όνομα/email του Google, με την ΙΔΙΑ λογική μοναδικότητας (nicknames/ node)
-  // που χρησιμοποιεί ήδη η κανονική εγγραφή.
-  async function assignNicknameForGoogleUser(user, googleResult) {
-    let base = ((googleResult && googleResult.displayName) || (googleResult && googleResult.email ? googleResult.email.split('@')[0] : '') || 'user');
-    base = base.trim().replace(/\s+/g, '').slice(0, 20) || 'user';
-    let candidate = base, suffix = 0, nk = nickKey(candidate);
-    for (let tries = 0; tries < 50; tries++) {
-      let exists = false;
-      try { exists = (await fbDb.ref('nicknames/' + nk).get()).exists(); } catch (e) { break; }
-      if (!exists) break;
-      suffix += 1; candidate = base + suffix; nk = nickKey(candidate);
-    }
-    myNickname = candidate;
-    try { await fbDb.ref('nicknames/' + nk).set(user.uid); } catch (e) {}
-    try { await fbDb.ref('users/' + user.uid + '/profile/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
-    pendingWelcomeNickname = candidate;
-  }
-  document.getElementById('googleSignInBtn').addEventListener('click', async () => {
-    authError.textContent = ''; nicknameError.textContent = '';
-    const plugin = await ensureGoogleSignInInit();
-    if (!plugin) { authError.textContent = 'Η σύνδεση με Google δεν είναι διαθέσιμη σε αυτή τη συσκευή.'; return; }
-    try {
-      const result = await plugin.signIn();
-      if (!result || !result.idToken) { authError.textContent = 'Κάτι πήγε στραβά με τη σύνδεση Google.'; return; }
-      const credential = firebase.auth.GoogleAuthProvider.credential(result.idToken);
-      const cred = await fbAuth.signInWithCredential(credential);
-      const isNewUser = !!(cred.additionalUserInfo && cred.additionalUserInfo.isNewUser);
-      if (isNewUser) { await assignNicknameForGoogleUser(cred.user, result); }
-    } catch (err) {
-      const msg = (err && (err.message || '')).toLowerCase();
-      if (err && err.code === 'auth/account-exists-with-different-credential') {
-        authError.textContent = 'Υπάρχει ήδη λογαριασμός με αυτό το email (με κωδικό) — συνδέσου με email/κωδικό.';
-      } else if (msg.includes('cancel')) {
-        // Ο χρήστης ακύρωσε το παράθυρο Google -> δεν δείχνουμε σφάλμα.
-      } else {
-        authError.textContent = 'Σφάλμα σύνδεσης με Google: ' + (err && (err.message || err.code) || 'άγνωστο');
-        console.error('Google sign-in error:', err);
-      }
-    }
-  });
-
   function translateAuthError(code, rawMessage) {
     const map = {
       'auth/email-already-in-use': 'Υπάρχει ήδη λογαριασμός με αυτό το email — δοκίμασε Σύνδεση.',
@@ -34779,29 +34681,6 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   // ώστε να μη φορτώνονται/parse-άρονται πολλά βίντεο ταυτόχρονα. Κλείνοντας ένα item, το video απλά
   // παίρνει pause (όχι destroy) -> αν το ξανανοίξει ο χρήστης συνεχίζει από εκεί που έμεινε, χωρίς νέο
   // network request. Καμία εξάρτηση από Firebase/auth -> δουλεύει ανεξάρτητα, σε όλους τους χρήστες.
-  // ΝΕΟ (ζητήθηκε ρητά): το βίντεο μπορεί σκόπιμα να συνεχίσει να παίζει στο background αν ο χρήστης
-  // κλείσει το accordion item του (collapse) ή αλλάξει tab -> οπότε χρειάζεται να ΞΕΡΕΙ ότι κάτι παίζει:
-  // 1) «αύρα» (pulsing περίγραμμα) πάνω στο ίδιο το item όσο παίζει, ορατή ακόμα κι όταν είναι collapsed.
-  // 2) καθολικό banner (#tutvidNowPlayingBanner, εκτός του #panel-tutorials ώστε να φαίνεται από ΟΠΟΥΔΗΠΟΤΕ)
-  //    μόλις ο χρήστης φύγει από το tab "Ανάλυση του app" όσο κάτι παίζει -> πατώντας το, τον πάει κατευθείαν
-  //    πίσω στο σωστό, ανοιχτό βιντεάκι. Μόνο ένα βίντεο μπορεί να παίζει τη φορά (το already-υπάρχον
-  //    "κλείνουμε τα υπόλοιπα ανοιχτά" παρακάτω το εγγυάται), άρα αρκεί μία μεταβλητή, όχι λίστα.
-  let tutvidCurrentPlayingItem = null;
-  function updateTutvidNowPlayingBanner() {
-    const banner = document.getElementById('tutvidNowPlayingBanner');
-    if (!banner) return;
-    const panelEl = document.getElementById('panel-tutorials');
-    const panelActive = panelEl && panelEl.classList.contains('active');
-    if (tutvidCurrentPlayingItem && !panelActive) {
-      const titleEl = tutvidCurrentPlayingItem.querySelector('.tutvid-title');
-      const title = titleEl ? titleEl.textContent : '';
-      const textEl = document.getElementById('tutvidNowPlayingText');
-      if (textEl) textEl.innerHTML = '🎬 Παίζει βιντεάκι: <b>' + title + '</b> — πάτα για να το δεις/κλείσεις';
-      banner.classList.add('show');
-    } else {
-      banner.classList.remove('show');
-    }
-  }
   function initTutorialVideosPanel() {
     document.querySelectorAll('#panel-tutorials .tutvid-item').forEach(item => {
       const header = item.querySelector('.tutvid-header');
@@ -34824,45 +34703,12 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
           video.playsInline = true;
           video.preload = 'metadata'; // ΜΟΝΟ μεταδεδομένα μέχρι ο χρήστης να πατήσει πραγματικά play
           video.src = src;
-          video.addEventListener('play', () => {
-            tutvidCurrentPlayingItem = item;
-            item.classList.add('playing');
-            updateTutvidNowPlayingBanner();
-          });
-          video.addEventListener('pause', () => {
-            item.classList.remove('playing');
-            if (tutvidCurrentPlayingItem === item) tutvidCurrentPlayingItem = null;
-            updateTutvidNowPlayingBanner();
-          });
-          video.addEventListener('ended', () => {
-            item.classList.remove('playing');
-            if (tutvidCurrentPlayingItem === item) tutvidCurrentPlayingItem = null;
-            updateTutvidNowPlayingBanner();
-          });
           body.appendChild(video);
         } else if (willOpen) {
           const v = body.querySelector('video');
           if (v) v.currentTime = v.currentTime; // no-op, απλά σιγουρευόμαστε ότι υπάρχει ήδη, καμία ενέργεια
         }
       });
-    });
-    const banner = document.getElementById('tutvidNowPlayingBanner');
-    if (banner) {
-      banner.addEventListener('click', () => {
-        if (!tutvidCurrentPlayingItem) return;
-        const item = tutvidCurrentPlayingItem;
-        const tutTab = document.querySelector('.tab[data-tab="tutorials"]');
-        if (tutTab) tutTab.click();
-        item.classList.add('open');
-        setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
-        updateTutvidNowPlayingBanner();
-      });
-    }
-    // Κάθε αλλαγή tab (πατώντας οπουδήποτε .tab/.home-box) -> ξανατσεκάρουμε αν πρέπει να δείξουμε/κρύψουμε το banner.
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.tab, .home-box')) {
-        setTimeout(updateTutvidNowPlayingBanner, 150);
-      }
     });
   }
   initTutorialVideosPanel(); // το <script> αυτό τρέχει ήδη στο τέλος του DOM (ίδιο pattern με τα υπόλοιπα init παρακάτω) -> όχι DOMContentLoaded, θα ήταν ήδη περασμένο.
