@@ -711,8 +711,6 @@
   .tab[data-tab="food"]     { color: #FFAB8A; border-color: rgba(255,122,80,0.5); background: linear-gradient(135deg, rgba(255,122,80,0.2), rgba(194,54,22,0.16)); }
   .tab[data-tab="awards"]   { color: #FFD98A; font-weight: 700; border-color: rgba(255,201,77,0.5); background: linear-gradient(135deg, rgba(255,201,77,0.2), rgba(138,90,0,0.16)); }
   .tab[data-tab="avatars"]  { color: #8FE0FF; font-weight: 700; border-color: rgba(77,232,255,0.5); background: linear-gradient(135deg, rgba(77,232,255,0.2), rgba(27,79,209,0.16)); }
-  /* ΝΕΟ (ζητήθηκε ρητά): κύριο tab "Ανάλυση του app με βοηθητικά Βίντεο" -> συλλογή όλων των βιντεάκια εξήγησης, ένα ανά tab. */
-  .tab[data-tab="tutorials"] { color: #C9A8FF; font-weight: 700; border-color: rgba(201,168,255,0.5); background: linear-gradient(135deg, rgba(201,168,255,0.2), rgba(91,42,163,0.16)); }
   .tab.active[data-tab="steps"]    { background: linear-gradient(135deg, #F0A15C, #B3562A); }
   .tab.active[data-tab="run"]      { background: linear-gradient(135deg, #E8455E, #8E1B2E); }
   .tab.active[data-tab="water"]    { background: linear-gradient(135deg, #7FE9CE, #2E9CC7); }
@@ -726,7 +724,6 @@
   .tab.active[data-tab="food"]     { background: linear-gradient(135deg, #FF7A50, #C23616); }
   .tab.active[data-tab="awards"]   { background: linear-gradient(135deg, #FFC94D, #8A5A00); }
   .tab.active[data-tab="avatars"]  { background: linear-gradient(135deg, #4DE8FF, #1B4FD1); }
-  .tab.active[data-tab="tutorials"] { background: linear-gradient(135deg, #C9A8FF, #5B2AA3); }
   .tab.active { color: #1A1208; border-color: transparent; font-weight: 700; }
 
   .panel { width: 100%; max-width: 360px; display: none; }
@@ -2564,98 +2561,35 @@
   .support-admin-msg-body { font-size: 12.5px; color: #C9C6B8; margin-top: 6px; white-space: pre-wrap; }
 
   /* ============================================================================
-     ΝΕΟ (ζητήθηκε ρητά): tab "Ανάλυση του app με βοηθητικά Βίντεο" -> λίστα-accordion, ένα item ανά
-     βιντεάκι εξήγησης που έχουμε φτιάξει, με επικεφαλίδα + σύντομη περιγραφή. Το ίδιο το <video> element
-     ΔΕΝ μπαίνει στο DOM από την αρχή για ΟΛΑ (θα φόρτωναν/parse-άρονταν 14 βίντεο ταυτόχρονα) -> μπαίνει
-     lazy, μόνο τη στιγμή που ο χρήστης ανοίγει το συγκεκριμένο item (βλ. JS initTutorialVideosPanel()).
-     ============================================================================ */
-  #panel-tutorials .note { margin-bottom: 14px; }
-  .tutvid-item {
-    border-radius: 16px; margin-bottom: 12px; overflow: hidden; border: 1px solid rgba(201,168,255,0.22);
-    background: linear-gradient(150deg, #1E1332, #110B22);
-  }
-  .tutvid-header {
-    display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; cursor: pointer;
-    background: none; border: none; text-align: left; font-family: 'Inter', sans-serif;
-  }
-  .tutvid-icon {
-    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center;
-    justify-content: center; font-size: 17px; background: linear-gradient(135deg, rgba(201,168,255,0.28), rgba(91,42,163,0.22));
-    border: 1px solid rgba(201,168,255,0.4);
-  }
-  .tutvid-meta { flex: 1; min-width: 0; }
-  .tutvid-title { display: block; font-weight: 700; font-size: 14px; color: #F4EFE4; }
-  .tutvid-desc { display: block; font-size: 11.5px; color: #B8AED6; margin-top: 2px; line-height: 1.4; }
-  .tutvid-arrow { flex-shrink: 0; color: #C9A8FF; font-size: 13px; transition: transform 0.2s ease; }
-  .tutvid-item.open .tutvid-arrow { transform: rotate(180deg); }
-  .tutvid-body { display: none; padding: 0 14px 14px; }
-  .tutvid-item.open .tutvid-body { display: block; }
-  .tutvid-body video { width: 100%; border-radius: 12px; background: #000; display: block; }
-  .tutvid-loading { font-size: 11.5px; color: #B8AED6; text-align: center; padding: 18px 0; }
-
-  /* ============================================================================
-     ΠΡΟΣΩΠΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ — πλήρης ανασχεδιασμός (23/11, ζητήθηκε ρητά ξανά μετά από ανεπαρκές
-     προηγούμενο αποτέλεσμα): έμπνευση από τις κορυφαίες εφαρμογές σημειώσεων στον κόσμο (Apple Notes,
-     Things 3, Craft, Google Keep) — όχι άθροισμα διακοσμητικών εφέ πάνω στην ίδια δομή, αλλά αλλαγή
-     ιεραρχίας: ένα μεγάλο, σταθερό "compose" κουμπί, καθαρές καρτέλες φίλτρου, και κάρτες με
-     ΔΡΑΣΤΙΚΑ λιγότερο "θόρυβο" εικονιδίων (2 ορατά αντί για 5) — οι δευτερεύουσες ενέργειες
-     (επεξεργασία/χρώμα/υπενθύμιση/διαγραφή) κρύβονται πίσω από ένα "⋯" μενού (Craft/Notion-style).
-     Η μία πραγματικά "μαγική", σκόπιμη κίνηση είναι το check της ολοκλήρωσης: σχεδιάζεται γραμμή-
-     γραμμή (stroke draw, όπως στο Things 3) μαζί με διαγράμμιση τίτλου — βλ. .note-card-completebtn/
-     .note-card-title-strike + JS πιο κάτω. Η παλιά διακοσμητική "λάμψη" πάνω στις κάρτες + τα
-     "αναπνέοντα" φωτεινά blobs φόντου αφαιρέθηκαν — ήταν ακριβώς το είδος σκόρπιου, γενικόλογου
-     εφέ που καμία πραγματική κορυφαία εφαρμογή δεν έχει παντού, αντί για μία συγκεκριμένη κίνηση. */
-  /* Column στοίβαξη -> κάθε παιδί (compose btn / segmented tabs / utility row) παίρνει ΠΑΝΤΑ όλο το
-     πλάτος της δικής του γραμμής, ντετερμινιστικά σε ΚΑΘΕ πλάτος οθόνης (όχι πια flex-wrap "τυχαίο"
-     που ευθυνόταν για το προηγούμενο bug κοψίματος κειμένου). */
-  .notes-header-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+     ΠΡΟΣΩΠΙΚΕΣ ΣΗΜΕΙΩΣΕΙΣ */
+  .notes-header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
   .notes-new-btn {
-    display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
-    border-radius: 14px; width: 100%; box-sizing: border-box;
-    padding: 15px 18px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; border-radius: 12px;
+    padding: 12px 18px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px;
     background: linear-gradient(135deg, #FF9A3D, #C2571A); color: #1B0E04;
-    border: 1.5px solid rgba(0,0,0,0.2);
-    box-shadow: 0 10px 22px -8px rgba(255,154,61,0.55), inset 0 1px 0 rgba(255,255,255,0.28);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 18px -6px rgba(255,154,61,0.5); transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .notes-new-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -8px rgba(255,154,61,0.65), inset 0 1px 0 rgba(255,255,255,0.3); }
-  .notes-new-btn:active { transform: scale(0.98); }
+  .notes-new-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -6px rgba(255,154,61,0.6); }
+  .notes-new-btn:active { transform: scale(0.97); }
   .notes-plus-circle {
-    display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
-    border-radius: 50%; background: rgba(0,0,0,0.18); font-size: 16px; font-weight: 800; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+    border-radius: 50%; background: rgba(0,0,0,0.18); font-size: 15px; font-weight: 800; line-height: 1;
   }
-  .notes-header-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; }
-  /* Segmented-tab control (Εκκρεμείς/Ολοκληρωμένες) — συρόμενο thumb φωτός πίσω από το ενεργό ταμπ,
-     καθαρό CSS transform/transition, χωρίς JS μέτρηση pixel (βλ. notesUpdateFilterUI στο JS). */
-  .notes-tabs-seg {
-    position: relative; display: flex; gap: 4px; padding: 4px; width: 100%; box-sizing: border-box;
-    background: linear-gradient(165deg, rgba(0,0,0,0.38), rgba(0,0,0,0.22));
-    border: 1px solid rgba(255,224,122,0.14); border-radius: 13px;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,255,255,0.04);
+  .notes-header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  /* Dropdown "Οι Σημειώσεις μου" -> Ολοκληρωμένες / Εκκρεμείς */
+  .notes-filter-dropdown-wrap { position: relative; }
+  .notes-filter-dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0; margin-top: 6px; background: #14161F;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; overflow: hidden; z-index: 20; min-width: 160px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4);
   }
-  .notes-tabs-seg-thumb {
-    position: absolute; top: 4px; left: 4px; width: calc(50% - 6px); height: calc(100% - 8px);
-    border-radius: 9px; background: linear-gradient(135deg, #FF9A3D, #C2571A);
-    box-shadow: 0 4px 14px -3px rgba(255,154,61,0.6), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2);
-    transition: transform 0.4s cubic-bezier(.22,1,.36,1);
-    transform: translateX(0%);
-    will-change: transform;
+  .notes-filter-dropdown-menu.open { display: block; }
+  .notes-filter-dropdown-menu button {
+    display: block; width: 100%; text-align: left; padding: 11px 14px; border: none; background: transparent;
+    color: #F4EFE4; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer;
   }
-  .notes-tabs-seg.pos-completed .notes-tabs-seg-thumb { transform: translateX(calc(100% + 4px)); }
-  .notes-tabs-seg-btn {
-    /* ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (ζητήθηκε ρητά, 23/11 -- "τα γράμματα κόβονται, η μία πάνω στην άλλη"): τα
-       flex items έχουν ΑΠΟ ΠΡΟΕΠΙΛΟΓΗ min-width:auto, που σημαίνει ότι με white-space:nowrap ΔΕΝ
-       μπορούσαν να συρρικνωθούν κάτω από το πλάτος του δικού τους κειμένου -- το μεγαλύτερο "Ολοκληρωμένες"
-       ξεχείλιζε πέρα από το δικό του 50% και καθόταν ΠΑΝΩ στο "Εκκρεμείς". min-width:0 επιτρέπει σωστή
-       συρρίκνωση, + overflow/ellipsis ως δίχτυ ασφαλείας σε ακραία στενές οθόνες, αντί να γίνεται ΠΟΤΕ
-       επικάλυψη κειμένου. */
-    position: relative; z-index: 1; flex: 1 1 50%; min-width: 0; border: none; background: transparent; cursor: pointer;
-    padding: 10px 6px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px;
-    color: #C9C6B8; border-radius: 9px; transition: color 0.3s ease;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
-  }
-  .notes-tabs-seg-btn.active { color: #1B0E04; }
-  .notes-tabs-seg-btn:active { transform: scale(0.96); }
+  .notes-filter-dropdown-menu button:hover { background: rgba(255,255,255,0.07); }
+  .notes-filter-dropdown-menu button.active { color: #FF9A3D; font-weight: 700; }
   /* Πορτοκαλί toast επιβεβαίωσης ολοκλήρωσης σημείωσης */
   .notes-orange-toast {
     position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 500;
@@ -2665,39 +2599,18 @@
     opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
   }
   .notes-orange-toast.show { opacity: 1; }
-  /* ΝΕΟ (23/11, ζητήθηκε ρητά): "φούσκα" εξήγησης πάνω από το κουμπί ολοκλήρωσης -- εμφανίζεται ΜΟΝΟ την
-     πρώτη φορά που ο χρήστης πατάει ΟΠΟΙΟΔΗΠΟΤΕ τέτοιο κουμπί σε ΟΛΗ τη ζωή της εφαρμογής (βλ.
-     notesCompleteHintSeen/sset('notes:completeHintSeen') στο JS) -- ποτέ ξανά μετά. Ανεξάρτητη από τη
-     συγκεκριμένη κάρτα (position:fixed, υπολογισμένη θέση) ώστε να μη χαθεί όταν η κάρτα ξαναφτιάχνεται. */
-  .notes-complete-hint {
-    position: fixed; z-index: 600; width: 230px; box-sizing: border-box;
-    background: linear-gradient(165deg, rgba(40,33,18,0.97), rgba(20,16,9,0.98));
-    border: 1px solid rgba(255,224,122,0.28); border-radius: 14px; padding: 12px 14px;
-    color: #F4EFE4; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.5; font-weight: 500;
-    box-shadow: 0 16px 36px -10px rgba(0,0,0,0.6);
-    opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.95); transform-origin: bottom right;
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.22,1,.36,1);
-  }
-  .notes-complete-hint.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
-  .notes-complete-hint b { color: #FFD166; }
-  @media (prefers-reduced-motion: reduce) { .notes-complete-hint { transition: opacity 0.22s ease; } }
-  /* ΝΕΟ: icon-only (χωρίς ορατό κείμενο -> λιγότερος "θόρυβος" στη γραμμή εργαλείων, το textContent
-     του span γράφεται πλέον ΚΑΙ στο title attribute μέσω JS ώστε να παραμένει ως tooltip/a11y label). */
   .notes-icon-btn {
-    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
-    width: 40px; height: 40px; border: 1px solid rgba(255,224,122,0.18); cursor: pointer;
-    border-radius: 11px; background: rgba(255,224,122,0.05); color: #F4EFE4;
-    font-family: 'Inter', sans-serif; font-size: 12.5px; transition: background 0.15s ease, transform 0.1s ease;
+    display: flex; align-items: center; gap: 6px; border: 1px solid rgba(255,224,122,0.18); cursor: pointer;
+    border-radius: 10px; padding: 9px 12px; background: rgba(255,224,122,0.05); color: #F4EFE4;
+    font-family: 'Inter', sans-serif; font-size: 12.5px; transition: background 0.15s ease;
   }
-  .notes-icon-btn span { display: none; } /* κείμενο -> μόνο title attribute, βλ. JS */
   .notes-icon-btn:hover { background: rgba(255,224,122,0.1); }
-  .notes-icon-btn:active { background: rgba(255,224,122,0.18); transform: scale(0.94); }
-  .notes-search-wrap { position: relative; display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
-  .notes-search-icon { position: absolute; left: 12px; color: #8B899E; pointer-events: none; }
+  .notes-icon-btn:active { background: rgba(255,224,122,0.18); }
+  .notes-search-wrap { position: relative; display: flex; align-items: center; }
+  .notes-search-icon { position: absolute; left: 10px; color: #8B899E; pointer-events: none; }
   .notes-search-wrap input {
-    border-radius: 11px; border: 1.5px solid rgba(255,154,61,0.5); background: rgba(0,0,0,0.25);
-    color: #F4EFE4; padding: 11px 12px 11px 36px; font-family: 'Inter', sans-serif; font-size: 13px;
-    width: 100%; box-sizing: border-box;
+    border-radius: 10px; border: 1.5px solid rgba(255,154,61,0.75); background: rgba(0,0,0,0.25);
+    color: #F4EFE4; padding: 9px 12px 9px 34px; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 200px;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .notes-search-wrap input:focus { outline: none; border-color: #FF9A3D; background: rgba(0,0,0,0.35); }
@@ -2714,22 +2627,12 @@
   .note-card {
     position: relative; border-radius: 14px; padding: 16px 18px; min-height: 110px; overflow: visible;
     /* Διπλή, "στρωματοποιημένη" σκιά (κοντινή contact-shadow + μακρινή ambient-shadow) -> πραγματική
-       αίσθηση 3D ανύψωσης αντί για μία μονοδιάστατη σκιά. ΝΕΟ (23/11): + εσωτερικό φωτεινό περίγραμμα στο
-       πάνω μέρος (inset highlight) -> η κάρτα φαίνεται σαν να έχει πραγματικό πάχος/κλίση φωτός από πάνω,
-       όχι flat χρωματιστό ορθογώνιο -- η ζητημένη "3D με επίπεδα" αισθητική. ΝΕΟ (23/11, ζητήθηκε ρητά):
-       + ορατό σκούρο περίγραμμα -> οι κάρτες ξεχωρίζουν καθαρά η μία από την άλλη (ειδικά σε χρώματα
-       κοντά μεταξύ τους) αντί να "λιώνουν" σε ένα συνεχόμενο μπλοκ χρώματος. */
-    border: 1.5px solid rgba(0,0,0,0.22);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -8px rgba(10,6,2,0.5), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -10px 16px -12px rgba(0,0,0,0.18);
-    color: #1B0E04; transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
+       αίσθηση 3D ανύψωσης αντί για μία μονοδιάστατη σκιά. */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -8px rgba(10,6,2,0.5);
+    color: #1B0E04; transition: transform 0.15s ease, box-shadow 0.15s ease;
     animation: calEnterUp 0.4s cubic-bezier(.19,1,.22,1) both;
   }
-  /* ΑΦΑΙΡΕΘΗΚΕ (23/11, ζητήθηκε ρητά ξανασχεδιασμός): η διαγώνια "λάμψη" (sheen) σε κάθε hover ήταν
-     ακριβώς το είδος σκόρπιου, γενικόλογου διακοσμητικού εφέ που καμία πραγματική κορυφαία εφαρμογή
-     σημειώσεων δεν έχει -- η μοναδική σκόπιμη "μαγική" κίνηση αυτού του redesign είναι ΤΩΡΑ το
-     check-mark ολοκλήρωσης (βλ. .note-card-completebtn πιο κάτω). Η κάρτα μένει ήρεμη, ανεβαίνει μόνο
-     με καθαρή σκιά στο hover/press (βλ. .note-card:hover/:active πιο κάτω).
-     Μικρή διαδοχική "είσοδος" για τις πρώτες κάρτες της λίστας (nth-child), ώστε να εμφανίζονται σαν
+  /* Μικρή διαδοχική "είσοδος" για τις πρώτες κάρτες της λίστας (nth-child), ώστε να εμφανίζονται σαν
      κύμα αντί όλες μαζί -> το τρίτο, διακριτικό "μαγικό" άγγιγμα. Καθαρά CSS, καμία αλλαγή στη σειρά/
      λογική απόδοσης των σημειώσεων. */
   .note-card:nth-child(1) { animation-delay: 0.02s; } .note-card:nth-child(2) { animation-delay: 0.06s; }
@@ -2737,13 +2640,10 @@
   .note-card:nth-child(5) { animation-delay: 0.18s; } .note-card:nth-child(6) { animation-delay: 0.22s; }
   .note-card:nth-child(n+7) { animation-delay: 0.26s; }
   .note-card:hover {
-    transform: translateY(-4px) scale(1.015);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 18px 34px -10px rgba(10,6,2,0.6), inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -10px 16px -12px rgba(0,0,0,0.18);
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 14px 28px -10px rgba(10,6,2,0.55);
   }
-  .note-card:active {
-    transform: translateY(-1px) scale(0.99);
-    box-shadow: 0 2px 6px -2px rgba(10,6,2,0.5), inset 0 1px 0 rgba(255,255,255,0.25), inset 0 2px 6px rgba(0,0,0,0.2);
-  }
+  .note-card:active { transform: translateY(0); box-shadow: 0 4px 10px -6px rgba(10,6,2,0.45); }
   /* Μικρή "διπλωμένη γωνία" -> δίνει στην κάρτα την αίσθηση πραγματικού χαρτάκι-σημειώματος,
      όχι γενικό flat rounded-rectangle. Καθαρά διακοσμητικό, καμία αλληλεπίδραση/JS. */
   .note-card::before {
@@ -2755,133 +2655,24 @@
   /* ΝΕΑ 3η διάταξη "λεπτή ράβδος" -> ακόμα πιο λεπτή από τις μπάρες: μόνο ο τίτλος σε μία γραμμή,
      χωρίς προεπισκόπηση κειμένου/ένδειξη υπενθύμισης, ελάχιστο ύψος κάρτας. */
   .notes-thin { display: flex; flex-direction: column; gap: 8px; }
-  .notes-thin .note-card { min-height: unset; padding: 10px 56px 10px 14px; border-radius: 10px; }
-  .notes-thin .note-card-preview, .notes-thin .note-card-reminder-chip { display: none; }
-  .notes-thin .note-card-title-wrap { margin-bottom: 0; padding-right: 0; }
-  .notes-thin .note-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; max-width: 100%; }
-  .notes-thin .note-card-morebtn { top: 50%; transform: translateY(-50%); right: 46px; }
-  .notes-thin .note-card-completebtn { top: 50%; bottom: auto; transform: translateY(-50%); width: 26px; height: 26px; }
-
-  /* ============================================================================
-     ΑΝΑΣΧΕΔΙΑΣΜΟΣ ΚΑΡΤΑΣ (23/11): από 5 πάντα-ορατά εικονίδια -> σε 2 (check + "⋯"). Οι δευτερεύουσες
-     ενέργειες (επεξεργασία/χρώμα/υπενθύμιση/διαγραφή) κρύβονται πίσω από το "⋯" μενού -- πολύ πιο ήρεμη,
-     "ακριβή" εμφάνιση, όπως σε Craft/Notion. ΚΑΜΙΑ αλλαγή στα class names που διαβάζει το JS
-     (.note-card-edit/.note-card-colorbtn/.note-card-bell/.note-card-delbtn/.note-card-completebtn) --
-     μόνο πού/πώς εμφανίζονται οπτικά, βλ. notesRenderList() στο JS. */
-  .note-card-title-wrap { position: relative; margin-bottom: 4px; padding-right: 38px; }
-  .note-card-title {
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3;
-    position: relative; display: inline-block;
-  }
-  /* Η "μαγική" διαγράμμιση -> σχεδιάζεται (scaleX 0->1) ΜΟΝΟ τη στιγμή που ολοκληρώνεται η σημείωση,
-     συγχρονισμένη με το check-mark (βλ. JS: κλάση notes-is-completed προστίθεται με μικρή καθυστέρηση
-     ΜΕΤΑ το κλικ ώστε ο χρήστης να προλάβει να δει την κίνηση πριν η κάρτα φύγει από τη λίστα). */
-  .note-card-title-strike {
-    position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; margin-top: -1px;
-    background: currentColor; opacity: 0.75; border-radius: 2px;
-    transform: scaleX(0); transform-origin: left center; transition: transform 0.32s cubic-bezier(.22,1,.36,1) 0.08s;
-    pointer-events: none;
-  }
-  .note-card.notes-is-completed .note-card-title-strike { transform: scaleX(1); }
-  .note-card.notes-is-completed .note-card-title { opacity: 0.6; }
-  .note-card-preview {
-    font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.5; opacity: 0.85; max-height: 54px;
-    overflow: hidden; padding-right: 38px; transition: opacity 0.25s ease;
-  }
-  .note-card.notes-is-completed .note-card-preview { opacity: 0.45; }
+  .notes-thin .note-card { min-height: unset; padding: 9px 156px 9px 14px; border-radius: 10px; }
+  .notes-thin .note-card-preview { display: none; }
+  .notes-thin .note-card-title { margin-bottom: 0; padding-right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+  .notes-thin .note-card-actions { top: 50%; transform: translateY(-50%); }
+  .notes-thin .note-card-bell-label { display: none; }
+  .note-card-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 6px; padding-right: 74px; }
+  .note-card-preview { font-family: 'Inter', sans-serif; font-size: 12.5px; opacity: 0.85; max-height: 54px; overflow: hidden; padding-right: 74px; }
   .notes-bars .note-card-preview { max-height: 20px; white-space: nowrap; text-overflow: ellipsis; }
-  /* Μικρό "chip" υπενθύμισης κάτω από τον τίτλο -> σαφής, αναγνώσιμη πληροφορία αντί για αχνή
-     ετικέτα σε γωνία (όπως τα "property chips" σε Notion/Linear). */
-  .note-card-reminder-chip {
-    display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px;
-    padding: 3px 9px 3px 7px; border-radius: 20px; background: rgba(0,0,0,0.16);
-    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10.5px; color: inherit; opacity: 0.82;
+  .note-card-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  .note-card-icon-btn {
+    width: 26px; height: 26px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; color: #1B0E04;
+    transition: background 0.15s ease, transform 0.1s ease;
   }
-  .note-card-reminder-chip svg { flex-shrink: 0; opacity: 0.85; }
-  /* "⋯" -> ανοίγει το μενού δευτερευουσών ενεργειών. */
-  .note-card-morebtn {
-    position: absolute; top: 10px; right: 10px; z-index: 4; width: 28px; height: 28px; border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.2); background: rgba(0,0,0,0.14); color: #1B0E04; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; transition: background 0.15s ease, transform 0.1s ease;
-  }
-  .note-card-morebtn:hover { background: rgba(0,0,0,0.24); }
-  .note-card-morebtn:active { transform: scale(0.9); }
-  .note-card-more-menu {
-    position: absolute; top: 42px; right: 10px; z-index: 6; display: none; flex-direction: column;
-    min-width: 172px; background: rgba(20,16,9,0.97); border: 1px solid rgba(255,224,122,0.18);
-    border-radius: 14px; padding: 6px; box-shadow: 0 16px 34px -10px rgba(0,0,0,0.55);
-  }
-  .note-card-more-menu.open { display: flex; animation: notesPopoverPop 0.18s cubic-bezier(.19,1,.22,1) both; }
-  .note-card-menu-item {
-    display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; border: none;
-    background: transparent; cursor: pointer; border-radius: 9px; padding: 9px 10px;
-    color: #F4EFE4; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; text-align: left;
-    transition: background 0.12s ease;
-  }
-  .note-card-menu-item:hover { background: rgba(255,224,122,0.1); }
-  .note-card-menu-item svg { flex-shrink: 0; opacity: 0.9; }
-  .note-card-menu-item.note-card-delbtn { color: #FF8A8A; }
-  .note-card-menu-item.note-card-bell.active { color: #FFD166; }
-  /* Το check-mark ολοκλήρωσης -> η μία, σκόπιμα εντυπωσιακή κίνηση αυτού του redesign (έμπνευση από το
-     γνωστό "tick" του Things 3): δαχτυλίδι που γεμίζει + ✓ που "σχεδιάζεται" γραμμή-γραμμή
-     (stroke-dashoffset πάνω σε SVG με pathLength="1" -> ανεξάρτητο από την πραγματική γεωμετρία). */
-  .note-card-completebtn {
-    position: absolute; bottom: 12px; right: 10px; z-index: 4; width: 30px; height: 30px; border-radius: 50%;
-    border: 2px solid rgba(0,0,0,0.3); background: rgba(0,0,0,0.08); color: transparent; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.22s ease, border-color 0.22s ease, transform 0.15s cubic-bezier(.22,1,.36,1);
-  }
-  /* ΝΕΟ (23/11, ζητήθηκε ρητά): το άδειο (μη ολοκληρωμένο) κουμπί "ανασαίνει" με μια αργή, ομοιόμορφη
-     αύρα -> τραβάει το μάτι χωρίς να ενοχλεί, έτσι ώστε ο χρήστης να καταλαβαίνει αμέσως ότι είναι
-     πατήσιμο. Σταματάει αυτόματα μόλις η σημείωση ολοκληρωθεί (η .active το αντικαθιστά). */
-  .note-card-completebtn:not(.active) { animation: noteCompleteAura 2.6s cubic-bezier(.45,0,.55,1) infinite; --note-aura-rgb: 58,34,74; }
-  /* ΞΑΝΑΔΟΥΛΕΜΕΝΗ (23/11, ζητήθηκε ρητά "κομψό, ελεγκάντ, πρίμιουμ" -- η προηγούμενη εκδοχή, με σχεδόν
-     συμπαγές σκούρο γέμισμα στην κορύφωση, έδειχνε "τρομακτική/απαίσια" κατά τον χρήστη). Τώρα ΔΕΝ γεμίζει
-     ποτέ συμπαγές -- μένει πάντα ένας λεπτός, διάφανος δακτύλιος που απλώς "ανασαίνει": λεπτή γραμμή +
-     απαλή λάμψη (blur) γύρω του + ελάχιστο "φούσκωμα" (scale 1 -> 1.07), σε αργό, ήρεμο ρυθμό. Το χρώμα
-     εξακολουθεί να διαλέγεται ΠΑΝΤΑ ώστε να ξεχωρίζει από το φόντο της κάρτας (--note-aura-rgb, βλ.
-     notesAuraRgb), αλλά πλέον σε πιο απαλή, βαθιά μελιτζανί απόχρωση αντί για σχεδόν-μαύρο. */
-  @keyframes noteCompleteAura {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(var(--note-aura-rgb),0); background: rgba(var(--note-aura-rgb),0.04); border-color: rgba(var(--note-aura-rgb),0.22); transform: scale(1); }
-    50% { box-shadow: 0 0 13px 2px rgba(var(--note-aura-rgb),0.42); background: rgba(var(--note-aura-rgb),0.16); border-color: rgba(var(--note-aura-rgb),0.85); transform: scale(1.07); }
-  }
-  /* ΝΕΟ (23/11, ζητήθηκε ρητά "αύρα... ξεχωριστό, μαγικό και πρίμιουμ"): πάνω από την ήρεμη "αναπνοή",
-     προστίθεται ένας λεπτός, περιστρεφόμενος δακτύλιος-φωτοστέφανο (δύο αποχρώσεις -- η χρωματιστή αντίθεση
-     της κάρτας + μια ζεστή χρυσή πινελιά) που σβήνει/ανάβει μαζί με τον παλμό -> δίνει μια πιο "μαγική",
-     απαλή λάμψη αντί για απλή αναλαμπή. Το ::after είναι ΜΟΝΟ διακοσμητικό (pointer-events:none) -> δεν
-     επηρεάζει καθόλου το πάτημα/τη λογική του κουμπιού. */
-  .note-card-completebtn:not(.active) { position: absolute; }
-  .note-card-completebtn:not(.active)::after {
-    content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
-    background: conic-gradient(from 0deg, transparent 0%, rgba(var(--note-aura-rgb),0.95) 14%, transparent 32%,
-      transparent 60%, rgba(255,214,140,0.9) 76%, transparent 96%);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
-    opacity: 0; filter: blur(0.3px);
-    animation: noteCompleteShimmerFade 2.6s cubic-bezier(.45,0,.55,1) infinite, noteCompleteShimmerSpin 6.5s linear infinite;
-  }
-  @keyframes noteCompleteShimmerFade { 0%, 100% { opacity: 0; } 50% { opacity: 0.95; } }
-  @keyframes noteCompleteShimmerSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) {
-    .note-card-completebtn:not(.active) { animation: none; }
-    .note-card-completebtn:not(.active)::after { animation: none; opacity: 0; }
-  }
-  .note-card-completebtn:hover { border-color: rgba(0,0,0,0.5); }
-  .note-card-completebtn:active { transform: scale(0.88); }
-  .note-card-completebtn svg { width: 15px; height: 15px; overflow: visible; }
-  .note-card-completebtn svg path {
-    fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.3s ease 0.05s;
-  }
-  .note-card-completebtn.active { border-color: transparent; color: #1B0E04; }
-  .note-card-completebtn.active svg path { stroke-dashoffset: 0; }
-  /* Σύντομος "παλμός ικανοποίησης" στο ίδιο το κουμπί τη στιγμή που ολοκληρώνεται. */
-  .note-card.notes-completing-anim .note-card-completebtn { animation: noteCompletePulse 0.42s cubic-bezier(.22,1,.36,1); }
-  @keyframes noteCompletePulse { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) {
-    .note-card-completebtn svg path, .note-card-title-strike { transition: none; }
-    .note-card.notes-completing-anim .note-card-completebtn { animation: none; }
-  }
+  .note-card-icon-btn:hover { background: rgba(0,0,0,0.26); }
+  .note-card-icon-btn:active { transform: scale(0.9); }
+  .note-card-bell.active { box-shadow: 0 0 0 2px rgba(0,0,0,0.15); } /* το χρώμα ορίζεται δυναμικά inline ανά κάρτα, βλ. notesRenderList() */
+  .note-card-bell-label { position: absolute; top: 38px; right: 10px; font-size: 9.5px; font-family: 'Inter', sans-serif; color: rgba(0,0,0,0.6); font-weight: 600; text-align: right; max-width: 130px; }
   /* Κόκκινο αστεράκι -> εμφανίζεται πάνω-δεξιά στην κάρτα όταν μια υπενθύμιση "πυροδοτήθηκε" αλλά ο
      χρήστης δεν το έχει ακόμα δει/επιβεβαιώσει (reminder.fired=true, acknowledged=false). Κλικ πάνω του
      δείχνει "Η Υπενθύμιση πραγματοποιήθηκε!" και εξαφανίζεται. */
@@ -2918,22 +2709,15 @@
     padding: 10px 18px; color: #F4EFE4; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.4); max-width: 80vw; text-align: center;
   }
-  /* ΤΩΡΑ ζει ΜΕΣΑ στο .note-card-more-menu (κάτω από τη σειρά "Χρώμα") -> position:static, δεν χρειάζεται
-     πια δικές της απόλυτες συντεταγμένες πάνω στην κάρτα. */
   .note-card-color-palette {
-    position: static; display: none; gap: 6px; background: transparent;
-    padding: 6px 4px 2px; margin-top: 2px;
+    position: absolute; top: 42px; right: 10px; display: none; gap: 5px; background: rgba(0,0,0,0.75);
+    padding: 6px; border-radius: 10px; z-index: 5;
   }
-  .note-card-color-palette.open { display: flex; flex-wrap: wrap; width: auto; }
+  .note-card-color-palette.open { display: flex; flex-wrap: wrap; width: 116px; }
 
   /* ΔΙΟΡΘΩΣΗ (ζητήθηκε ρητά): πριν το σκούρο backdrop ήταν πολύ διάφανο (0.72) -> το ημερολόγιο "ξεχώριζε"
      έντονα πίσω από τον editor, δίνοντας εντύπωση λάθος τοποθέτησης. Τώρα: αδιαφανές, θαμπωμένο "γυαλί"
      backdrop -> ξεκάθαρος διαχωρισμός editor/φόντου + η ζητημένη "glass" αισθητική. */
-  /* ΑΝΑΙΡΕΘΗΚΕ (23/11, εντοπίστηκε πραγματικό bug): είχε προστεθεί rotateX() 3D κλίση εδώ, αλλά ΟΠΟΙΟΔΗΠΟΤΕ
-     transform (ακόμα και rotateX(0deg) που μένει μόνιμα ενεργό λόγω animation-fill-mode:both) πάνω στο
-     .notes-editor-panel χαλάει το containing-block του δικού του #noteTitleInput (position:sticky) -- η
-     επικεφαλίδα εμφανιζόταν μετατοπισμένη/"πλάγια". Επιστροφή στο απλό, δοκιμασμένο translateY+scale pop
-     -- ΧΩΡΙΣ transform-residue στον γονέα μετά το τέλος του animation. */
   @keyframes notesModalPop {
     from { opacity: 0; transform: translateY(10px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
@@ -2953,78 +2737,39 @@
     /* Top-anchored (όχι πια κεντραρισμένο κάθετα) + μικρότερο μέγιστο ύψος -> επικεφαλίδα ΚΑΙ κυρίως
        κείμενο παραμένουν μαζί μέσα στο ορατό πεδίο ακόμα κι όταν εμφανίζεται το πληκτρολόγιο του κινητού
        (που "τρώει" το κάτω μισό της οθόνης). Γυάλινο πάνελ: θαμπωμένο, ημιδιάφανο φόντο + φωτεινό περίγραμμα
-       αντί για συμπαγές σκούρο χρώμα -> ταιριάζει με τη "glass" αισθητική που ζητήθηκε.
-       ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά "απίστευτα όμορφο", "περιγράμματα", "ανάγλυφα και με επίπεδα"):
-       δεύτερο, εσωτερικό περίγραμμα (inset) + πιο πλούσια σκιά -> το πάνελ δείχνει σαν ανάγλυφο, χρυσό-
-       περιχειλωμένο βιβλίο σημειώσεων που "επιπλέει" πάνω από το φόντο, όχι επίπεδο ορθογώνιο. */
+       αντί για συμπαγές σκούρο χρώμα -> ταιριάζει με τη "glass" αισθητική που ζητήθηκε. */
     position: relative; width: min(640px, 92vw); max-height: 74vh; overflow-y: auto; overflow-x: hidden;
-    background: linear-gradient(165deg, rgba(42,35,19,0.94), rgba(18,14,8,0.97));
+    background: linear-gradient(165deg, rgba(40,33,18,0.92), rgba(20,16,9,0.95));
     backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border-radius: 22px; padding: 22px;
-    box-shadow: 0 28px 70px -12px rgba(0,0,0,0.65), 0 2px 0 rgba(255,224,122,0.12) inset, 0 0 0 1px rgba(0,0,0,0.4),
-      inset 0 0 0 5px rgba(10,8,4,0.3), inset 0 0 0 6px rgba(255,214,140,0.1);
-    border: 1px solid rgba(255,224,122,0.22);
+    border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px -10px rgba(0,0,0,0.6), 0 1px 0 rgba(255,224,122,0.1) inset;
+    border: 1px solid rgba(255,224,122,0.16);
   }
   /* "Pop in" κάθε φορά που ανοίγει το μενού σημείωσης -> ζητήθηκε ρητά εντυπωσιακό άνοιγμα παραθύρων. */
-  .notes-editor-overlay.open .notes-editor-panel { animation: notesModalPop 0.38s cubic-bezier(.19,1,.22,1) both; }
-  @media (prefers-reduced-motion: reduce) {
-    .notes-editor-overlay.open .notes-editor-panel { animation: none; }
-  }
+  .notes-editor-overlay.open .notes-editor-panel { animation: notesModalPop 0.3s cubic-bezier(.19,1,.22,1) both; }
   .notes-title-input {
     /* ΔΙΟΡΘΩΣΗ (ζητήθηκε ρητά - "ασχημα τοποθετημένη", "φαίνεται από πίσω"): το backdrop-filter blur πάνω
        σε ημιδιάφανο φόντο άφηνε να "περνάει"/ξεθωριάζει το περιεχόμενο που κυλούσε από κάτω της (π.χ. το
        popover λινκ) μέσα από τον θόλωμα -> φαινόταν σαν "φάντασμα" κειμένου πίσω από τον τίτλο. Τώρα το
        φόντο είναι αρκετά αδιαφανές ΧΩΡΙΣ δικό της blur -> κρύβει πλήρως ό,τι κυλάει από κάτω της. */
-    /* ΔΙΟΡΘΩΣΗ (23/11, ζητήθηκε ρητά - το πεδίο δεν έφτανε ως τη δεξιά άκρη, άφηνε κενό ~45px, γι' αυτό
-       φαινόταν μετατοπισμένο αριστερά αντί για κεντραρισμένο): το γενικό κανόνα input[type=text] { width:100%
-       } (πιο ψηλά στο CSS) είχε ΜΕΓΑΛΥΤΕΡΗ ειδικότητα (type+attribute selector) από το .notes-title-input
-       (μόνο class selector) και "νικούσε" το δικό μας width, ΟΣΟ ΚΙ ΑΝ ερχόταν αργότερα στον κώδικα -> το
-       πεδίο έμενε στο 100% του πλάτους περιεχομένου (χωρίς το "+44px" bleed), με το κείμενο μεν κεντραρισμένο
-       ΜΕΣΑ στο ίδιο το (πιο στενό) πεδίο, αλλά το ίδιο το πεδίο να μην απλώνεται ως τη δεξιά άκρη του πάνελ.
-       Το !important εδώ εξασφαλίζει ότι ΤΟ ΔΙΚΟ ΜΑΣ πλάτος υπερισχύει πάντα. */
-    width: calc(100% + 44px) !important; box-sizing: border-box; border: none; border-bottom: 1.5px solid rgba(255,214,140,0.5);
-    border-radius: 22px 22px 0 0;
-    background: linear-gradient(180deg, rgba(255,224,122,0.1), rgba(10,7,3,0.4) 55%, rgba(10,7,3,0.5));
-    color: #FFF3D9; font-family: 'Space Grotesk', sans-serif; font-weight: 700; text-align: center;
-    letter-spacing: 0.015em; font-size: 19px; padding: 20px 26px 17px; margin: -22px -22px 18px;
-    /* ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά "στοίχισέ το στη μέση" + "ανάγλυφα"): κεντραρισμένο κείμενο (ήδη
-       υπήρχε) + τώρα "χαραγμένη" (engraved) εμφάνιση μέσω inset σκιάς πάνω/κάτω -> δείχνει σαν τίτλος
-       σκαλισμένος στο εξώφυλλο ενός βιβλίου σημειώσεων, όχι απλό πεδίο εισαγωγής. */
-    box-shadow: inset 0 3px 7px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,224,122,0.1);
+    width: calc(100% + 44px); box-sizing: border-box; border: none; border-bottom: 1.5px solid rgba(255,154,61,0.55);
+    border-radius: 20px 20px 0 0; background: rgba(17,13,6,0.97);
+    color: #F4EFE4; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 18px; padding: 16px 22px 14px; margin: -22px -22px 16px;
     /* "Κολλάει" στην κορυφή του editor όσο ο χρήστης κάνει scroll στο κυρίως κείμενο -> παραμένει ΠΑΝΤΑ
        ορατή μαζί με το σώμα της σημείωσης, δεν εξαφανίζεται πια από το οπτικό πεδίο. */
-    position: sticky; top: -22px; z-index: 5; transition: box-shadow 0.2s ease;
+    position: sticky; top: -22px; z-index: 5;
   }
-  .notes-title-input::placeholder { color: rgba(244,239,228,0.26); font-weight: 500; }
-  .notes-title-input:focus {
-    box-shadow: inset 0 3px 7px rgba(0,0,0,0.55), inset 0 -1px 0 rgba(255,224,122,0.14), 0 0 0 3px rgba(255,154,61,0.18);
-  }
-  /* ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά "περιγράμματα", "ανάγλυφα και με επίπεδα"): η γραμμή εργαλείων
-     έγινε δικός της "δίσκος" (tray) -- ξεχωριστό, χαραγμένο (inset) επίπεδο μέσα στο πάνελ, που κρατάει τα
-     εργαλεία -> ξεκάθαρη οπτική ιεραρχία: πάνελ -> δίσκος εργαλείων -> κάθε κουμπί. */
-  .notes-toolbar {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; position: relative;
-    padding: 9px 10px; border-radius: 15px; border: 1px solid rgba(255,224,122,0.16);
-    background: rgba(0,0,0,0.22); box-shadow: inset 0 2px 5px rgba(0,0,0,0.4);
-  }
+  .notes-toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; position: relative; }
   .notes-tool-btn {
-    /* "Ανάγλυφο" (embossed/relief) κουμπί: φωτεινή ανταύγεια στην κορυφή (σαν να φωτίζεται από πάνω) +
-       σκούρα σκιά στον πάτο ΜΕΣΑ στο ίδιο το κουμπί, συν ρίψη σκιάς από κάτω -> δίνει αίσθηση τρισδιάστατου,
-       ανυψωμένου πλήκτρου αντί για επίπεδο, "κολλημένο" εικονίδιο πάνω στο φόντο. */
-    width: 38px; height: 38px; border-radius: 11px; border: 1px solid rgba(255,224,122,0.3); cursor: pointer;
-    background: linear-gradient(180deg, rgba(255,224,122,0.14), rgba(255,224,122,0.03));
-    color: #F4EFE4; display: flex; align-items: center; justify-content: center;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 3px rgba(0,0,0,0.3), 0 3px 6px -2px rgba(0,0,0,0.45);
-    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,224,122,0.14); cursor: pointer;
+    background: rgba(255,224,122,0.05); color: #F4EFE4; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s ease, transform 0.1s ease;
   }
-  .notes-tool-btn:hover { background: linear-gradient(180deg, rgba(255,224,122,0.22), rgba(255,224,122,0.05)); }
-  .notes-tool-btn:active {
-    transform: scale(0.94) translateY(1px);
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,255,255,0.08);
-  }
+  .notes-tool-btn:hover { background: rgba(255,224,122,0.12); }
+  .notes-tool-btn:active { transform: scale(0.92); }
   .notes-tool-btn.active {
     background: linear-gradient(135deg, #FF9A3D, #C2571A); color: #1B0E04; border-color: transparent;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 3px rgba(130,50,10,0.4), 0 4px 10px -3px rgba(255,154,61,0.65);
+    box-shadow: 0 4px 10px -4px rgba(255,154,61,0.6);
   }
   .notes-color-palette {
     display: flex; position: absolute; top: 44px; left: 78px; gap: 7px; background: rgba(20,16,9,0.97);
@@ -3065,46 +2810,18 @@
   .notes-search-in-note-wrap { position: relative; flex: 1 1 100%; margin-top: 6px; }
   .notes-search-in-note-wrap input { width: 100%; box-sizing: border-box; }
   .notes-body-editable {
-    /* ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά "ανάγλυφα"): "βυθισμένη" (sunken/engraved) επιφάνεια γραφής --
-       inset σκιά γύρω-γύρω σαν να είναι σκαλισμένη μέσα στο πάνελ, αντί για επίπεδο ορθογώνιο -> ο χρήστης
-       νιώθει ότι γράφει ΜΕΣΑ σε μια σελίδα, όχι πάνω σε ένα κουτί. */
-    min-height: 150px; max-height: 30vh; overflow-y: auto; border-radius: 15px; border: 1px solid rgba(255,224,122,0.18);
-    background: linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.22));
-    box-shadow: inset 0 3px 8px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(0,0,0,0.2);
-    color: #F4EFE4; padding: 16px; font-family: 'Inter', sans-serif; font-size: 14px;
-    line-height: 1.65; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    min-height: 140px; max-height: 30vh; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(255,224,122,0.12);
+    background: rgba(0,0,0,0.28); color: #F4EFE4; padding: 14px; font-family: 'Inter', sans-serif; font-size: 14px;
+    line-height: 1.6; outline: none; transition: border-color 0.15s ease;
   }
-  .notes-body-editable:focus {
-    border-color: rgba(255,154,61,0.6);
-    box-shadow: inset 0 3px 8px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,154,61,0.14);
-  }
+  .notes-body-editable:focus { border-color: rgba(255,154,61,0.6); }
   .notes-body-editable:empty:before { content: attr(data-placeholder); color: #6B6878; }
   .notes-body-editable img { max-width: 90px; max-height: 90px; border-radius: 8px; cursor: zoom-in; margin: 4px; vertical-align: middle; }
   .notes-body-editable a { color: #8FCBFF; text-decoration: underline; }
   .notes-body-editable mark.note-search-hit { background: #FFD166; color: #1B0E04; border-radius: 3px; }
-  .notes-editor-actions { display: flex; gap: 10px; margin-top: 18px; }
-  /* ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά "ανάγλυφα"): τα δύο κουμπιά παίρνουν "φυσικό", πατήσιμο ύφος --
-     φωτεινή γραμμή στην κορυφή + ρίψη σκιάς από κάτω σαν ανυψωμένο πλήκτρο, και "βυθίζονται" ελαφρώς
-     (active) όταν πατιούνται -> μόνο εδώ, το βασικό .support-send-btn/.ghost αλλού στην εφαρμογή μένει
-     ανέπαφο. */
-  .notes-editor-actions .support-send-btn {
-    flex: 1; border-radius: 13px; white-space: nowrap;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 4px rgba(130,50,10,0.35), 0 6px 16px -5px rgba(255,154,61,0.55);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-  }
-  .notes-editor-actions .support-send-btn:active {
-    transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(90,35,5,0.4), 0 2px 6px -3px rgba(255,154,61,0.4);
-  }
-  .notes-editor-actions .ghost {
-    flex: 0 0 auto; width: auto; padding: 12px 22px; border-radius: 13px;
-    border: 1px solid rgba(255,224,122,0.25); background: rgba(255,224,122,0.05);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -2px 3px rgba(0,0,0,0.25), 0 3px 8px -3px rgba(0,0,0,0.4);
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
-  }
-  .notes-editor-actions .ghost:hover { background: rgba(255,224,122,0.1); }
-  .notes-editor-actions .ghost:active {
-    transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
-  }
+  .notes-editor-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .notes-editor-actions .support-send-btn { flex: 1; }
+  .notes-editor-actions .ghost { flex: 0 0 auto; width: auto; padding: 12px 20px; }
 
   .notes-lightbox {
     position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center;
@@ -5723,20 +5440,15 @@
   }
   .cal-notes-section {
     position: relative; isolation: isolate; overflow: visible;
-    background: linear-gradient(175deg, #241D10, #1A1509);
-    border: 1px solid rgba(255,224,122,0.12); border-radius: 20px; padding: 20px 16px 18px;
-    /* ΝΕΟ (23/11): τέταρτη, εσωτερική σκιά (inset) πάνω στην παλιά στοίβα -> δίνει στο ίδιο το πάνελ μια
-       ελαφρά "βυθισμένη" (recessed) αίσθηση, σαν βαθιά σκαλισμένο πλαίσιο αντί για flat κουτί -- η ζητημένη
-       "3D με επίπεδα" αισθητική, χωρίς να αλλάζει το layout/περιεχόμενο. */
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 14px 30px -14px rgba(0,0,0,0.65), 0 30px 54px -28px rgba(255,224,122,0.14),
-                inset 0 1px 0 rgba(255,224,122,0.08), inset 0 -18px 30px -24px rgba(0,0,0,0.5);
+    background: #201A0D; border: 1px solid rgba(255,224,122,0.1); border-radius: 20px; padding: 20px 16px 18px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 14px 30px -14px rgba(0,0,0,0.65), 0 30px 54px -28px rgba(255,224,122,0.14);
     animation: calEnterUp 0.5s 0.14s cubic-bezier(.19,1,.22,1) both;
   }
-  /* ΑΦΑΙΡΕΘΗΚΕ (23/11, ζητήθηκε ρητά ξανασχεδιασμός): τα δύο "αναπνέοντα" φωτεινά blobs φόντου ήταν
-     ακριβώς το είδος γενικόλογου, διάχυτου διακοσμητικού εφέ που καμία πραγματική κορυφαία εφαρμογή
-     σημειώσεων δεν έχει (Apple Notes/Things/Craft/Keep κρατάνε το φόντο ήρεμο και αφήνουν ΜΙΑ
-     συγκεκριμένη κίνηση να κάνει την εντύπωση -- εδώ αυτή είναι το check-mark ολοκλήρωσης, βλ.
-     .note-card-completebtn). Το ίδιο το πάνελ μένει με την ήδη υπάρχουσα, ήρεμη "βυθισμένη" σκιά. */
+  .cal-notes-section::before {
+    content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(36px); pointer-events: none;
+    width: 170px; height: 170px; top: -50px; right: -40px;
+    background: radial-gradient(circle, rgba(255,224,122,0.16), transparent 70%);
+  }
 
   .e-txt {
     background: linear-gradient(135deg, #4DE8FF 0%, #3D6BFF 100%);
@@ -6992,21 +6704,6 @@
   .award-bar-txt { display: flex; flex-direction: column; }
   .award-bar-title { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 15.5px; letter-spacing: 0.01em; }
   .award-bar-sub { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 10px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
-  /* ΝΕΟ (ζητήθηκε ρητά): Bonus/XP/Εξέλιξη/Κατακτήσεις/Ανταμοιβές προσωρινά παροπλισμένα -> ΚΡΥΜΜΕΝΑ εντελώς
-     από τους κανονικούς χρήστες, ορατά ΜΟΝΟ στον admin λογαριασμό (isSupportAdmin()) με πολύ αχνή/dimmed
-     υφή ώστε ο admin να θυμάται ότι είναι σκόπιμα απενεργοποιημένα, μέχρι να ζητηθεί η επαναφορά τους.
-     ΚΑΜΙΑ αλλαγή σε κανέναν μηχανισμό/αλγόριθμο υπολογισμού (π.χ. XP Engine, emblems) -> μόνο ορατότητα UI.
-     Βλ. applyPausedFeaturesVisibility() στο JS. Επαναφορά ενός ή όλων -> αφαίρεση της κλάσης
-     "paused-feature" από το/τα αντίστοιχο/α στοιχείο/α παρακάτω στο HTML, τίποτα άλλο. */
-  .award-bar-wrap.paused-feature,
-  .xp-top-row.paused-feature { display: none !important; }
-  body.show-paused-features .award-bar-wrap.paused-feature { display: flex !important; opacity: 0.38; filter: grayscale(75%); }
-  body.show-paused-features .xp-top-row.paused-feature { display: flex !important; opacity: 0.42; filter: grayscale(75%); }
-  .paused-feature-lock-badge {
-    font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.03em;
-    color: #6B4400; margin-top: 2px; text-transform: none; opacity: 0.9;
-  }
-
   .award-bar-wrap.align-l { display: flex; justify-content: flex-start; }
   .award-bar-wrap.align-l .award-bar { border-radius: 0 18px 18px 0; flex-direction: row; }
   .award-bar-wrap.align-r { display: flex; justify-content: flex-end; }
@@ -7774,9 +7471,6 @@
          data-tab="suggestions" -> ο ήδη υπάρχον, γενικός .home-box click handler (γραμμή ~13484) το κάνει
          αυτόματα να "πατάει" το σωστό tab, καμία επιπλέον αλλαγή JS χρειάστηκε. -->
     <div class="home-box" data-tab="suggestions">Υποστήριξη/Προτάσεις</div>
-    <!-- ΝΕΟ (ζητήθηκε ρητά): κύριο tab-συλλογή όλων των βιντεάκια εξήγησης της εφαρμογής, ένα ανά tab,
-         ώστε ο χρήστης να μπορεί να ανοίξει συγκεκριμένα αυτό που θέλει. Ορατό σε ΟΛΟΥΣ (κανένα gate). -->
-    <div class="home-box" data-tab="tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
     <div class="home-box" data-tab="support" id="supportHomeBox" style="display:none;">Support</div>
     <div class="home-box" data-tab="adminstats" id="adminStatsHomeBox" style="display:none;">📊 Στατιστικά Χρηστών</div>
     <div class="home-box" data-tab="geoadmin" id="geoAdminHomeBox" style="display:none;">📍 GeoAPI</div>
@@ -7806,7 +7500,6 @@
          μηνυμάτων (ίδια IDs: supportGroupToggle/supportGroupBody/supportComposeSubtab/κλπ) απλά μετακόμισε
          μέσα στο νέο panel-suggestions παρακάτω -> ΚΑΜΙΑ αλλαγή στο πώς υπολογίζεται/λειτουργεί το περιεχόμενο. -->
     <div class="tab" data-tab="suggestions">Υποστήριξη/Προτάσεις</div>
-    <div class="tab" data-tab="tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
     <div class="tab" data-tab="support" id="supportTab" style="display:none;">Support<span class="support-admin-badge" id="supportAdminBadge" style="display:none;">0</span></div>
     <div class="tab" data-tab="adminstats" id="adminStatsTab" style="display:none;">📊 Στατιστικά Χρηστών</div>
     <div class="tab" data-tab="geoadmin" id="geoAdminTab" style="display:none;">📍 GeoAPI</div>
@@ -7845,12 +7538,10 @@
           <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg>
         </button>
         <input type="file" id="noteImageFileInput" accept="image/*" style="display:none;">
-        <!-- ΑΦΑΙΡΕΘΗΚΕ (ζητήθηκε ρητά, 23/11): το πεδίο "Αναζήτηση στη σημείωση" (search ΜΕΣΑ σε μία
-             ανοιχτή σημείωση) αφαιρέθηκε από εδώ -- η αναζήτηση σημειώσεων πρέπει να υπάρχει ΜΟΝΟ στο
-             κεντρικό μενού της λίστας σημειώσεων (#notesSearchInput, βλ. panel-notes), όχι μέσα στον
-             editor μίας μεμονωμένης σημείωσης. Τα σχετικά JS references (notesOpenEditor/listener
-             παρακάτω) αφαιρέθηκαν μαζί -- οι συναρτήσεις notesHighlightSearch/notesClearHighlights
-             παραμένουν ορισμένες (αχρησιμοποίητες πλέον εδώ) αλλά δεν καλούνται πουθενά, ασφαλές. -->
+        <div class="notes-search-in-note-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" class="notes-search-icon"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          <input type="text" id="noteSearchInNoteInput" placeholder="Αναζήτηση στη σημείωση...">
+        </div>
       </div>
       <div class="notes-link-popover" id="noteLinkPopover">
         <label class="field-label">Πρόσθεσε λινκ</label>
@@ -7875,10 +7566,6 @@
 
   <!-- ΣΗΜΕΙΩΣΕΙΣ — Image lightbox -->
   <div class="notes-lightbox" id="notesLightbox"><img id="notesLightboxImg" src="" alt=""></div>
-
-  <!-- ΣΗΜΕΙΩΣΕΙΣ — "φούσκα" εξήγησης κουμπιού ολοκλήρωσης (εμφανίζεται ΜΙΑ φορά σε όλη τη ζωή της
-       εφαρμογής, βλ. notesShowCompleteHint() στο JS). -->
-  <div class="notes-complete-hint" id="notesCompleteHint"></div>
 
   <!-- ΣΗΜΕΙΩΣΕΙΣ — Delete confirm modal -->
   <div class="notes-confirm-overlay" id="notesDeleteConfirmOverlay">
@@ -7935,75 +7622,6 @@
         <button class="support-send-btn" id="supportSendBtn">Αποστολή</button>
         <div class="support-send-status" id="supportSendStatus"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ΝΕΟ (ζητήθηκε ρητά): tab "Ανάλυση του app με βοηθητικά Βίντεο" -> όλα τα βιντεάκια εξήγησης που
-       φτιάξαμε, ένα-ένα, με επικεφαλίδα ώστε να ξέρει ο χρήστης τι είναι το καθένα πριν το ανοίξει. Το
-       κάθε <video> μπαίνει στο DOM lazy (μόνο όταν ανοίγει το item) -> βλ. initTutorialVideosPanel() στο JS.
-       Σειρά: ίδια με τη σειρά των κουτιών στο κεντρικό μενού. Το "Avatars" δεν έχει ακόμα βιντεάκι. Τα
-       admin-only tabs (Support/Στατιστικά Χρηστών/GeoAPI) παραλείπονται σκόπιμα -> ποτέ δεν βλέπει ο
-       απλός χρήστης τέτοιο περιεχόμενο. Τα αρχεία βίντεο είναι συμπιεσμένα (H.264, CRF 27, χωρίς ήχο
-       αφού δεν υπήρχε ποτέ ηχητικό κομμάτι) -> ~26MB συνολικά και για τα 14, αντί για ~70MB πριν τη
-       συμπίεση, χωρίς καμία ορατή απώλεια ευκρίνειας στο κείμενο/UI (ελέγχθηκε με σύγκριση καρέ προς καρέ). -->
-  <div class="panel" id="panel-tutorials">
-    <div class="note">Εδώ θα βρίσκεις όλα τα βιντεάκια εξήγησης της εφαρμογής, ένα για κάθε tab — πάτα πάνω σε όποιο θέλεις για να ανοίξει και να παίξει.</div>
-
-    <div class="tutvid-item" data-video="Video_tutorial_steps.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">👣</span><span class="tutvid-meta"><span class="tutvid-title">Βήματα</span><span class="tutvid-desc">Καταγραφή βημάτων, στατιστικά ημέρας και ιστορικό.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_run.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🏃</span><span class="tutvid-meta"><span class="tutvid-title">Τρέξιμο</span><span class="tutvid-desc">Καταγραφή διαδρομής, ταχύτητα, ρεκόρ.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_water.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">💧</span><span class="tutvid-meta"><span class="tutvid-title">Νερό</span><span class="tutvid-desc">Ρουτίνα ενυδάτωσης και υπενθυμίσεις.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_cig.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🚬</span><span class="tutvid-meta"><span class="tutvid-title">Τσιγάρο</span><span class="tutvid-desc">Καταγραφή κατανάλωσης και πρόοδος μείωσης.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_alc.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🍷</span><span class="tutvid-meta"><span class="tutvid-title">Αλκοόλ</span><span class="tutvid-desc">Καταγραφή κατανάλωσης αλκοόλ και στατιστικά.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_sleep.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">😴</span><span class="tutvid-meta"><span class="tutvid-title">Ύπνος</span><span class="tutvid-desc">Καταγραφή ύπνου, ποιότητα και σύνολα.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_food.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🍽️</span><span class="tutvid-meta"><span class="tutvid-title">Φαγητό</span><span class="tutvid-desc">Καταγραφή γευμάτων, θερμίδες και αναζήτηση τροφίμων.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_awards.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🏅</span><span class="tutvid-meta"><span class="tutvid-title">Βραβεία-Bonus (Εμβλήματα)</span><span class="tutvid-desc">Η συλλογή εμβλημάτων σου και πώς ξεκλειδώνουν αυτόματα.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_exercise.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">💪</span><span class="tutvid-meta"><span class="tutvid-title">Γυμναστική</span><span class="tutvid-desc">Βιβλιοθήκη ασκήσεων και καταγραφή προπόνησης.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_notes.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🗒️</span><span class="tutvid-meta"><span class="tutvid-title">Ημερολόγιο &amp; Προσωπικές Σημειώσεις</span><span class="tutvid-desc">Ημερολόγιο γεγονότων και προσωπικές σημειώσεις.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_friends.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🧑‍🤝‍🧑</span><span class="tutvid-meta"><span class="tutvid-title">Φίλοι</span><span class="tutvid-desc">Σύνδεση με φίλους και παρακολούθηση προόδου μαζί.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_relax.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🎧</span><span class="tutvid-meta"><span class="tutvid-title">Relaxation Music</span><span class="tutvid-desc">Ζωντανά παραγόμενοι ήχοι χαλάρωσης, χωρίς πνευματικά δικαιώματα.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_together.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">🤝</span><span class="tutvid-meta"><span class="tutvid-title">FYTRA Together</span><span class="tutvid-desc">Κοινές προκλήσεις/αναμετρήσεις με φίλους σε πραγματικό χρόνο.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
-    </div>
-    <div class="tutvid-item" data-video="Video_tutorial_suggestions.mp4">
-      <button class="tutvid-header"><span class="tutvid-icon">💬</span><span class="tutvid-meta"><span class="tutvid-title">Υποστήριξη/Προτάσεις</span><span class="tutvid-desc">Πώς στέλνεις μήνυμα/πρόταση στην ομάδα υποστήριξης.</span></span><span class="tutvid-arrow">▾</span></button>
-      <div class="tutvid-body"></div>
     </div>
   </div>
 
@@ -10807,14 +10425,11 @@
 
   <div class="panel" id="panel-awards">
     <div id="awardsMainList">
-      <!-- ΝΕΟ (ζητήθηκε ρητά): Bonus/XP/Εξέλιξη/Κατακτήσεις/Ανταμοιβές -> κλάση "paused-feature" σε 5 από
-           τα 6 (όλα εκτός "Εμβλήματα") -> κρυμμένα για κανονικούς χρήστες, αχνά/dimmed ΜΟΝΟ για τον admin
-           (βλ. applyPausedFeaturesVisibility() στο JS + CSS σχόλιο λίγο πιο πάνω σε αυτό το αρχείο). -->
-      <div class="award-bar-wrap align-l paused-feature"><div class="award-bar" data-sub="bonus"><div class="award-bar-icon">🎁</div><div class="award-bar-txt"><div class="award-bar-title">Bonus</div><div class="award-bar-sub">Έξτρα ανταμοιβές</div></div></div></div>
-      <div class="award-bar-wrap align-r paused-feature"><div class="award-bar" data-sub="xp"><div class="award-bar-icon">⚡</div><div class="award-bar-txt"><div class="award-bar-title">XP</div><div class="award-bar-sub">Πόντοι εμπειρίας</div></div></div></div>
-      <div class="award-bar-wrap align-l paused-feature"><div class="award-bar" data-sub="evolution"><div class="award-bar-icon">📈</div><div class="award-bar-txt"><div class="award-bar-title">Εξέλιξη</div><div class="award-bar-sub">Η πρόοδός σου</div></div></div></div>
-      <div class="award-bar-wrap align-r paused-feature"><div class="award-bar" data-sub="achievements"><div class="award-bar-icon">🏆</div><div class="award-bar-txt"><div class="award-bar-title">Κατακτήσεις</div><div class="award-bar-sub">Στόχοι που πέτυχες</div></div></div></div>
-      <div class="award-bar-wrap align-l paused-feature"><div class="award-bar" data-sub="rewards"><div class="award-bar-icon">🎖️</div><div class="award-bar-txt"><div class="award-bar-title">Ανταμοιβές</div><div class="award-bar-sub">Ό,τι κέρδισες</div></div></div></div>
+      <div class="award-bar-wrap align-l"><div class="award-bar" data-sub="bonus"><div class="award-bar-icon">🎁</div><div class="award-bar-txt"><div class="award-bar-title">Bonus</div><div class="award-bar-sub">Έξτρα ανταμοιβές</div></div></div></div>
+      <div class="award-bar-wrap align-r"><div class="award-bar" data-sub="xp"><div class="award-bar-icon">⚡</div><div class="award-bar-txt"><div class="award-bar-title">XP</div><div class="award-bar-sub">Πόντοι εμπειρίας</div></div></div></div>
+      <div class="award-bar-wrap align-l"><div class="award-bar" data-sub="evolution"><div class="award-bar-icon">📈</div><div class="award-bar-txt"><div class="award-bar-title">Εξέλιξη</div><div class="award-bar-sub">Η πρόοδός σου</div></div></div></div>
+      <div class="award-bar-wrap align-r"><div class="award-bar" data-sub="achievements"><div class="award-bar-icon">🏆</div><div class="award-bar-txt"><div class="award-bar-title">Κατακτήσεις</div><div class="award-bar-sub">Στόχοι που πέτυχες</div></div></div></div>
+      <div class="award-bar-wrap align-l"><div class="award-bar" data-sub="rewards"><div class="award-bar-icon">🎖️</div><div class="award-bar-txt"><div class="award-bar-title">Ανταμοιβές</div><div class="award-bar-sub">Ό,τι κέρδισες</div></div></div></div>
       <div class="award-bar-wrap align-r"><div class="award-bar" data-sub="emblems"><div class="award-bar-icon">🏵️</div><div class="award-bar-txt"><div class="award-bar-title">Εμβλήματα</div><div class="award-bar-sub">Η συλλογή σου</div></div></div></div>
     </div>
 
@@ -11287,16 +10902,15 @@
     <div class="cal-notes-section">
       <div class="notes-header-row">
         <button class="notes-new-btn" id="notesNewBtn"><span class="notes-plus-circle">+</span> Νέα Σημείωση</button>
-        <!-- ΝΕΟ (23/11, ζητήθηκε ρητά -- ανασχεδιασμός premium/3D, "motion όταν πατάς κάθε ταμπ"): το παλιό
-             dropdown "Οι Σημειώσεις μου" αντικαταστάθηκε από ένα πραγματικό segmented-tab control με
-             συρόμενο, animated "θήκη" (thumb) φωτός πίσω από το ενεργό ταμπ -- ακριβώς η ζητημένη αίσθηση
-             κίνησης σε κάθε πάτημα ταμπ. Τα IDs notesFilterPendingBtn/notesFilterCompletedBtn διατηρήθηκαν
-             ΑΥΤΟΥΣΙΑ ώστε το ήδη υπάρχον JS (notesUpdateFilterUI/notesRenderList/φίλτρο) να συνεχίσει να
-             δουλεύει απαράλλαχτο -- μόνο το περιτύλιγμα/CSS/event-wiring άλλαξε, βλ. παρακάτω στο JS. -->
-        <div class="notes-tabs-seg" id="notesFilterSeg">
-          <span class="notes-tabs-seg-thumb" id="notesFilterSegThumb"></span>
-          <button class="notes-tabs-seg-btn" data-filter="pending" id="notesFilterPendingBtn">Εκκρεμείς</button>
-          <button class="notes-tabs-seg-btn" data-filter="completed" id="notesFilterCompletedBtn">Ολοκληρωμένες</button>
+        <div class="notes-filter-dropdown-wrap">
+          <button class="notes-icon-btn" id="notesFilterDropdownBtn">
+            Οι Σημειώσεις μου
+            <span class="perf-group-arrow" id="notesFilterArrow" style="margin-left:6px;">▾</span>
+          </button>
+          <div class="notes-filter-dropdown-menu" id="notesFilterDropdownMenu">
+            <button data-filter="completed" id="notesFilterCompletedBtn">Ολοκληρωμένες</button>
+            <button data-filter="pending" id="notesFilterPendingBtn">Εκκρεμείς</button>
+          </div>
         </div>
         <div class="notes-header-actions">
           <button class="notes-icon-btn" id="notesLayoutToggleBtn" title="Διάταξη σημειώσεων">
@@ -11429,9 +11043,7 @@
   </div>
 </div>
 
-<!-- ΝΕΟ (ζητήθηκε ρητά): το παγκόσμιο "Level" pill + XP recovery banner -> ίδιο paused-feature pattern με
-     τα award-bar-wrap παραπάνω (κρυμμένο για κανονικούς χρήστες, αχνό/dimmed ΜΟΝΟ για τον admin). -->
-<div class="xp-top-row paused-feature" title="🔒 Προσωρινά ανενεργό για τους χρήστες (ορατό μόνο σε εσένα)">
+<div class="xp-top-row">
   <div class="xp-recovery-compact" id="xpRecoveryBanner">
     <span class="xp-recovery-label">XP 1.5x Bonus</span>
     <span class="xp-recovery-timer" id="xpRecoveryTimer">--:--:--</span>
@@ -11759,12 +11371,7 @@
   const NOTE_PALETTE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20c1.4 0 2-.9 2-2 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.6 1.8-1.6H16a5 5 0 0 0 5-5c0-5-4.5-9-9-9zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>';
   const NOTE_BELL_SVG = '<svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>';
   const NOTE_TRASH_SVG = '<svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6 7h12l-1 14H7L6 7zm3-4h6l1 2H8l1-2zM4 5h16v2H4V5z"/></svg>';
-  // ΝΕΟ (23/11): stroke-drawn checkmark (όχι πια fill) -- pathLength="1" κάνει το stroke-dasharray/
-  // stroke-dashoffset ανεξάρτητο από την πραγματική γεωμετρία της γραμμής, ώστε το CSS να μπορεί να
-  // "ζωγραφίσει" το ✓ γραμμή-γραμμή (βλ. .note-card-completebtn svg path στο CSS) -- το "μαγικό" tick.
-  const NOTE_CHECK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg>';
-  const NOTE_MORE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M6 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>';
-  const NOTE_REMINDER_CHIP_SVG = '<svg viewBox="0 0 24 24" width="11" height="11"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>';
+  const NOTE_CHECK_SVG = '<svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
 
   let notesArr = [];
   let notesLayout = 'grid';
@@ -11773,10 +11380,6 @@
   let notesLinkSavedRange = null;
   let notesReminderTargetId = null;
   let notesDeleteTargetId = null;
-  // ΝΕΟ (23/11, ζητήθηκε ρητά): tooltip εξήγησης του κουμπιού ολοκλήρωσης -- εμφανίζεται ΜΙΑ ΜΟΝΟ φορά
-  // σε όλη τη ζωή της εφαρμογής (ανεξάρτητα από ποια σημείωση/κάρτα), μετά ποτέ ξανά.
-  let notesCompleteHintSeen = false;
-  let notesCompleteHintTimeout = null;
 
   function notesUid() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function notesEscape(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
@@ -11791,15 +11394,6 @@
     const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     return luminance > 0.55 ? 'background:#1B1030; color:#FFD166;' : 'background:#FFD166; color:#1B1030;';
   }
-  // ΝΕΟ (23/11): ίδια λογική αντίθεσης με το notesContrastBellStyle, αλλά επιστρέφει "R,G,B" (όχι hex) για
-  // να μπει μέσα σε rgba(var(--note-aura-rgb), alpha) στο CSS -- έτσι η αύρα ολοκλήρωσης ΠΑΝΤΑ ξεχωρίζει,
-  // όποιο κι αν είναι το φόντο της κάρτας (π.χ. σκούρο μωβ πάνω σε κίτρινη κάρτα, χρυσό πάνω σε σκούρα).
-  function notesAuraRgb(hexColor) {
-    const hex = (hexColor || NOTE_DEFAULT_COLOR).replace('#', '');
-    const r = parseInt(hex.substr(0, 2), 16), g = parseInt(hex.substr(2, 2), 16), b = parseInt(hex.substr(4, 2), 16);
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luminance > 0.55 ? '58,34,74' : '255,209,102';
-  }
   function notesFormatReminderTime(ts) {
     const d = new Date(ts);
     const pad2 = n => String(n).padStart(2, '0');
@@ -11809,36 +11403,8 @@
   async function notesLoad() {
     notesArr = (await sget('notes:list')) || [];
     notesLayout = (await sget('notes:layout')) || 'grid';
-    notesCompleteHintSeen = !!(await sget('notes:completeHintSeen'));
   }
   async function notesPersist() { await sset('notes:list', notesArr); }
-  // Εμφανίζει τη φούσκα εξήγησης ΠΑΝΩ από το συγκεκριμένο κουμπί που πατήθηκε (anchorRect). Σταθερή
-  // θέση (position:fixed) υπολογισμένη από το anchorRect -> ανεξάρτητη από το αν η κάρτα ξαναφτιαχτεί
-  // λίγο αργότερα (notesRenderList), ώστε να μη χαθεί κατά τη διάρκεια του animation ολοκλήρωσης.
-  function notesShowCompleteHint(anchorRect) {
-    const el = document.getElementById('notesCompleteHint');
-    if (!el || !anchorRect) return;
-    el.innerHTML = '<b>Μικρή υπόδειξη:</b> Ένα πάτημα εδώ στέλνει τη σημείωση στις Ολοκληρωμένες· πάτησέ το ξανά εκεί μέσα όποτε θες, για να επιστρέψει στις Εκκρεμείς.';
-    el.style.visibility = 'hidden'; el.classList.add('show');
-    const hintW = el.offsetWidth, hintH = el.offsetHeight;
-    el.style.left = Math.max(12, Math.min(window.innerWidth - hintW - 12, anchorRect.right - hintW)) + 'px';
-    // ΝΕΟ: αν δεν χωράει από ΠΑΝΩ από το κουμπί (π.χ. κουμπί κοντά στην κορυφή της οθόνης), η φούσκα
-    // εμφανίζεται ΚΑΤΩ από αυτό αντί να κοπεί/βγει εκτός οθόνης -- πάντα πλήρως ορατή, όπου κι αν είναι
-    // το κουμπί στην οθόνη.
-    const roomAbove = anchorRect.top;
-    if (roomAbove >= hintH + 16) {
-      el.style.bottom = (window.innerHeight - anchorRect.top + 10) + 'px';
-      el.style.top = 'auto';
-      el.style.transformOrigin = 'bottom right';
-    } else {
-      el.style.top = (anchorRect.bottom + 10) + 'px';
-      el.style.bottom = 'auto';
-      el.style.transformOrigin = 'top right';
-    }
-    el.style.visibility = 'visible';
-    clearTimeout(notesCompleteHintTimeout);
-    notesCompleteHintTimeout = setTimeout(() => el.classList.remove('show'), 7000);
-  }
 
   function notesRenderList() {
     const wrap = document.getElementById('notesListWrap');
@@ -11849,12 +11415,7 @@
     const NOTES_LAYOUT_NEXT_LABEL = { grid: 'Εναλλαγή σε μπάρες', bars: 'Εναλλαγή σε λεπτή ράβδο', thin: 'Εναλλαγή σε μεγάλες ράβδους' };
     wrap.className = NOTES_LAYOUT_CLASS[notesLayout] || 'notes-grid';
     const toggleLabel = document.getElementById('notesLayoutToggleLabel');
-    const toggleNextText = NOTES_LAYOUT_NEXT_LABEL[notesLayout] || 'Εναλλαγή σε μπάρες';
-    if (toggleLabel) toggleLabel.textContent = toggleNextText;
-    // ΝΕΟ (23/11): το κουμπί έγινε icon-only (βλ. CSS .notes-icon-btn span{display:none}) -> το κείμενο
-    // γράφεται ΚΑΙ στο title attribute ώστε να παραμένει tooltip/a11y label, χωρίς να πιάνει χώρο στη σειρά.
-    const toggleBtnEl = document.getElementById('notesLayoutToggleBtn');
-    if (toggleBtnEl) toggleBtnEl.title = toggleNextText;
+    if (toggleLabel) toggleLabel.textContent = NOTES_LAYOUT_NEXT_LABEL[notesLayout] || 'Εναλλαγή σε μπάρες';
     // Φίλτρο "Οι Σημειώσεις μου" -> Εκκρεμείς (προεπιλογή) / Ολοκληρωμένες. Σημειώσεις χωρίς πεδίο status
     // (παλιές, πριν προστεθεί το feature) θεωρούνται αυτόματα Εκκρεμείς.
     const visible = notesArr.filter(n => notesCurrentFilter === 'completed' ? n.status === 'completed' : n.status !== 'completed');
@@ -11870,36 +11431,29 @@
     }
     if (emptyMsg) emptyMsg.style.display = 'none';
     const sorted = visible.slice().sort((a, b) => b.createdAt - a.createdAt);
-    // ΑΝΑΣΧΕΔΙΑΣΜΟΣ (23/11, ζητήθηκε ρητά): από 5 πάντα-ορατά εικονίδια -> 2 (check εμφανές + "⋯" που
-    // ανοίγει μενού με τα υπόλοιπα). ΚΑΜΙΑ αλλαγή class names που διαβάζει ο click handler παρακάτω
-    // (.note-card-edit/.note-card-colorbtn/.note-card-bell/.note-card-delbtn/.note-card-completebtn) --
-    // μόνο πού βρίσκονται μέσα στο DOM.
     wrap.innerHTML = sorted.map(n => {
       const bg = n.color || NOTE_DEFAULT_COLOR;
       const bellActive = !!(n.reminder && n.reminder.enabled);
-      const reminderLabel = bellActive && n.reminder.dateTime ? notesFormatReminderTime(n.reminder.dateTime) : '';
+      const bellStyle = bellActive ? notesContrastBellStyle(bg) : '';
+      const reminderLabel = bellActive && n.reminder.dateTime ? 'Υπενθύμιση: ' + notesFormatReminderTime(n.reminder.dateTime) : '';
       const showFiredStar = !!(n.reminder && n.reminder.fired && !n.reminder.acknowledged);
       const isCompleted = n.status === 'completed';
-      // Ίδιο σύστημα αντίθεσης χρώματος με πριν -> το check φαίνεται καθαρά "επιλεγμένο" σε
-      // οποιοδήποτε φόντο σημείωσης, ίδια λογική/pattern (notesContrastBellStyle, αμετάβλητη).
+      // Ίδιο σύστημα αντίθεσης χρώματος με το κουδουνάκι -> το check φαίνεται καθαρά "επιλεγμένο" σε
+      // οποιοδήποτε φόντο σημείωσης, ίδια λογική/pattern.
       const completeStyle = isCompleted ? notesContrastBellStyle(bg) : '';
-      // ΝΕΟ (23/11, ζητήθηκε ρητά "πιο διακριτά"): --note-aura-rgb ορίζεται ΠΑΝΤΑ (όχι μόνο όταν
-      // ολοκληρωμένη) ώστε η παλλόμενη αύρα του :not(.active) να ξεχωρίζει πάντα από το φόντο.
-      const auraStyle = '--note-aura-rgb:' + notesAuraRgb(bg) + ';';
-      return '<div class="note-card' + (isCompleted ? ' notes-is-completed' : '') + '" data-id="' + n.id + '" style="background:' + bg + ';">' +
+      return '<div class="note-card" data-id="' + n.id + '" style="background:' + bg + ';">' +
         (showFiredStar ? '<div class="note-card-fired-star" title="Η υπενθύμιση πραγματοποιήθηκε">★</div>' : '') +
-        '<button class="note-card-morebtn" title="Περισσότερα">' + NOTE_MORE_SVG + '</button>' +
-        '<div class="note-card-more-menu">' +
-          '<button class="note-card-menu-item note-card-edit">' + NOTE_PENCIL_SVG + '<span>Επεξεργασία</span></button>' +
-          '<button class="note-card-menu-item note-card-colorbtn">' + NOTE_PALETTE_SVG + '<span>Χρώμα φόντου</span></button>' +
-          '<div class="note-card-color-palette">' + notesSwatchesHtml() + '</div>' +
-          '<button class="note-card-menu-item note-card-bell ' + (bellActive ? 'active' : '') + '">' + NOTE_BELL_SVG + '<span>' + (bellActive ? 'Υπενθύμιση: ' + notesEscape(reminderLabel) : 'Υπενθύμιση') + '</span></button>' +
-          '<button class="note-card-menu-item note-card-delbtn">' + NOTE_TRASH_SVG + '<span>Διαγραφή</span></button>' +
-        '</div>' +
-        '<div class="note-card-title-wrap"><div class="note-card-title">' + notesEscape(n.title || '(Χωρίς τίτλο)') + '<span class="note-card-title-strike"></span></div></div>' +
-        (bellActive ? '<div class="note-card-reminder-chip">' + NOTE_REMINDER_CHIP_SVG + '<span>' + notesEscape(reminderLabel) + '</span></div>' : '') +
+        '<div class="note-card-title">' + notesEscape(n.title || '(Χωρίς τίτλο)') + '</div>' +
         '<div class="note-card-preview">' + notesEscape(notesPlainPreview(n.bodyHtml || '')) + '</div>' +
-        '<button class="note-card-completebtn ' + (isCompleted ? 'active' : '') + '" style="' + completeStyle + ';' + auraStyle + '" title="' + (isCompleted ? 'Επαναφορά στις Εκκρεμείς' : 'Μεταφορά στις Ολοκληρωμένες') + '">' + NOTE_CHECK_SVG + '</button>' +
+        '<div class="note-card-actions">' +
+          '<button class="note-card-icon-btn note-card-edit" title="Επεξεργασία">' + NOTE_PENCIL_SVG + '</button>' +
+          '<button class="note-card-icon-btn note-card-colorbtn" title="Χρώμα φόντου">' + NOTE_PALETTE_SVG + '</button>' +
+          '<button class="note-card-icon-btn note-card-bell ' + (bellActive ? 'active' : '') + '" style="' + bellStyle + '" title="Ειδοποίηση">' + NOTE_BELL_SVG + '</button>' +
+          '<button class="note-card-icon-btn note-card-delbtn" title="Διαγραφή">' + NOTE_TRASH_SVG + '</button>' +
+          '<button class="note-card-icon-btn note-card-completebtn ' + (isCompleted ? 'active' : '') + '" style="' + completeStyle + '" title="' + (isCompleted ? 'Επαναφορά στις Εκκρεμείς' : 'Μεταφορά στις Ολοκληρωμένες') + '">' + NOTE_CHECK_SVG + '</button>' +
+        '</div>' +
+        '<div class="note-card-bell-label">' + notesEscape(reminderLabel) + '</div>' +
+        '<div class="note-card-color-palette">' + notesSwatchesHtml() + '</div>' +
       '</div>';
     }).join('');
   }
@@ -11908,6 +11462,7 @@
     notesEditingId = note ? note.id : null;
     document.getElementById('noteTitleInput').value = note ? (note.title || '') : '';
     document.getElementById('noteBodyEditable').innerHTML = note ? (note.bodyHtml || '') : '';
+    document.getElementById('noteSearchInNoteInput').value = '';
     document.getElementById('noteColorPalette').classList.remove('open');
     document.getElementById('noteLinkPopover').classList.remove('open');
     document.getElementById('notesEditorOverlay').classList.add('open');
@@ -12175,6 +11730,7 @@
     if (e.target.tagName === 'IMG') { document.getElementById('notesLightboxImg').src = e.target.src; document.getElementById('notesLightbox').classList.add('open'); }
   });
   document.getElementById('notesLightbox').addEventListener('click', () => document.getElementById('notesLightbox').classList.remove('open'));
+  document.getElementById('noteSearchInNoteInput').addEventListener('input', (e) => notesHighlightSearch(e.target.value.trim()));
 
   document.getElementById('noteSaveBtn').addEventListener('click', () => {
     notesClearHighlights(document.getElementById('noteBodyEditable'));
@@ -12204,15 +11760,6 @@
       notesShowToast('Η Υπενθύμιση πραγματοποιήθηκε!');
       note.reminder.acknowledged = true;
       notesRenderList(); notesPersist(); // ΔΙΟΡΘΩΘΗΚΕ (αργή απόκριση): άμεσο UI, αποθήκευση στο παρασκήνιο
-      return;
-    }
-    // ΝΕΟ (23/11): "⋯" -> ανοίγει/κλείνει το μενού δευτερευουσών ενεργειών (ίδιο pattern με το ήδη
-    // υπάρχον toggle της παλέτας χρωμάτων -- κλείνει τα μενού άλλων καρτών πρώτα).
-    if (e.target.closest('.note-card-morebtn')) {
-      e.stopPropagation();
-      const menu = card.querySelector('.note-card-more-menu');
-      document.querySelectorAll('.note-card-more-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
-      menu.classList.toggle('open');
       return;
     }
     if (e.target.closest('.note-card-edit')) { notesOpenEditor(note); return; }
@@ -12263,36 +11810,16 @@
       return;
     }
     if (e.target.closest('.note-card-completebtn')) {
-      e.stopPropagation();
-      const btn = e.target.closest('.note-card-completebtn');
-      // ΝΕΟ (23/11, ζητήθηκε ρητά): την ΠΡΩΤΗ φορά που πατιέται ΟΠΟΙΟΔΗΠΟΤΕ τέτοιο κουμπί σε όλη τη ζωή
-      // της εφαρμογής -> ΔΕΝ ολοκληρώνεται ακόμα η σημείωση (καμία αλλαγή status/αποθήκευση) -- μόνο
-      // εμφανίζεται η φούσκα εξήγησης πάνω από το κουμπί. Από το ΕΠΟΜΕΝΟ πάτημα (οποιασδήποτε κάρτας,
-      // οποτεδήποτε) και μετά, λειτουργεί κανονικά σαν toggle. sget/sset('notes:completeHintSeen').
-      if (!notesCompleteHintSeen) {
-        notesCompleteHintSeen = true;
-        sset('notes:completeHintSeen', true);
-        notesShowCompleteHint(btn.getBoundingClientRect());
-        return;
-      }
       // Toggle: Εκκρεμής -> Ολοκληρωμένη (και αντίστροφα, αν το ξαναπατήσει μέσα στις Ολοκληρωμένες).
+      e.stopPropagation();
       const wasCompleted = note.status === 'completed';
       note.status = wasCompleted ? 'pending' : 'completed';
-      notesPersist(); // τα δεδομένα αποθηκεύονται ΑΜΕΣΩΣ, στο παρασκήνιο -- καμία καθυστέρηση εδώ.
+      // ΔΙΟΡΘΩΘΗΚΕ (αργή απόκριση): toast + ανανέωση λίστας ΑΜΕΣΩΣ, η αποθήκευση τρέχει στο παρασκήνιο.
       notesShowOrangeToast(wasCompleted
         ? 'Η σημείωσή σου επανήλθε στις Εκκρεμείς.'
         : 'Η σημείωσή σου καταχωρίστηκε στις Ολοκληρωμένες.');
-      // ΝΕΟ (23/11, ζητήθηκε ρητά "μαγική" κίνηση): παίζουμε ΠΡΩΤΑ το animation πάνω στον ήδη υπάρχον
-      // κόμβο της κάρτας (check σχεδιάζεται + διαγράμμιση τίτλου) -- ΜΟΝΟ ΜΕΤΑ, με μικρή καθυστέρηση,
-      // καλούμε notesRenderList(), που είναι αυτό που πραγματικά αφαιρεί την κάρτα από την τρέχουσα
-      // λίστα (π.χ. φεύγει από τις Εκκρεμείς όταν ολοκληρώνεται). Έτσι ο χρήστης προλαβαίνει να δει την
-      // κίνηση πριν η κάρτα εξαφανιστεί, αντί να χαθεί ακαριαία.
-      const nowCompleted = !wasCompleted;
-      btn.classList.toggle('active', nowCompleted);
-      btn.setAttribute('style', nowCompleted ? notesContrastBellStyle(note.color || NOTE_DEFAULT_COLOR) : '');
-      card.classList.toggle('notes-is-completed', nowCompleted);
-      card.classList.add('notes-completing-anim');
-      setTimeout(() => { notesRenderList(); }, 480);
+      notesRenderList();
+      notesPersist();
       return;
     }
     if (e.target.closest('a')) return; // αφήνουμε το link να δουλέψει κανονικά
@@ -12363,27 +11890,24 @@
     notesRenderList();
   });
 
-  // ΝΕΟ (23/11): segmented-tab control "Εκκρεμείς / Ολοκληρωμένες" -> αντικατέστησε το παλιό dropdown.
-  // notesUpdateFilterUI() τώρα ΚΑΙ ενημερώνει ποιο κουμπί έχει 'active' (ίδιο όνομα/ρόλος με πριν) ΚΑΙ
-  // μετακινεί το συρόμενο thumb πίσω από το ενεργό ταμπ -- η πραγματική κίνηση/animation ζητήθηκε ρητά.
+  // Dropdown "Οι Σημειώσεις μου" -> Ολοκληρωμένες / Εκκρεμείς
   function notesUpdateFilterUI() {
-    const completedBtn = document.getElementById('notesFilterCompletedBtn');
-    const pendingBtn = document.getElementById('notesFilterPendingBtn');
-    const seg = document.getElementById('notesFilterSeg');
-    completedBtn.classList.toggle('active', notesCurrentFilter === 'completed');
-    pendingBtn.classList.toggle('active', notesCurrentFilter === 'pending');
-    // ΝΕΟ: το thumb μετακινείται με καθαρό CSS (translateX(0%/100%) μέσω κλάσης), ΟΧΙ με offsetWidth/
-    // offsetLeft σε pixel -- έτσι δουλεύει σωστά ΑΚΟΜΑ ΚΙ ΑΝ το ταμπ "Σημειώσεις" είναι κρυφό (display:none,
-    // π.χ. άλλο tab ενεργό) τη στιγμή που τρέχει αυτός ο κώδικας· τα % resolve σωστά μόλις γίνει ορατό,
-    // χωρίς να χρειάζεται resize listener/επαναμέτρηση.
-    if (seg) seg.classList.toggle('pos-completed', notesCurrentFilter === 'completed');
+    document.getElementById('notesFilterCompletedBtn').classList.toggle('active', notesCurrentFilter === 'completed');
+    document.getElementById('notesFilterPendingBtn').classList.toggle('active', notesCurrentFilter === 'pending');
   }
-  document.getElementById('notesFilterSeg').addEventListener('click', (e) => {
+  document.getElementById('notesFilterDropdownBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('notesFilterDropdownMenu').classList.toggle('open');
+  });
+  document.getElementById('notesFilterDropdownMenu').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-filter]'); if (!btn) return;
-    if (btn.dataset.filter === notesCurrentFilter) return; // ήδη ενεργό -> καμία άσκοπη επανάληψη animation
     notesCurrentFilter = btn.dataset.filter;
     notesUpdateFilterUI();
+    document.getElementById('notesFilterDropdownMenu').classList.remove('open');
     notesRenderList();
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.notes-filter-dropdown-wrap')) document.getElementById('notesFilterDropdownMenu').classList.remove('open');
   });
   notesUpdateFilterUI();
 
@@ -12421,15 +11945,6 @@
     }
     if (!e.target.closest('.note-card-colorbtn') && !e.target.closest('.note-card-color-palette')) {
       document.querySelectorAll('.note-card-color-palette.open').forEach(p => p.classList.remove('open'));
-    }
-    // ΝΕΟ (23/11): κλικ οπουδήποτε εκτός του "⋯" μενού/κουμπιού -> κλείνει κάθε ανοιχτό μενού ενέργειας.
-    if (!e.target.closest('.note-card-morebtn') && !e.target.closest('.note-card-more-menu')) {
-      document.querySelectorAll('.note-card-more-menu.open').forEach(m => m.classList.remove('open'));
-    }
-    // ΝΕΟ (23/11): κλικ οπουδήποτε εκτός της φούσκας εξήγησης -> κλείνει νωρίτερα (πέρα από το auto-hide).
-    if (!e.target.closest('#notesCompleteHint') && !e.target.closest('.note-card-completebtn')) {
-      const hintEl = document.getElementById('notesCompleteHint');
-      if (hintEl) hintEl.classList.remove('show');
     }
   });
 
@@ -15564,7 +15079,7 @@
       t.classList.add('active');
       document.getElementById('panel-' + t.dataset.tab).classList.add('active');
       document.body.className = t.dataset.tab === 'steps' ? '' : 'theme-' + t.dataset.tab;
-      const taglines = { steps: 'ο προσωπικός σου βοηθός φροντίδας', run: 'τρέξε, μέτρα, ξεπέρασε τον εαυτό σου', water: 'μείνε ενυδατωμένος όλη μέρα', cig: 'λίγο λίγο, το κόβεις', exercise: 'κάθε λεπτό μετράει', cal: 'όλα όσα θες να θυμάσαι, σε ένα μέρος', friends: 'παρακολουθήστε την πρόοδο μαζί', relax: 'ήρεμος νους, ήρεμο σώμα', alc: 'μέτρο και συνείδηση', sleep: 'ξεκούραση για σώμα και μυαλό', food: 'ξέρε τι τρως, χωρίς άγχος', awards: 'η πρόοδός σου, ανταμειβόμενη', avatars: 'ο χαρακτήρας σου, ζωντανός', suggestions: 'η φωνή σου μετράει', tutorials: 'μάθε την εφαρμογή, βήμα-βήμα', support: 'μηνύματα υποστήριξης χρηστών', adminstats: 'συγκεντρωτική εικόνα όλων των χρηστών', geoadmin: 'κόστος & χρήση Geocoding API' };
+      const taglines = { steps: 'ο προσωπικός σου βοηθός φροντίδας', run: 'τρέξε, μέτρα, ξεπέρασε τον εαυτό σου', water: 'μείνε ενυδατωμένος όλη μέρα', cig: 'λίγο λίγο, το κόβεις', exercise: 'κάθε λεπτό μετράει', cal: 'όλα όσα θες να θυμάσαι, σε ένα μέρος', friends: 'παρακολουθήστε την πρόοδο μαζί', relax: 'ήρεμος νους, ήρεμο σώμα', alc: 'μέτρο και συνείδηση', sleep: 'ξεκούραση για σώμα και μυαλό', food: 'ξέρε τι τρως, χωρίς άγχος', awards: 'η πρόοδός σου, ανταμειβόμενη', avatars: 'ο χαρακτήρας σου, ζωντανός', suggestions: 'η φωνή σου μετράει', support: 'μηνύματα υποστήριξης χρηστών', adminstats: 'συγκεντρωτική εικόνα όλων των χρηστών', geoadmin: 'κόστος & χρήση Geocoding API' };
       document.getElementById('tagline').textContent = taglines[t.dataset.tab];
       if (t.dataset.tab === 'sleep' && typeof sleepTotalsCloseAll === 'function') sleepTotalsCloseAll(); // ΝΕΟ: η καρτέλα "Σύνολα ύπνου" ξεκινά πάντα κλειστή κάθε φορά που μπαίνεις στο tab Ύπνος
       // ΔΙΟΡΘΩΘΗΚΕ: η υπενθύμιση "Ενεργοποίησε την Τοποθεσία" ΔΕΝ ελέγχεται πια εδώ (έδειχνε ακόμα και
@@ -34652,67 +34167,6 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     return !!testEmail && currentUser.email === testEmail;
   }
 
-  // ΝΕΟ (ζητήθηκε ρητά): Bonus/XP/Εξέλιξη/Κατακτήσεις/Ανταμοιβές (+ το παγκόσμιο Level pill) προσωρινά
-  // παροπλισμένα -> κρυμμένα ΕΝΤΕΛΩΣ για κανονικούς χρήστες, ορατά ΜΟΝΟ στον admin με αχνή/dimmed υφή
-  // (βλ. κλάση "paused-feature" + body.show-paused-features στο CSS). ΔΕΝ αγγίζει κανέναν μηχανισμό/
-  // αλγόριθμο υπολογισμού (XP Engine, emblems κ.λπ. συνεχίζουν να τρέχουν στο background κανονικά) -> μόνο
-  // ορατότητα UI. Επαναφορά ενός ή όλων αργότερα -> αφαίρεση της κλάσης "paused-feature" από το/τα
-  // αντίστοιχο/α στοιχείο/α στο HTML, τίποτα άλλο. Καλείται ξανά (ίδιο pattern με recheckSupportAdmin)
-  // ώστε να ενημερώνεται ζωντανά και από το TEST admin panel, χωρίς re-login.
-  function applyPausedFeaturesVisibility() {
-    const admin = isSupportAdmin();
-    document.body.classList.toggle('show-paused-features', admin);
-    if (admin) {
-      document.querySelectorAll('.paused-feature').forEach(el => {
-        if (el.classList.contains('xp-top-row')) return; // εκεί η ένδειξη είναι το native tooltip (title=), όχι badge
-        const txt = el.querySelector('.award-bar-txt');
-        if (txt && !txt.querySelector('.paused-feature-lock-badge')) {
-          const badge = document.createElement('div');
-          badge.className = 'paused-feature-lock-badge';
-          badge.textContent = '🔒 Ανενεργό για χρήστες';
-          txt.appendChild(badge);
-        }
-      });
-    }
-  }
-
-  // ΝΕΟ (ζητήθηκε ρητά): tab "Ανάλυση του app με βοηθητικά Βίντεο" -> accordion λίστα, το <video> element
-  // δημιουργείται lazy μόνο τη στιγμή που ανοίγει το αντίστοιχο item (όχι εξαρχής και για τα 14 μαζί),
-  // ώστε να μη φορτώνονται/parse-άρονται πολλά βίντεο ταυτόχρονα. Κλείνοντας ένα item, το video απλά
-  // παίρνει pause (όχι destroy) -> αν το ξανανοίξει ο χρήστης συνεχίζει από εκεί που έμεινε, χωρίς νέο
-  // network request. Καμία εξάρτηση από Firebase/auth -> δουλεύει ανεξάρτητα, σε όλους τους χρήστες.
-  function initTutorialVideosPanel() {
-    document.querySelectorAll('#panel-tutorials .tutvid-item').forEach(item => {
-      const header = item.querySelector('.tutvid-header');
-      const body = item.querySelector('.tutvid-body');
-      header.addEventListener('click', () => {
-        const willOpen = !item.classList.contains('open');
-        // Κλείνουμε τα υπόλοιπα ανοιχτά items (ένα βίντεο τη φορά -> λιγότερη ταυτόχρονη κατανάλωση μνήμης/δικτύου)
-        document.querySelectorAll('#panel-tutorials .tutvid-item.open').forEach(other => {
-          if (other !== item) {
-            other.classList.remove('open');
-            const v = other.querySelector('video');
-            if (v) v.pause();
-          }
-        });
-        item.classList.toggle('open', willOpen);
-        if (willOpen && !body.querySelector('video')) {
-          const src = item.dataset.video;
-          const video = document.createElement('video');
-          video.controls = true;
-          video.playsInline = true;
-          video.preload = 'metadata'; // ΜΟΝΟ μεταδεδομένα μέχρι ο χρήστης να πατήσει πραγματικά play
-          video.src = src;
-          body.appendChild(video);
-        } else if (willOpen) {
-          const v = body.querySelector('video');
-          if (v) v.currentTime = v.currentTime; // no-op, απλά σιγουρευόμαστε ότι υπάρχει ήδη, καμία ενέργεια
-        }
-      });
-    });
-  }
-  initTutorialVideosPanel(); // το <script> αυτό τρέχει ήδη στο τέλος του DOM (ίδιο pattern με τα υπόλοιπα init παρακάτω) -> όχι DOMContentLoaded, θα ήταν ήδη περασμένο.
-
   let supportMessagesRef = null; // admin: ακούει ΟΛΑ τα supportMessages
   let supportUserRef = null;     // χρήστης: ακούει ΜΟΝΟ τα δικά του μηνύματα (για απαντήσεις)
   let knownSupportReplyIds = new Set();
@@ -36030,7 +35484,6 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     listenSupportAdmin();
     stopListenAdminStatsTab();
     listenAdminStatsTab();
-    applyPausedFeaturesVisibility();
   }
   document.getElementById('testAdminActivateBtn').addEventListener('click', () => {
     const email = document.getElementById('testAdminEmailInput').value.trim();
@@ -36600,7 +36053,6 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     listenSupportAdmin();
     listenAdminStatsTab();
     listenGeoAdmin();
-    applyPausedFeaturesVisibility();
     // presence: γίνομαι online, και αν φύγω/κλείσω απότομα πέφτω αυτόματα σε offline
     // presenceMeta/{uid}/ts: ΝΕΟ, ξεχωριστό path (ΔΕΝ αλλάζει το boolean presence/ που ήδη χρησιμοποιεί
     // το tab Φίλοι) — κρατάει server-side timestamp της τελευταίας αλλαγής, ώστε ο admin να μπορεί να δει
