@@ -34322,14 +34322,16 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   });
 
   // ---- ΝΕΟ (2/12, ζητήθηκε ρητά): Σύνδεση/Εγγραφή με Google, ΕΠΙΠΛΕΟΝ επιλογή παράλληλα με email/κωδικό ----
-  // Native plugin: @capawesome/capacitor-google-sign-in -> window.Capacitor.Plugins.GoogleSignInPlugin
+  // Native plugin: @capawesome/capacitor-google-sign-in -> window.Capacitor.Plugins.GoogleSignIn
   // Παίρνει idToken από το Google, και τον χρησιμοποιεί για να συνδεθεί στο ΙΔΙΟ fbAuth (compat SDK) που
   // χρησιμοποιεί ήδη όλη η εφαρμογή -> καμία επίδραση σε presence/XP/nickname μηχανισμούς, μόνο νέος τρόπος
   // να αποκτήσει κάποιος ένα Firebase user (cred.user) αντί για email+password.
   const GOOGLE_WEB_CLIENT_ID = '1016879112343-aftav88o5o59bjv7j11q834pqadci6k2.apps.googleusercontent.com';
   let googleSignInInitPromise = null;
   function getGoogleSignInPlugin() {
-    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleSignInPlugin) || null;
+    if (!window.Capacitor || !window.Capacitor.Plugins) return null;
+    // Δοκιμάζουμε και τα δύο πιθανά ονόματα registration του native plugin, για ασφάλεια.
+    return window.Capacitor.Plugins.GoogleSignIn || window.Capacitor.Plugins.GoogleSignInPlugin || null;
   }
   async function ensureGoogleSignInInit() {
     const plugin = getGoogleSignInPlugin();
