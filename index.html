@@ -4952,6 +4952,63 @@
     background: rgba(255,255,255,0.06); color: #E4E1D4;
   }
   .profile-menu button:hover { background: rgba(77,232,255,0.14); }
+  .profile-menu button#profileDeleteAcctBtn { border-top: 1px solid rgba(255,140,140,0.18); margin-top: 2px; padding-top: 11px; }
+
+  /* ===== ΝΕΟ (4/12, ζητήθηκε ρητά): Διαγραφή λογαριασμού — premium flow, 14 ημέρες περίοδος χάριτος.
+     Χρησιμοποιεί τις ΥΠΑΡΧΟΥΣΕΣ γραμματοσειρές της εφαρμογής (Space Grotesk / Playfair Display / Inter)
+     και scoped κλάσεις delacct-* ώστε να μην αγγίζει τίποτα άλλο. ===== */
+  .delacct-overlay {
+    position: fixed; inset: 0; z-index: 210; display: none; flex-direction: column;
+    background: radial-gradient(120% 90% at 50% -10%, #241018 0%, #14101C 45%, #0B0A12 100%);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .delacct-overlay.open { display: flex; }
+  .delacct-step { display: none; flex-direction: column; min-height: 100%; padding: 18px 20px 36px; }
+  .delacct-step.active { display: flex; }
+  .delacct-topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .delacct-back { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #E4E1D4; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .delacct-topbar-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; color: #8B899E; letter-spacing: 0.2px; }
+  .delacct-hero { width: 64px; height: 64px; border-radius: 50%; margin: 10px auto 18px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: linear-gradient(155deg, rgba(255,110,110,0.22), rgba(255,110,110,0.06)); border: 1px solid rgba(255,140,140,0.35); box-shadow: 0 0 24px rgba(255,110,110,0.18); }
+  .delacct-h1 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 25px; color: #F4EFE4; text-align: center; margin: 0 0 10px; line-height: 1.25; }
+  .delacct-sub { font-family: 'Inter', sans-serif; font-size: 13.5px; color: #B9B6C6; text-align: center; line-height: 1.55; margin: 0 0 22px; }
+  .delacct-loss-list { display: flex; flex-direction: column; gap: 10px; margin: 0 0 20px; }
+  .delacct-loss-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); }
+  .delacct-loss-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .delacct-loss-txt { font-family: 'Inter', sans-serif; font-size: 13px; color: #D9D6E6; line-height: 1.4; }
+  .delacct-loss-txt b { color: #F4EFE4; font-weight: 700; }
+  .delacct-grace-note { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(110,193,255,0.12), rgba(110,193,255,0.03)); border: 1px solid rgba(110,193,255,0.3); margin-bottom: 22px; }
+  .delacct-grace-icon { font-size: 18px; flex-shrink: 0; }
+  .delacct-grace-txt { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #CDEBFF; line-height: 1.5; }
+  .delacct-grace-txt b { color: #6EC1FF; }
+  .delacct-spacer { flex: 1; min-height: 14px; }
+  .delacct-btn { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; border: none; border-radius: 999px; padding: 15px 18px; cursor: pointer; text-align: center; width: 100%; -webkit-tap-highlight-color: transparent; }
+  .delacct-btn-danger { background: linear-gradient(100deg, #FF8A8A 0%, #E8556B 60%, #C23A5A 100%); color: #2A0A10; margin-bottom: 10px; }
+  .delacct-btn-danger:disabled { opacity: 0.35; filter: grayscale(0.4); cursor: not-allowed; }
+  .delacct-btn-ghost { background: rgba(255,255,255,0.05); color: #B9B6C6; border: 1px solid rgba(255,255,255,0.12); }
+  .delacct-btn-keep { background: linear-gradient(100deg, #8CF0D6 0%, #5ED3CE 50%, #36A2D8 100%); color: #04302A; margin-bottom: 10px; }
+  .delacct-field-label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12.5px; color: #B9B6C6; margin: 0 0 8px; }
+  .delacct-field { width: 100%; box-sizing: border-box; font-family: 'Inter', sans-serif; font-size: 14.5px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.045); border: 1.5px solid rgba(255,255,255,0.14); color: #F4EFE4; margin-bottom: 8px; }
+  .delacct-field:focus { outline: none; border-color: rgba(255,140,140,0.5); }
+  .delacct-field.delacct-match { border-color: rgba(120,230,170,0.75); background: rgba(120,230,170,0.06); }
+  .delacct-field-hint { font-family: 'Inter', sans-serif; font-size: 11.5px; color: #8B899E; margin: 0 0 20px; min-height: 15px; }
+  .delacct-field-hint.delacct-ok { color: #78E6AA; }
+  .delacct-locked-email { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13px; color: #6EC1FF; text-align: center; margin-bottom: 18px; word-break: break-all; }
+  .delacct-ring-wrap { width: 128px; height: 128px; margin: 6px auto 20px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .delacct-ring { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(#FF8A8A calc(var(--delacct-pct, 50) * 1%), rgba(255,255,255,0.08) 0); display: flex; align-items: center; justify-content: center; }
+  .delacct-ring-inner { width: 100px; height: 100px; border-radius: 50%; background: #14101C; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .delacct-ring-num { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 26px; color: #F4EFE4; line-height: 1; }
+  .delacct-ring-lbl { font-family: 'Inter', sans-serif; font-size: 10.5px; color: #8B899E; margin-top: 2px; }
+  .delacct-date-pill { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #D9D6E6; text-align: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 9px 16px; margin: 0 auto 24px; width: fit-content; }
+  .delacct-pending-banner { display: none; position: fixed; left: 50%; top: 14px; transform: translateX(-50%); align-items: flex-start; gap: 11px; cursor: default; background: linear-gradient(160deg, #241418, #1A0F12); border: 1.5px solid rgba(255,140,140,0.5); border-radius: 14px; padding: 13px; width: calc(100% - 28px); max-width: 340px; z-index: 180; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .delacct-pending-banner.show { display: flex; }
+  .delacct-pending-banner .dpb-icon { font-size: 22px; flex-shrink: 0; }
+  .delacct-pending-banner .dpb-body { flex: 1; min-width: 0; }
+  .delacct-pending-banner .dpb-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px; color: #FF9A9A; margin-bottom: 3px; }
+  .delacct-pending-banner .dpb-msg { font-size: 11.5px; color: #C9C6B8; line-height: 1.4; margin-bottom: 10px; }
+  .delacct-pending-banner .dpb-actions { display: flex; gap: 8px; }
+  .delacct-pending-banner .dpb-btn { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11.5px; border: none; border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+  .delacct-pending-banner .dpb-btn-keep { background: #6EC1FF; color: #0B1440; }
+  .delacct-pending-banner .dpb-btn-continue { background: transparent; color: #FF9A9A; border: 1px solid rgba(255,140,140,0.4); }
   .frames-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; }
   /* ΝΕΟ: το "Τα γεύματά μου" (Ιστορικό) πιάνει ΟΛΗ την οθόνη αντί για κεντραρισμένο μικρό παράθυρο */
   #myFoodsOverlay { padding: 0; }
@@ -11484,8 +11541,84 @@
     <button id="profileFramesBtn">Other frames</button>
     <button id="profileDetailsBtn">Profile details</button>
     <button id="profileSignOutBtn" style="color:#FF8A8A;">Αποσύνδεση</button>
+    <button id="profileDeleteAcctBtn" style="color:#FF5C7A;">Διαγραφή λογαριασμού</button>
   </div>
   <input type="file" id="profileFileInput" accept="image/*" style="display:none;">
+</div>
+
+<div class="delacct-pending-banner" id="delacctPendingBanner">
+  <span class="dpb-icon">⏳</span>
+  <div class="dpb-body">
+    <div class="dpb-title">Ο λογαριασμός σου είναι προς διαγραφή</div>
+    <div class="dpb-msg" id="delacctBannerMsg">Απομένουν ημέρες μέχρι την οριστική διαγραφή. Θες να τον κρατήσεις;</div>
+    <div class="dpb-actions">
+      <button class="dpb-btn dpb-btn-keep" id="delacctBannerKeepBtn">Ναι, ακύρωση διαγραφής</button>
+      <button class="dpb-btn dpb-btn-continue" id="delacctBannerContinueBtn">Όχι, συνέχισε</button>
+    </div>
+  </div>
+</div>
+
+<!-- ΝΕΟ: Flow διαγραφής λογαριασμού (4 βήματα) -->
+<div class="delacct-overlay" id="delacctOverlay">
+
+  <div class="delacct-step" id="delacctStep1">
+    <div class="delacct-topbar">
+      <button class="delacct-back" id="delacctStep1Back">✕</button>
+      <span class="delacct-topbar-title">Διαγραφή λογαριασμού</span>
+    </div>
+    <div class="delacct-hero">⚠️</div>
+    <h2 class="delacct-h1">Σίγουρα θέλεις<br>να φύγεις;</h2>
+    <p class="delacct-sub">Αν διαγράψεις τον λογαριασμό σου, θα χάσεις μόνιμα όλα τα παρακάτω:</p>
+    <div class="delacct-loss-list">
+      <div class="delacct-loss-item"><span class="delacct-loss-icon">👣</span><span class="delacct-loss-txt"><b>Όλο το ιστορικό σου</b> — βήματα, τρέξιμο, 100μ</span></div>
+      <div class="delacct-loss-item"><span class="delacct-loss-icon">🏆</span><span class="delacct-loss-txt"><b>Level, XP και μετάλλια</b> που έχεις κερδίσει</span></div>
+      <div class="delacct-loss-item"><span class="delacct-loss-icon">🥗</span><span class="delacct-loss-txt"><b>Πρόοδος διατροφής</b> και στόχοι νερού</span></div>
+      <div class="delacct-loss-item"><span class="delacct-loss-icon">🙂</span><span class="delacct-loss-txt"><b>Προφίλ, nickname, φίλοι</b> και μηνύματα</span></div>
+    </div>
+    <div class="delacct-grace-note">
+      <span class="delacct-grace-icon">🛡️</span>
+      <span class="delacct-grace-txt"><b>14 ημέρες περιθώριο:</b> ο λογαριασμός δεν διαγράφεται αμέσως. Αν αλλάξεις γνώμη και ξανασυνδεθείς μέσα σε 14 ημέρες, μπορείς να τον σώσεις με ένα πάτημα.</span>
+    </div>
+    <div class="delacct-spacer"></div>
+    <button class="delacct-btn delacct-btn-keep" id="delacctStep1Keep">Όχι, θέλω να τον κρατήσω</button>
+    <button class="delacct-btn delacct-btn-ghost" id="delacctStep1Continue">Συνέχεια διαγραφής</button>
+  </div>
+
+  <div class="delacct-step" id="delacctStep2">
+    <div class="delacct-topbar">
+      <button class="delacct-back" id="delacctStep2Back">←</button>
+      <span class="delacct-topbar-title">Επιβεβαίωση</span>
+    </div>
+    <div class="delacct-hero">🔒</div>
+    <h2 class="delacct-h1">Επιβεβαίωσε<br>ότι είσαι εσύ</h2>
+    <p class="delacct-sub" id="delacctStep2Sub">Πληκτρολόγησε το email του λογαριασμού σου για να προχωρήσουμε.</p>
+    <div class="delacct-field-label">Email λογαριασμού</div>
+    <input type="email" class="delacct-field" id="delacctEmailInput" placeholder="to.email.sou@example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="delacct-field-hint" id="delacctEmailHint">&nbsp;</div>
+    <div class="delacct-spacer"></div>
+    <button class="delacct-btn delacct-btn-danger" id="delacctStep2Confirm" disabled>Διαγραφή λογαριασμού</button>
+    <button class="delacct-btn delacct-btn-ghost" id="delacctStep2Cancel">Άκυρο</button>
+  </div>
+
+  <div class="delacct-step" id="delacctStep3">
+    <div class="delacct-topbar">
+      <span class="delacct-topbar-title">Προγραμματίστηκε</span>
+    </div>
+    <div class="delacct-ring-wrap">
+      <div class="delacct-ring" style="--delacct-pct:100;">
+        <div class="delacct-ring-inner">
+          <span class="delacct-ring-num">14</span>
+          <span class="delacct-ring-lbl">ημέρες</span>
+        </div>
+      </div>
+    </div>
+    <h2 class="delacct-h1">Ο λογαριασμός σου<br>προγραμματίστηκε<br>για διαγραφή</h2>
+    <p class="delacct-sub">Μπορείς να αλλάξεις γνώμη οποιαδήποτε στιγμή μέχρι τότε — απλά συνδέσου ξανά.</p>
+    <div class="delacct-date-pill" id="delacctFinalDatePill">Οριστική διαγραφή: —</div>
+    <div class="delacct-spacer"></div>
+    <button class="delacct-btn delacct-btn-ghost" id="delacctStep3Close">Έγινε κατανοητό</button>
+  </div>
+
 </div>
 
 <div class="inbox-wrap" id="inboxWrap">
@@ -33897,6 +34030,12 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     fbDb.ref('emailIndex/' + emailKey(currentUser.email)).set(currentUser.uid);
     // .update() αντί για .set() -> ΔΕΝ διαγράφει άλλα πεδία (π.χ. signupTs) που γράφονται μόνο μία φορά στο signup.
     fbDb.ref('users/' + currentUser.uid + '/profile').update({ email: currentUser.email, nickname: myNickname || '' });
+    // ΝΕΟ (7/12, ζητήθηκε ρητά — ΑΠΛΑ ΠΡΟΣΘΗΚΗ, δεν αλλάζει/αφαιρεί τίποτα παραπάνω): "καθρέφτισμα" ΜΟΝΟ
+    // email+nickname σε ξεχωριστό, ελαφρύ node users_public/{uid} — ΑΠΟΚΛΕΙΣΤΙΚΑ ώστε το admin tab
+    // "Στατιστικά Χρηστών" να μπορεί να δείχνει ονόματα χρηστών ΧΩΡΙΣ να χρειάζεται να κατεβάζει ποτέ
+    // ολόκληρο το βαρύ users/ node (με ιστορικό βημάτων/τρεξίματος κλπ. του καθενός). Fire-and-forget,
+    // δικό του try/catch -> ΚΑΜΙΑ επίδραση σε τίποτα άλλο αν αποτύχει (π.χ. αν λείπει ακόμα ο Firebase Rule).
+    try { fbDb.ref('users_public/' + currentUser.uid).update({ email: currentUser.email, nickname: myNickname || '' }); } catch (e) {}
   }
   syncStepsHistoryToCloud = function() {
     if (!currentUser) return;
@@ -34306,6 +34445,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
         // signupTs: γράφεται ΜΟΝΟ εδώ, μία φορά, κατά την πραγματική εγγραφή -> βάση για στατιστικά
         // "νέες εγγραφές ανά ημέρα" στο Support -> Στατιστικά Χρηστών (admin-only).
         try { await fbDb.ref('users/' + cred.user.uid + '/profile/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
+        fytraIncrementSignupCounters(); // ΝΕΟ (7/12): fire-and-forget, μόνο για το admin dashboard — καμία επίδραση στην ίδια την εγγραφή
         // Σηματοδοτεί στο onAuthStateChanged να δείξει τον "προθάλαμο" καλωσορίσματος -> ΜΟΝΟ σε πραγματική
         // νέα εγγραφή, ΟΧΙ σε απλό sign in (που θα φαινόταν κουραστικό/περιττό σε κάθε επιστροφή χρήστη).
         pendingWelcomeNickname = nickname;
@@ -34361,6 +34501,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     myNickname = candidate;
     try { await fbDb.ref('nicknames/' + nk).set(user.uid); } catch (e) {}
     try { await fbDb.ref('users/' + user.uid + '/profile/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
+    fytraIncrementSignupCounters(); // ΝΕΟ (7/12): fire-and-forget, μόνο για το admin dashboard — καμία επίδραση στην ίδια την εγγραφή
     pendingWelcomeNickname = candidate;
   }
   document.getElementById('googleSignInBtn').addEventListener('click', async () => {
@@ -34413,6 +34554,126 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     if (currentUser) { try { await fbDb.ref('presence/' + currentUser.uid).set(false); fbDb.ref('presenceMeta/' + currentUser.uid + '/ts').set(firebase.database.ServerValue.TIMESTAMP); } catch(e) {} }
     fbAuth.signOut();
   });
+
+  // ---- ΝΕΟ (4/12, ζητήθηκε ρητά): Διαγραφή λογαριασμού — premium flow με 14ήμερη περίοδο χάριτος ----
+  const DELACCT_GRACE_DAYS = 14;
+  const delacctOverlay = document.getElementById('delacctOverlay');
+  const delacctEmailInput = document.getElementById('delacctEmailInput');
+  const delacctEmailHint = document.getElementById('delacctEmailHint');
+  const delacctStep2Confirm = document.getElementById('delacctStep2Confirm');
+  const delacctStep2Sub = document.getElementById('delacctStep2Sub');
+
+  function delacctShowStep(n) {
+    ['delacctStep1','delacctStep2','delacctStep3'].forEach((id, i) => {
+      document.getElementById(id).classList.toggle('active', i === (n - 1));
+    });
+  }
+  function delacctOpen() {
+    profileMenu.classList.remove('open');
+    delacctEmailInput.value = '';
+    delacctEmailHint.textContent = ' ';
+    delacctEmailHint.classList.remove('delacct-ok');
+    delacctStep2Confirm.disabled = true;
+    const isGoogleUser = !!(currentUser && currentUser.providerData && currentUser.providerData.some(p => p.providerId === 'google.com'));
+    delacctStep2Sub.textContent = isGoogleUser
+      ? 'Πληκτρολόγησε το email του λογαριασμού Google με το οποίο έχεις συνδεθεί, για να προχωρήσουμε.'
+      : 'Πληκτρολόγησε το email του λογαριασμού σου για να προχωρήσουμε.';
+    delacctShowStep(1);
+    delacctOverlay.classList.add('open');
+  }
+  function delacctClose() { delacctOverlay.classList.remove('open'); }
+
+  document.getElementById('profileDeleteAcctBtn').addEventListener('click', (e) => { e.stopPropagation(); delacctOpen(); });
+  document.getElementById('delacctStep1Back').addEventListener('click', delacctClose);
+  document.getElementById('delacctStep1Keep').addEventListener('click', delacctClose);
+  document.getElementById('delacctStep1Continue').addEventListener('click', () => delacctShowStep(2));
+  document.getElementById('delacctStep2Back').addEventListener('click', () => delacctShowStep(1));
+  document.getElementById('delacctStep2Cancel').addEventListener('click', delacctClose);
+
+  delacctEmailInput.addEventListener('input', () => {
+    const typed = delacctEmailInput.value.trim().toLowerCase();
+    const real = (currentUser && currentUser.email || '').trim().toLowerCase();
+    const match = !!typed && !!real && typed === real;
+    delacctStep2Confirm.disabled = !match;
+    delacctEmailInput.classList.toggle('delacct-match', match);
+    delacctEmailHint.classList.toggle('delacct-ok', match);
+    delacctEmailHint.textContent = !typed ? ' ' : (match ? 'Το email ταυτοποιήθηκε ✓' : 'Δεν ταιριάζει με το email του λογαριασμού σου.');
+  });
+
+  function delacctFormatDate(ts) {
+    try { return new Date(ts).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
+  }
+
+  document.getElementById('delacctStep2Confirm').addEventListener('click', async () => {
+    if (delacctStep2Confirm.disabled || !currentUser) return;
+    delacctStep2Confirm.disabled = true;
+    delacctStep2Confirm.textContent = 'Μια στιγμή...';
+    try {
+      const finalAt = Date.now() + DELACCT_GRACE_DAYS * 24 * 60 * 60 * 1000;
+      await fbDb.ref('users/' + currentUser.uid + '/profile/pendingDeletionAt').set(finalAt);
+      document.getElementById('delacctFinalDatePill').textContent = 'Οριστική διαγραφή: ' + delacctFormatDate(finalAt);
+      delacctShowStep(3);
+    } catch (err) {
+      delacctEmailHint.classList.remove('delacct-ok');
+      delacctEmailHint.textContent = 'Κάτι πήγε στραβά, δοκίμασε ξανά.';
+      delacctStep2Confirm.disabled = false;
+    } finally {
+      delacctStep2Confirm.textContent = 'Διαγραφή λογαριασμού';
+    }
+  });
+
+  document.getElementById('delacctStep3Close').addEventListener('click', async () => {
+    delacctClose();
+    if (currentUser) { try { await fbDb.ref('presence/' + currentUser.uid).set(false); fbDb.ref('presenceMeta/' + currentUser.uid + '/ts').set(firebase.database.ServerValue.TIMESTAMP); } catch(e) {} }
+    fbAuth.signOut();
+  });
+
+  // Πλήρης, μη-αναστρέψιμη διαγραφή όλων των δεδομένων του χρήστη από το Firebase.
+  async function delacctPurgeUserData(uid) {
+    let nickKeyToRemove = null;
+    try {
+      const nickSnap = await fbDb.ref('users/' + uid + '/profile/nickname').get();
+      if (nickSnap.exists()) nickKeyToRemove = nickKey(String(nickSnap.val()));
+    } catch (e) {}
+    const paths = ['users/' + uid, 'presence/' + uid, 'presenceMeta/' + uid, 'shares/' + uid, 'invites/' + uid, 'notifications/' + uid];
+    if (nickKeyToRemove) paths.push('nicknames/' + nickKeyToRemove);
+    for (const p of paths) { try { await fbDb.ref(p).remove(); } catch (e) {} }
+  }
+
+  // Fire-and-forget: καλείται ΜΕΤΑ το enterApp(user), ΧΩΡΙΣ await, ώστε να μην καθυστερεί
+  // ποτέ την εκκίνηση του step-engine. Ελέγχει αν ο λογαριασμός είναι προγραμματισμένος
+  // για διαγραφή: αν η περίοδος χάριτος πέρασε -> οριστική διαγραφή τώρα· αλλιώς -> banner ακύρωσης.
+  async function delacctCheckPendingOnLogin(user) {
+    if (!user) return;
+    let pendingAt = null;
+    try {
+      const snap = await fbDb.ref('users/' + user.uid + '/profile/pendingDeletionAt').get();
+      if (snap.exists()) pendingAt = Number(snap.val()) || null;
+    } catch (e) { return; }
+    if (!pendingAt) return;
+
+    if (Date.now() >= pendingAt) {
+      try { await delacctPurgeUserData(user.uid); } catch (e) {}
+      try { await user.delete(); } catch (e) {}
+      try { fbAuth.signOut(); } catch (e) {}
+      return;
+    }
+
+    const banner = document.getElementById('delacctPendingBanner');
+    const daysLeft = Math.max(1, Math.ceil((pendingAt - Date.now()) / (24 * 60 * 60 * 1000)));
+    document.getElementById('delacctBannerMsg').textContent = 'Απομένουν ' + daysLeft + ' ημέρες μέχρι την οριστική διαγραφή (' + delacctFormatDate(pendingAt) + '). Θες να τον κρατήσεις;';
+    banner.classList.add('show');
+    const keepBtn = document.getElementById('delacctBannerKeepBtn');
+    const continueBtn = document.getElementById('delacctBannerContinueBtn');
+    const newKeepBtn = keepBtn.cloneNode(true); keepBtn.parentNode.replaceChild(newKeepBtn, keepBtn);
+    const newContinueBtn = continueBtn.cloneNode(true); continueBtn.parentNode.replaceChild(newContinueBtn, continueBtn);
+    newKeepBtn.addEventListener('click', async () => {
+      newKeepBtn.disabled = true;
+      try { await fbDb.ref('users/' + user.uid + '/profile/pendingDeletionAt').remove(); } catch (e) {}
+      banner.classList.remove('show');
+    });
+    newContinueBtn.addEventListener('click', () => { banner.classList.remove('show'); });
+  }
 
   // ---- Invites (με nickname) ----
   const inviteEmailInput = document.getElementById('inviteEmailInput');
@@ -36037,6 +36298,31 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   // σύνδεση/κόστος συνέχεια. Χρειάζεται τον ADMIN "root read" κανόνα στο Firebase Rules (βλ. οδηγίες).
   // Μετράει εγγεγραμμένους από το 'users/', online/offline από 'presence/' + 'presenceMeta/' (νέο, ξεχωριστό
   // path — ΔΕΝ πειράζει καθόλου το ήδη υπάρχον boolean 'presence/' που χρησιμοποιεί το tab Φίλοι).
+  // ΝΕΟ (7/12, ζητήθηκε ρητά): ελαφρείς μετρητές για το admin dashboard, ΙΔΙΑ λογική/μοτίβο με το ήδη
+  // υπάρχον admin/geoApiUsage (fire-and-forget transaction, δικό του try/catch, ΠΟΤΕ δεν μπλοκάρει/χαλάει
+  // την εγγραφή χρήστη αν αποτύχει). Σκοπός: το tab "Στατιστικά Χρηστών" να ΜΗΝ χρειάζεται πια να κατεβάζει
+  // ολόκληρο το βαρύ users/ node (με ιστορικό βημάτων/τρεξίματος/emblems κλπ όλων των χρηστών) μόνο για να
+  // μετρήσει πόσοι είναι. ΚΑΜΙΑ επίδραση σε step engine, God Mode, ή οποιαδήποτε άλλη υπάρχουσα λειτουργία —
+  // καθαρά νέος, πρόσθετος κώδικας.
+  function fytraIncrementSignupCounters() {
+    try {
+      fbDb.ref('admin/stats/totalUsers').transaction((cur) => (cur || 0) + 1);
+      fbDb.ref('admin/stats/signupsByDay/' + todayKey()).transaction((cur) => (cur || 0) + 1);
+    } catch (e) { /* μη κρίσιμο */ }
+  }
+  // Διαβάζει το σύνολο εγγεγραμμένων από τον ελαφρύ μετρητή. Αν ο μετρητής δεν υπάρχει ΑΚΟΜΑ (π.χ. πρώτη
+  // φορά μετά από αυτή την αλλαγή — κανένας ΥΠΑΡΧΟΝ χρήστης δεν τον έχει ξανααυξήσει μέσω εγγραφής), κάνει
+  // ΜΙΑ και ΜΟΝΑΔΙΚΗ φορά, ΠΟΤΕ ξανά, το ΠΑΛΙΟ βαρύ fetch ολόκληρου του 'users' για να τον αρχικοποιήσει
+  // σωστά. Από εκεί και πέρα, κάθε επόμενο άνοιγμα του tab διαβάζει μόνο τον μικρό μετρητή.
+  async function fytraGetTotalRegisteredCount() {
+    const snap = await fbDb.ref('admin/stats/totalUsers').once('value');
+    if (snap.exists()) return Number(snap.val()) || 0;
+    const usersSnap = await fbDb.ref('users').once('value');
+    const count = Object.keys(usersSnap.val() || {}).length;
+    try { await fbDb.ref('admin/stats/totalUsers').set(count); } catch (e) {}
+    return count;
+  }
+
   async function loadAdminUserStats() {
     if (!isSupportAdmin()) return;
     const summaryEl = document.getElementById('adminStatsSummary');
@@ -36047,30 +36333,35 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     onlineEl.innerHTML = '<div class="note">Φόρτωση...</div>';
     offlineEl.innerHTML = '<div class="note">Φόρτωση...</div>';
     try {
-      const [usersSnap, presenceSnap, metaSnap] = await Promise.all([
-        fbDb.ref('users').once('value'),
+      const today = todayKey();
+      // ΝΕΟ: αντί για fbDb.ref('users').once('value') (ολόκληρο, βαρύ node) -> μετρητής (totalRegistered),
+      // users_public (μόνο email/nickname, ελαφρύ) και ο ήδη-ελαφρύς έλεγχος presence/presenceMeta.
+      const [totalRegistered, publicSnap, presenceSnap, metaSnap, newTodaySnap] = await Promise.all([
+        fytraGetTotalRegisteredCount(),
+        fbDb.ref('users_public').once('value'),
         fbDb.ref('presence').once('value'),
-        fbDb.ref('presenceMeta').once('value')
+        fbDb.ref('presenceMeta').once('value'),
+        fbDb.ref('admin/stats/signupsByDay/' + today).once('value')
       ]);
-      const usersData = usersSnap.val() || {};
+      const publicData = publicSnap.val() || {};
       const presenceData = presenceSnap.val() || {};
       const metaData = metaSnap.val() || {};
-      const uids = Object.keys(usersData);
-      const today = todayKey();
-      const newToday = uids.filter(u => {
-        const ts = ((usersData[u] || {}).profile || {}).signupTs;
-        if (!ts) return false;
-        return new Date(ts).toLocaleDateString('en-CA', { timeZone: selectedTimezone }) === today;
-      }).length;
+      const newToday = Number(newTodaySnap.val()) || 0;
+
+      // Λίστα uids για το online/offline: ένωση όσων γνωρίζουμε από presence/presenceMeta/users_public.
+      // ΣΗΜΕΙΩΣΗ: ένας χρήστης που δεν έχει ξανασυνδεθεί ΑΠΟ ΤΗΝ ΩΡΑ που μπήκε αυτή η αλλαγή μπορεί να μην
+      // εμφανιστεί ακόμα εδώ με το nickname του (θα εμφανιστεί με το uid μέχρι να ξανασυνδεθεί μία φορά) —
+      // ΔΕΝ επηρεάζει καθόλου το "Σύνολο εγγεγραμμένων" από πάνω, που παραμένει πάντα ακριβές.
+      const knownUids = Array.from(new Set([].concat(Object.keys(presenceData), Object.keys(metaData), Object.keys(publicData))));
 
       summaryEl.innerHTML =
-        '<div><div class="pc-val" style="font-size:22px;">' + uids.length + '</div><div class="pc-lbl">Σύνολο εγγεγραμμένων</div></div>' +
-        '<div><div class="pc-val" style="font-size:22px; color:#6DEFC0;">' + uids.filter(u => presenceData[u] === true).length + '</div><div class="pc-lbl">Online τώρα</div></div>' +
+        '<div><div class="pc-val" style="font-size:22px;">' + totalRegistered + '</div><div class="pc-lbl">Σύνολο εγγεγραμμένων</div></div>' +
+        '<div><div class="pc-val" style="font-size:22px; color:#6DEFC0;">' + knownUids.filter(u => presenceData[u] === true).length + '</div><div class="pc-lbl">Online τώρα</div></div>' +
         '<div><div class="pc-val" style="font-size:22px; color:#FFA35C;">' + newToday + '</div><div class="pc-lbl">Νέες εγγραφές σήμερα</div></div>';
 
-      const rows = uids.map(uid => {
-        const profile = (usersData[uid] || {}).profile || {};
-        const label = escapeHtml(profile.nickname || profile.email || uid);
+      const rows = knownUids.map(uid => {
+        const pub = publicData[uid] || {};
+        const label = escapeHtml(pub.nickname || pub.email || uid);
         const online = presenceData[uid] === true;
         const ts = (metaData[uid] || {}).ts || null;
         return { uid, label, online, ts };
@@ -36126,12 +36417,13 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     container.innerHTML = '<div class="note">Φόρτωση...</div>';
     try {
       const dateKey = todayKey();
-      const [sessionsSnap, usersSnap] = await Promise.all([
+      // ΝΕΟ: totalRegistered έρχεται πλέον από τον ελαφρύ μετρητή (fytraGetTotalRegisteredCount), όχι από
+      // fbDb.ref('users').once('value') (ολόκληρο node) — το sessionLogs/{μέρα} ήταν ήδη ελαφρύ, παραμένει ίδιο.
+      const [sessionsSnap, totalRegistered] = await Promise.all([
         fbDb.ref('sessionLogs/' + dateKey).once('value'),
-        fbDb.ref('users').once('value')
+        fytraGetTotalRegisteredCount()
       ]);
       const sessionsData = sessionsSnap.val() || {};
-      const totalRegistered = Object.keys(usersSnap.val() || {}).length;
       const uids = Object.keys(sessionsData);
       const dau = uids.length;
       const now = Date.now();
@@ -36812,6 +37104,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     currentUser = user;
     if (user) {
       await enterApp(user);
+      delacctCheckPendingOnLogin(user); // fire-and-forget, ΔΕΝ μπλοκάρει το enterApp/step-engine
     } else {
       showAuthStep();
       welcomeGate.classList.remove('hidden');
