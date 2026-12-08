@@ -34446,6 +34446,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
         // "νέες εγγραφές ανά ημέρα" στο Support -> Στατιστικά Χρηστών (admin-only).
         try { await fbDb.ref('users/' + cred.user.uid + '/profile/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
         fytraIncrementSignupCounters(); // ΝΕΟ (7/12): fire-and-forget, μόνο για το admin dashboard — καμία επίδραση στην ίδια την εγγραφή
+        try { fbDb.ref('users_public/' + cred.user.uid + '/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {} // ΝΕΟ (8/12): καθρέφτισμα για το admin detail view
         // Σηματοδοτεί στο onAuthStateChanged να δείξει τον "προθάλαμο" καλωσορίσματος -> ΜΟΝΟ σε πραγματική
         // νέα εγγραφή, ΟΧΙ σε απλό sign in (που θα φαινόταν κουραστικό/περιττό σε κάθε επιστροφή χρήστη).
         pendingWelcomeNickname = nickname;
@@ -34502,6 +34503,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     try { await fbDb.ref('nicknames/' + nk).set(user.uid); } catch (e) {}
     try { await fbDb.ref('users/' + user.uid + '/profile/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {}
     fytraIncrementSignupCounters(); // ΝΕΟ (7/12): fire-and-forget, μόνο για το admin dashboard — καμία επίδραση στην ίδια την εγγραφή
+    try { fbDb.ref('users_public/' + user.uid + '/signupTs').set(firebase.database.ServerValue.TIMESTAMP); } catch (e) {} // ΝΕΟ (8/12): καθρέφτισμα για το admin detail view
     pendingWelcomeNickname = candidate;
   }
   document.getElementById('googleSignInBtn').addEventListener('click', async () => {
@@ -36059,11 +36061,14 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   function listenAdminUserDirectory() {
     if (!isSupportAdmin()) return;
     if (adminUsersRef) return; // ήδη ακούει
-    adminUsersRef = fbDb.ref('users');
+    // ΔΙΟΡΘΩΘΗΚΕ (8/12, ζητήθηκε ρητά, με προσοχή): πριν άκουγε ΟΛΟΚΛΗΡΟ το 'users' (μαζί με ιστορικό
+    // βημάτων/τρεξίματος κλπ ΟΛΩΝ των χρηστών) με ζωντανό .on('value') -> οποιαδήποτε αλλαγή ΟΠΟΙΟΥΔΗΠΟΤΕ
+    // χρήστη ξαναφόρτωνε τα πάντα. Τώρα ακούει το ελαφρύ 'users_public' (μόνο nickname/email/signupTs ανά
+    // χρήστη) -> ΙΔΙΑ ΑΚΡΙΒΩΣ δεδομένα χρησιμοποιούνται παρακάτω στο renderAdminUserDirectory/
+    // renderUserDetailHeaderInto (nickname, email, signupTs) -> καμία αλλαγή στην εμφάνιση/συμπεριφορά.
+    adminUsersRef = fbDb.ref('users_public');
     adminUsersRef.on('value', (snap) => {
-      const data = snap.val() || {};
-      adminUsersCache = {};
-      Object.keys(data).forEach(uid => { adminUsersCache[uid] = Object.assign({}, (data[uid] || {}).profile || {}); });
+      adminUsersCache = snap.val() || {};
       renderAdminUserDirectory();
       renderAdminAggregatePresence();
       if (adminOpenDetailUid) renderSupportUserDetailHeader(adminOpenDetailUid);
