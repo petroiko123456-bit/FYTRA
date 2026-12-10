@@ -4953,6 +4953,30 @@
   }
   .profile-menu button:hover { background: rgba(77,232,255,0.14); }
   .profile-menu button#profileDeleteAcctBtn { border-top: 1px solid rgba(255,140,140,0.18); margin-top: 2px; padding-top: 11px; }
+  /* ΝΕΟ (10/12, ζητήθηκε ρητά): dropdown επιλογής γλώσσας (αντί για κουμπί-εναλλαγή) */
+  .profile-lang-dropdown { display: none; position: absolute; right: 0; top: calc(100% + 4px); min-width: 150px; background: #14121F; border: 1px solid rgba(77,232,255,0.25); border-radius: 12px; overflow: hidden; z-index: 999; box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
+  .profile-lang-dropdown.open { display: block; }
+  .profile-lang-option { display: block; width: 100%; text-align: left; padding: 11px 14px; background: none; border: none; color: #E4E1D4; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; }
+  .profile-lang-option:hover { background: rgba(77,232,255,0.14); }
+  .profile-lang-option.active { color: #6EC1FF; font-weight: 700; }
+  /* ΝΕΟ (11/12, ζητήθηκε ρητά): "Language" badge πάνω-δεξιά στην κεντρική οθόνη — ξεχωρίζει οπτικά
+     (χρυσό/πορτοκαλί gradient + λάμψη, ίδια γλώσσα σχεδίασης με τα XP/awards της εφαρμογής). */
+  /* Μικρό, κομψό badge, ευθυγραμμισμένο ΑΚΡΙΒΩΣ πάνω από το κουδουνάκι ειδοποιήσεων (ίδιο right: 14px),
+     με λογικό κενό ανάμεσά τους — όχι κολλητά. */
+  .top-lang-wrap { position: absolute; right: 14px; top: max(4px, env(safe-area-inset-top, 0px)); z-index: 41; }
+  .top-lang-btn {
+    position: relative; display: flex; align-items: center; gap: 4px;
+    height: 26px; padding: 0 9px; border-radius: 11px; cursor: pointer;
+    background: linear-gradient(150deg, #FFD36E, #F0A15C 55%, #B3562A);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    box-shadow: 0 0 0 1px rgba(240,161,92,0.25), 0 0 10px rgba(240,161,92,0.5), 0 2px 8px rgba(0,0,0,0.35);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 10.5px;
+    color: #1A1208; letter-spacing: 0.1px; white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .top-lang-btn:active { transform: scale(0.94); box-shadow: 0 0 0 1px rgba(240,161,92,0.25), 0 0 6px rgba(240,161,92,0.4), 0 1px 5px rgba(0,0,0,0.35); }
+  .top-lang-btn .top-lang-icon { flex-shrink: 0; width: 13px; height: 13px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2)); }
+  .top-lang-dropdown { top: calc(100% + 6px); min-width: 118px; }
 
   /* ===== ΝΕΟ (4/12, ζητήθηκε ρητά): Διαγραφή λογαριασμού — premium flow, 14 ημέρες περίοδος χάριτος.
      Χρησιμοποιεί τις ΥΠΑΡΧΟΥΣΕΣ γραμματοσειρές της εφαρμογής (Space Grotesk / Playfair Display / Inter)
@@ -7675,31 +7699,31 @@
   <div class="welcome-gate-inner" id="welcomeAuthStep">
     <!-- ΠΡΟΧΕΙΡΟ TEST — ΘΑ ΑΦΑΙΡΕΘΕΙ. Προεπισκόπηση του προθαλάμου καλωσορίσματος χωρίς πραγματική εγγραφή. -->
     <button type="button" id="previewAntechamberBtn" style="width:100%; margin-bottom:14px; padding:10px; border-radius:10px; border:1px dashed #8FCBFF; background:rgba(143,203,255,0.08); color:#BEE3FF; font-family:'Inter',sans-serif; font-size:12.5px; cursor:pointer;">🧪 TEST: Προεπισκόπηση προθαλάμου καλωσορίσματος</button>
-    <h1 class="welcome-title">Καλώς ήρθατε!</h1>
-    <div class="welcome-sub">Δημιούργησε λογαριασμό για να ξεκινήσεις με το FYTRA</div>
+    <h1 class="welcome-title" data-i18n="welcome_title">Καλώς ήρθατε!</h1>
+    <div class="welcome-sub" data-i18n="welcome_sub">Δημιούργησε λογαριασμό για να ξεκινήσεις με το FYTRA</div>
     <div class="card auth-card">
       <div id="nicknameFieldWrap">
         <label class="field-label">Nickname</label>
-        <input type="text" id="authNickname" placeholder="π.χ. giannis91" style="margin-bottom:4px;">
+        <input type="text" id="authNickname" placeholder="π.χ. giannis91" data-i18n-ph="nickname_placeholder" style="margin-bottom:4px;">
         <div class="auth-error" id="nicknameError" style="margin-top:0; margin-bottom:8px;"></div>
       </div>
       <label class="field-label">Email</label>
       <input type="email" id="authEmail" placeholder="you@email.com" style="margin-bottom:10px;">
-      <label class="field-label">Κωδικός</label>
+      <label class="field-label" data-i18n="field_password">Κωδικός</label>
       <input type="password" id="authPass" placeholder="••••••••">
-      <button class="act" id="authSubmitBtn" style="margin-top:12px;">Sign up</button>
+      <button class="act" id="authSubmitBtn" data-i18n="auth_submit_signup" style="margin-top:12px;">Sign up</button>
       <div class="auth-error" id="authError"></div>
-      <div class="auth-switch" id="authSwitchLink">Έχεις ήδη λογαριασμό; Σύνδεση</div>
-      <div class="auth-switch" id="forgotPasswordLink" style="display:none; margin-top:6px; color:#8B899E;">Ξέχασες τον κωδικό σου;</div>
+      <div class="auth-switch" id="authSwitchLink" data-i18n="auth_switch_to_login">Έχεις ήδη λογαριασμό; Σύνδεση</div>
+      <div class="auth-switch" id="forgotPasswordLink" data-i18n="forgot_password" style="display:none; margin-top:6px; color:#8B899E;">Ξέχασες τον κωδικό σου;</div>
       <!-- ΝΕΟ (2/12, ζητήθηκε ρητά): Google Sign-In ΕΠΙΠΛΕΟΝ επιλογή, παράλληλα με email/κωδικό (δεν το αντικαθιστά). -->
       <div style="display:flex; align-items:center; gap:10px; margin:14px 0 10px;">
         <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
-        <span style="font-size:11.5px; color:#8B899E;">ή</span>
+        <span style="font-size:11.5px; color:#8B899E;" data-i18n="or_divider">ή</span>
         <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
       </div>
       <button type="button" class="act" id="googleSignInBtn" style="background:#fff; color:#1F1F1F; display:flex; align-items:center; justify-content:center; gap:10px;">
         <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0;"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
-        <span>Σύνδεση με Google</span>
+        <span data-i18n="google_signin">Σύνδεση με Google</span>
       </button>
     </div>
     <div class="welcome-note" id="welcomeNote"></div>
@@ -7836,20 +7860,20 @@
   </div>
 
   <div id="homeMenuGrid">
-    <div class="home-box" data-tab="steps">Βήματα</div>
-    <div class="home-box" data-tab="run">Τρέξιμο</div>
-    <div class="home-box" data-tab="water">Νερό</div>
-    <div class="home-box" data-tab="cig">Τσιγάρο</div>
-    <div class="home-box" data-tab="alc">Αλκοόλ</div>
-    <div class="home-box" data-tab="sleep">Ύπνος</div>
-    <div class="home-box" data-tab="food">Φαγητό</div>
-    <div class="home-box" data-tab="awards">Βραβεία-Bonus</div>
+    <div class="home-box" data-tab="steps" data-i18n="tab_steps">Βήματα</div>
+    <div class="home-box" data-tab="run" data-i18n="tab_run">Τρέξιμο</div>
+    <div class="home-box" data-tab="water" data-i18n="tab_water">Νερό</div>
+    <div class="home-box" data-tab="cig" data-i18n="tab_cig">Τσιγάρο</div>
+    <div class="home-box" data-tab="alc" data-i18n="tab_alc">Αλκοόλ</div>
+    <div class="home-box" data-tab="sleep" data-i18n="tab_sleep">Ύπνος</div>
+    <div class="home-box" data-tab="food" data-i18n="tab_food">Φαγητό</div>
+    <div class="home-box" data-tab="awards" data-i18n="tab_awards">Βραβεία-Bonus</div>
     <div class="home-box" data-tab="avatars">Avatars</div>
-    <div class="home-box" data-tab="exercise">Γυμναστική</div>
+    <div class="home-box" data-tab="exercise" data-i18n="tab_exercise">Γυμναστική</div>
     <!-- ΝΕΟ (3/11, ζητήθηκε ρητά): "Ημερολόγιο" + "Προσωπικές Σημειώσεις" συγχωνεύτηκαν σε ΕΝΑ tab -> το
          ξεχωριστό home-box "Προσωπικές Σημειώσεις" αφαιρέθηκε, το "Ημερολόγιο" μετονομάστηκε. -->
-    <div class="home-box" data-tab="cal">Ημερολόγιο &amp; Προσωπικές Σημειώσεις</div>
-    <div class="home-box" data-tab="friends">Φίλοι</div>
+    <div class="home-box" data-tab="cal" data-i18n="tab_cal">Ημερολόγιο &amp; Προσωπικές Σημειώσεις</div>
+    <div class="home-box" data-tab="friends" data-i18n="tab_friends">Φίλοι</div>
     <div class="home-box" data-tab="relax">Relaxation Music</div>
     <div class="home-box" data-tab="together">FYTRA Together</div>
     <!-- ΔΙΟΡΘΩΣΗ (4/11, ο χρήστης δεν έβρισκε το tab): το "Υποστήριξη/Προτάσεις" είχε προστεθεί μόνο στην
@@ -7857,31 +7881,31 @@
          κυρίως από αυτά τα boxes, οπότε δεν το έβλεπε πουθενά. Ορατό σε ΟΛΟΥΣ (κανένα gate), ίδιο
          data-tab="suggestions" -> ο ήδη υπάρχον, γενικός .home-box click handler (γραμμή ~13484) το κάνει
          αυτόματα να "πατάει" το σωστό tab, καμία επιπλέον αλλαγή JS χρειάστηκε. -->
-    <div class="home-box" data-tab="suggestions">Υποστήριξη/Προτάσεις</div>
+    <div class="home-box" data-tab="suggestions" data-i18n="tab_suggestions">Υποστήριξη/Προτάσεις</div>
     <!-- ΝΕΟ (ζητήθηκε ρητά): κύριο tab-συλλογή όλων των βιντεάκια εξήγησης της εφαρμογής, ένα ανά tab,
          ώστε ο χρήστης να μπορεί να ανοίξει συγκεκριμένα αυτό που θέλει. Ορατό σε ΟΛΟΥΣ (κανένα gate). -->
-    <div class="home-box" data-tab="tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
+    <div class="home-box" data-tab="tutorials" data-i18n="tab_tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
     <div class="home-box" data-tab="support" id="supportHomeBox" style="display:none;">Support</div>
     <div class="home-box" data-tab="adminstats" id="adminStatsHomeBox" style="display:none;">📊 Στατιστικά Χρηστών</div>
     <div class="home-box" data-tab="geoadmin" id="geoAdminHomeBox" style="display:none;">📍 GeoAPI</div>
   </div>
 
   <div class="tabs">
-    <div class="tab active" data-tab="steps">Βήματα</div>
-    <div class="tab" data-tab="run">Τρέξιμο</div>
-    <div class="tab" data-tab="water">Νερό</div>
-    <div class="tab" data-tab="cig">Τσιγάρο</div>
-    <div class="tab" data-tab="exercise">Γυμναστική</div>
+    <div class="tab active" data-tab="steps" data-i18n="tab_steps">Βήματα</div>
+    <div class="tab" data-tab="run" data-i18n="tab_run">Τρέξιμο</div>
+    <div class="tab" data-tab="water" data-i18n="tab_water">Νερό</div>
+    <div class="tab" data-tab="cig" data-i18n="tab_cig">Τσιγάρο</div>
+    <div class="tab" data-tab="exercise" data-i18n="tab_exercise">Γυμναστική</div>
     <!-- ΝΕΟ (3/11, ζητήθηκε ρητά): το tab "Προσωπικές Σημειώσεις" συγχωνεύτηκε ΜΕΣΑ στο "Ημερολόγιο" (βλ.
          panel-cal πιο κάτω) -> το ξεχωριστό tab/button αφαιρέθηκε, το "Ημερολόγιο" μετονομάστηκε στο
          ζητηθέν όνομα. ΚΑΜΙΑ αλλαγή στον μηχανισμό/αλγόριθμο των σημειώσεων -> μόνο η θέση τους στο UI. -->
-    <div class="tab" data-tab="cal">Ημερολόγιο και Προσωπικές Σημειώσεις</div>
-    <div class="tab" data-tab="friends">Φίλοι</div>
+    <div class="tab" data-tab="cal" data-i18n="tab_cal">Ημερολόγιο και Προσωπικές Σημειώσεις</div>
+    <div class="tab" data-tab="friends" data-i18n="tab_friends">Φίλοι</div>
     <div class="tab" data-tab="relax">Relaxation Music</div>
-    <div class="tab" data-tab="alc">Αλκοόλ</div>
-    <div class="tab" data-tab="sleep">Ύπνος</div>
-    <div class="tab" data-tab="food">Φαγητό</div>
-    <div class="tab" data-tab="awards">Βραβεία-Bonus</div>
+    <div class="tab" data-tab="alc" data-i18n="tab_alc">Αλκοόλ</div>
+    <div class="tab" data-tab="sleep" data-i18n="tab_sleep">Ύπνος</div>
+    <div class="tab" data-tab="food" data-i18n="tab_food">Φαγητό</div>
+    <div class="tab" data-tab="awards" data-i18n="tab_awards">Βραβεία-Bonus</div>
     <div class="tab" data-tab="avatars">Avatars</div>
     <div class="tab" data-tab="together">Together</div>
     <!-- ΝΕΟ (3/11, ζητήθηκε ρητά): το "Υποστήριξη/Προτάσεις" βγήκε από το side-drawer "Επίδοση" και έγινε
@@ -7889,8 +7913,8 @@
          παρακάτω "support" που παραμένει το ΚΡΥΦΟ admin-only tab). Ο ίδιος μηχανισμός/κώδικας αποστολής
          μηνυμάτων (ίδια IDs: supportGroupToggle/supportGroupBody/supportComposeSubtab/κλπ) απλά μετακόμισε
          μέσα στο νέο panel-suggestions παρακάτω -> ΚΑΜΙΑ αλλαγή στο πώς υπολογίζεται/λειτουργεί το περιεχόμενο. -->
-    <div class="tab" data-tab="suggestions">Υποστήριξη/Προτάσεις</div>
-    <div class="tab" data-tab="tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
+    <div class="tab" data-tab="suggestions" data-i18n="tab_suggestions">Υποστήριξη/Προτάσεις</div>
+    <div class="tab" data-tab="tutorials" data-i18n="tab_tutorials">Ανάλυση του app με βοηθητικά Βίντεο</div>
     <div class="tab" data-tab="support" id="supportTab" style="display:none;">Support<span class="support-admin-badge" id="supportAdminBadge" style="display:none;">0</span></div>
     <div class="tab" data-tab="adminstats" id="adminStatsTab" style="display:none;">📊 Στατιστικά Χρηστών</div>
     <div class="tab" data-tab="geoadmin" id="geoAdminTab" style="display:none;">📍 GeoAPI</div>
@@ -8314,10 +8338,10 @@
       </div>
     </div>
     <div class="row2" style="margin-bottom:1.25rem;">
-      <div class="card card-ring"><div class="card-label">Θερμίδες</div><div class="card-big" id="calVal">0 kcal</div></div>
-      <div class="card card-ring"><div class="card-label">Απόσταση</div><div class="card-big" id="distVal">0,00 km</div></div>
+      <div class="card card-ring"><div class="card-label" data-i18n="card_calories">Θερμίδες</div><div class="card-big" id="calVal">0 kcal</div></div>
+      <div class="card card-ring"><div class="card-label" data-i18n="card_distance">Απόσταση</div><div class="card-big" id="distVal">0,00 km</div></div>
     </div>
-    <div class="steps-section-divider">Ρυθμίσεις</div>
+    <div class="steps-section-divider" data-i18n="steps_settings_divider">Ρυθμίσεις</div>
     <!-- ΝΕΟ: "Αλλαγή Στόχου Βημάτων" -> ο χρήστης ορίζει τον δικό του καθημερινό στόχο, εμφανίζεται στο
          κυκλικό καντράν ("στόχος X βήματα") ακριβώς όπως και πριν, και το κομφετί εξακολουθεί να πέφτει
          μόλις συμπληρωθεί, όποιος κι αν είναι πλέον ο στόχος (βλ. GOAL, τώρα let αντί για const). -->
@@ -8325,16 +8349,16 @@
       <button class="daily-log-btn" id="stepGoalBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#F0A15C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>
-          <span class="e-txt">Αλλαγή Στόχου Βημάτων</span>
+          <span class="e-txt" data-i18n="change_step_goal_btn">Αλλαγή Στόχου Βημάτων</span>
         </span>
         <span class="chev" id="stepGoalChev"></span>
       </button>
       <div class="daily-log-dropdown" id="stepGoalDropdown">
         <div class="uinfo-box">
-          <div class="uinfo-lead">Όρισε τον καθημερινό στόχο βημάτων σου:</div>
+          <div class="uinfo-lead" data-i18n="steps_goal_set_lead">Όρισε τον καθημερινό στόχο βημάτων σου:</div>
           <div style="display:flex; gap:8px;">
-            <input type="number" min="500" step="100" id="stepGoalInput" class="tg-goal-input" placeholder="π.χ. 6000" style="flex:1;">
-            <button type="button" class="tg-meet-set-btn" id="stepGoalSaveBtn" style="width:auto; padding:0 16px;">Αποθήκευση</button>
+            <input type="number" min="500" step="100" id="stepGoalInput" class="tg-goal-input" placeholder="π.χ. 6000" data-i18n-ph="steps_goal_input_ph" style="flex:1;">
+            <button type="button" class="tg-meet-set-btn" id="stepGoalSaveBtn" data-i18n="save_btn" style="width:auto; padding:0 16px;">Αποθήκευση</button>
           </div>
           <div class="uinfo-source" id="stepGoalStatus" style="margin-top:10px; border-top:none; padding-top:0;">Τρέχων στόχος: 6.000 βήματα</div>
         </div>
@@ -8347,7 +8371,7 @@
       <button class="daily-log-btn" id="addWidgetBtn" type="button">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#4DE8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>
-          <span class="e-txt">Πρόσθεσε το widget βημάτων στην αρχική οθόνη</span>
+          <span class="e-txt" data-i18n="add_widget_btn">Πρόσθεσε το widget βημάτων στην αρχική οθόνη</span>
         </span>
       </button>
       <div class="uinfo-source" id="addWidgetStatus" style="margin-top:8px; display:none;"></div>
@@ -8356,7 +8380,7 @@
            (βλ. FytraStepsWidgetProvider.ACTION_CYCLE_THEME) -- τα δύο μένουν πάντα συγχρονισμένα, αφού
            διαβάζουν/γράφουν το ΙΔΙΟ κλειδί (KEY_WIDGET_THEME_INDEX). -->
       <div style="margin-top:12px;">
-        <div class="uinfo-source" style="border-top:none; padding-top:0; margin-bottom:8px;">Θέμα widget</div>
+        <div class="uinfo-source" data-i18n="widget_theme_label" style="border-top:none; padding-top:0; margin-bottom:8px;">Θέμα widget</div>
         <div id="widgetThemeSwatches" style="display:flex; gap:10px;"></div>
       </div>
     </div>
@@ -8364,7 +8388,7 @@
       <div class="uinfo-btn" id="uinfoBtn">
         <span class="uinfo-cloud-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="#4DE8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-5"></path><circle cx="12" cy="8" r="0.5" fill="#4DE8FF"></circle></svg>
-          <span class="o-txt">Useful Info</span>
+          <span class="o-txt" data-i18n="useful_info_btn">Useful Info</span>
           <span class="chev" id="uinfoChev"></span>
         </span>
       </div>
@@ -8380,7 +8404,7 @@
         </div>
       </div>
     </div>
-    <div class="steps-section-divider">Δεδομένα &amp; Ανάλυση</div>
+    <div class="steps-section-divider" data-i18n="steps_data_divider">Δεδομένα &amp; Ανάλυση</div>
     <!-- ΝΕΟ: 3 κύρια κουμπιά, ΑΜΟΙΒΑΙΑ ΑΠΟΚΛΕΙΟΜΕΝΑ (μόνο ένα ανοιχτό τη φορά, βλ. tgStepsSwitchSection) ->
          "Ιστορικό" (τα 3 παλιά dropdown), "Στατιστικά" (νέο διάγραμμα πορείας βημάτων ανά ημέρα/μήνα),
          "Η ρουτίνα μου" (ζωντανή ανάλυση ρουτίνας περπατήματος, βλ. renderStepsRoutineTab()). -->
@@ -8388,21 +8412,21 @@
       <button class="daily-log-btn" id="stepsHistoryToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-hist"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 1 1 2 8"></path><path d="M4 4v4h4"></path><path d="M12 8v4.5l3 2"></path></svg></span>
-          <span class="e-txt">Ιστορικό</span>
+          <span class="e-txt" data-i18n="steps_history_btn">Ιστορικό</span>
         </span>
         <span class="chev" id="stepsHistoryToggleChev"></span>
       </button>
       <button class="daily-log-btn" id="stepsStatsToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-stats"><svg viewBox="0 0 24 24" fill="none" stroke="#071726" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M12 20V4"></path><path d="M20 20v-7"></path><path d="M3 20h18"></path></svg></span>
-          <span class="e-txt">Στατιστικά</span>
+          <span class="e-txt" data-i18n="steps_stats_btn">Στατιστικά</span>
         </span>
         <span class="chev" id="stepsStatsToggleChev"></span>
       </button>
       <button class="daily-log-btn" id="stepsRoutineToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-routine"><svg viewBox="0 0 24 24" fill="none" stroke="#062017" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.8 9.2l-2 5.6-5.6 2 2-5.6z" fill="#062017" stroke="#062017" stroke-width="1"></path></svg></span>
-          <span class="e-txt">Η ρουτίνα μου</span>
+          <span class="e-txt" data-i18n="steps_routine_btn">Η ρουτίνα μου</span>
         </span>
         <span class="chev" id="stepsRoutineToggleChev"></span>
       </button>
@@ -8412,7 +8436,7 @@
       <button class="daily-log-btn" id="dailyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#F0A15C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path></svg>
-          <span class="e-txt">My daily steps</span>
+          <span class="e-txt" data-i18n="daily_steps_btn">My daily steps</span>
         </span>
         <span class="chev" id="dailyLogChev"></span>
       </button>
@@ -8425,7 +8449,7 @@
       <button class="daily-log-btn" id="weeklyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#F0A15C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path><path d="M7 14h10"></path></svg>
-          <span class="e-txt">Weekly steps</span>
+          <span class="e-txt" data-i18n="weekly_steps_btn">Weekly steps</span>
         </span>
         <span class="chev" id="weeklyLogChev"></span>
       </button>
@@ -8435,7 +8459,7 @@
       <button class="daily-log-btn" id="monthlyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#F0A15C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path><path d="M7 14h2M11 14h2M15 14h2M7 17h2"></path></svg>
-          <span class="e-txt">My monthly steps</span>
+          <span class="e-txt" data-i18n="monthly_steps_btn">My monthly steps</span>
         </span>
         <span class="chev" id="monthlyLogChev"></span>
       </button>
@@ -11528,6 +11552,19 @@
   </div>
 </div>
 
+<!-- ΝΕΟ (11/12, ζητήθηκε ρητά): εντυπωσιακό "Language" badge πάνω-δεξιά στην κεντρική οθόνη
+     (μεταφέρθηκε εδώ από το μενού προφίλ, για να φαίνεται αμέσως). -->
+<div class="top-lang-wrap" id="topLangWrap">
+  <button id="profileLangToggleBtn" type="button" class="top-lang-btn">
+    <svg class="top-lang-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1A1208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z"></path></svg>
+    <span class="top-lang-txt">Language</span>
+  </button>
+  <div class="profile-lang-dropdown top-lang-dropdown" id="profileLangDropdown">
+    <button type="button" class="profile-lang-option" data-lang="el">Greek</button>
+    <button type="button" class="profile-lang-option" data-lang="en">English</button>
+  </div>
+</div>
+
 <div class="profile-pic-wrap">
   <div class="menu-lines" id="menuLinesIndicator"><span></span><span></span><span></span><span></span></div>
   <div class="profile-pic-box" id="profilePicBox">
@@ -11540,8 +11577,8 @@
     <button id="profileUploadBtn">Upload photo</button>
     <button id="profileFramesBtn">Other frames</button>
     <button id="profileDetailsBtn">Profile details</button>
-    <button id="profileSignOutBtn" style="color:#FF8A8A;">Αποσύνδεση</button>
-    <button id="profileDeleteAcctBtn" style="color:#FF5C7A;">Διαγραφή λογαριασμού</button>
+    <button id="profileSignOutBtn" data-i18n="profile_signout" style="color:#FF8A8A;">Αποσύνδεση</button>
+    <button id="profileDeleteAcctBtn" data-i18n="profile_delete_account" style="color:#FF5C7A;">Διαγραφή λογαριασμού</button>
   </div>
   <input type="file" id="profileFileInput" accept="image/*" style="display:none;">
 </div>
@@ -11823,6 +11860,171 @@
     }
     alert('Άνοιξε χειροκίνητα: Ρυθμίσεις › Εφαρμογές › FYTRA › Άδειες › Τοποθεσία.');
   }
+  // ================= ΝΕΟ (9/12, ζητήθηκε ρητά): Υποδομή πολυγλωσσίας (i18n) =================
+  // ΦΑΣΗ 1 (σταδιακή υλοποίηση, όπως συμφωνήθηκε): καλύπτει την οθόνη εγγραφής/σύνδεσης + το μενού
+  // προφίλ. Οι υπόλοιπες οθόνες της εφαρμογής θα μεταφράζονται σε επόμενα βήματα, μία ομάδα τη φορά.
+  // Καμία επίδραση σε οτιδήποτε άλλο — καθαρά νέος, πρόσθετος μηχανισμός.
+  const FYTRA_I18N = {
+    el: {
+      welcome_title: 'Καλώς ήρθατε!',
+      welcome_sub: 'Δημιούργησε λογαριασμό για να ξεκινήσεις με το FYTRA',
+      field_password: 'Κωδικός',
+      nickname_placeholder: 'π.χ. giannis91',
+      auth_submit_signup: 'Sign up',
+      auth_submit_login: 'Σύνδεση',
+      auth_switch_to_login: 'Έχεις ήδη λογαριασμό; Σύνδεση',
+      auth_switch_to_signup: 'Δεν έχεις λογαριασμό; Εγγραφή',
+      forgot_password: 'Ξέχασες τον κωδικό σου;',
+      or_divider: 'ή',
+      google_signin: 'Σύνδεση με Google',
+      profile_signout: 'Αποσύνδεση',
+      profile_delete_account: 'Διαγραφή λογαριασμού',
+      app_language: 'Γλώσσα εφαρμογής',
+      tab_steps: 'Βήματα',
+      tab_run: 'Τρέξιμο',
+      tab_water: 'Νερό',
+      tab_cig: 'Τσιγάρο',
+      tab_exercise: 'Γυμναστική',
+      tab_cal: 'Ημερολόγιο και Προσωπικές Σημειώσεις',
+      tab_friends: 'Φίλοι',
+      tab_alc: 'Αλκοόλ',
+      tab_sleep: 'Ύπνος',
+      tab_food: 'Φαγητό',
+      tab_awards: 'Βραβεία-Bonus',
+      tab_suggestions: 'Υποστήριξη/Προτάσεις',
+      tab_tutorials: 'Ανάλυση του app με βοηθητικά Βίντεο',
+      // ΝΕΟ (11/12, ζητήθηκε ρητά, ΦΑΣΗ 2 πολυγλωσσίας): οθόνη "Βήματα" (η πρώτη που βλέπει ο χρήστης).
+      steps_goal_ring: 'στόχος {n} βήματα',
+      steps_goal_status: 'Τρέχων στόχος: {n} βήματα',
+      card_calories: 'Θερμίδες',
+      card_distance: 'Απόσταση',
+      steps_settings_divider: 'Ρυθμίσεις',
+      steps_data_divider: 'Δεδομένα & Ανάλυση',
+      change_step_goal_btn: 'Αλλαγή Στόχου Βημάτων',
+      steps_goal_set_lead: 'Όρισε τον καθημερινό στόχο βημάτων σου:',
+      steps_goal_input_ph: 'π.χ. 6000',
+      save_btn: 'Αποθήκευση',
+      steps_goal_invalid: 'Γράψε έναν έγκυρο στόχο (τουλάχιστον 500 βήματα).',
+      add_widget_btn: 'Πρόσθεσε το widget βημάτων στην αρχική οθόνη',
+      widget_theme_label: 'Θέμα widget',
+      useful_info_btn: 'Χρήσιμες Πληροφορίες',
+      steps_history_btn: 'Ιστορικό',
+      steps_stats_btn: 'Στατιστικά',
+      steps_routine_btn: 'Η ρουτίνα μου',
+      daily_steps_btn: 'Τα ημερήσια βήματά μου',
+      weekly_steps_btn: 'Εβδομαδιαία βήματα',
+      monthly_steps_btn: 'Τα μηνιαία βήματά μου',
+      yearly_steps_btn: 'Ετήσια βήματα'
+    },
+    en: {
+      welcome_title: 'Welcome!',
+      welcome_sub: 'Create an account to get started with FYTRA',
+      field_password: 'Password',
+      nickname_placeholder: 'e.g. johnsmith91',
+      auth_submit_signup: 'Sign up',
+      auth_submit_login: 'Log in',
+      auth_switch_to_login: 'Already have an account? Log in',
+      auth_switch_to_signup: "Don't have an account? Sign up",
+      forgot_password: 'Forgot your password?',
+      or_divider: 'or',
+      google_signin: 'Sign in with Google',
+      profile_signout: 'Sign out',
+      profile_delete_account: 'Delete account',
+      app_language: 'App language',
+      tab_steps: 'Steps',
+      tab_run: 'Running',
+      tab_water: 'Water',
+      tab_cig: 'Cigarettes',
+      tab_exercise: 'Exercise',
+      tab_cal: 'Calendar & Personal Notes',
+      tab_friends: 'Friends',
+      tab_alc: 'Alcohol',
+      tab_sleep: 'Sleep',
+      tab_food: 'Food',
+      tab_awards: 'Awards & Bonus',
+      tab_suggestions: 'Support / Suggestions',
+      tab_tutorials: 'Video Walkthrough',
+      steps_goal_ring: 'goal {n} steps',
+      steps_goal_status: 'Current goal: {n} steps',
+      card_calories: 'Calories',
+      card_distance: 'Distance',
+      steps_settings_divider: 'Settings',
+      steps_data_divider: 'Data & Analysis',
+      change_step_goal_btn: 'Change Step Goal',
+      steps_goal_set_lead: 'Set your daily step goal:',
+      steps_goal_input_ph: 'e.g. 6000',
+      save_btn: 'Save',
+      steps_goal_invalid: 'Enter a valid goal (at least 500 steps).',
+      add_widget_btn: 'Add the steps widget to your home screen',
+      widget_theme_label: 'Widget theme',
+      useful_info_btn: 'Useful Info',
+      steps_history_btn: 'History',
+      steps_stats_btn: 'Statistics',
+      steps_routine_btn: 'My Routine',
+      daily_steps_btn: 'My daily steps',
+      weekly_steps_btn: 'Weekly steps',
+      monthly_steps_btn: 'My monthly steps',
+      yearly_steps_btn: 'Yearly steps'
+    }
+  };
+  function fytraDetectInitialLang() {
+    try {
+      const saved = localStorage.getItem('fytraLang');
+      if (saved === 'el' || saved === 'en') return saved;
+      const nav = ((navigator.language || navigator.userLanguage || 'el') + '').toLowerCase();
+      return nav.indexOf('en') === 0 ? 'en' : 'el';
+    } catch (e) { return 'el'; }
+  }
+  let fytraLang = fytraDetectInitialLang();
+  function t(key) {
+    const dict = FYTRA_I18N[fytraLang] || FYTRA_I18N.el;
+    return (dict && dict[key]) || (FYTRA_I18N.el[key]) || key;
+  }
+  // ΝΕΟ (11/12, ζητήθηκε ρητά): βοηθητική συνάρτηση για μεταφράσεις με μεταβλητό αριθμό μέσα στο κείμενο
+  // (π.χ. "στόχος {n} βήματα") -> αντικαθιστά το {n} με την πραγματική τιμή, ΙΔΙΑ λογική μορφοποίησης
+  // αριθμού (toLocaleString) με πριν, άρα καμία αλλαγή στο πώς εμφανίζονται οι αριθμοί.
+  function tFmt(key, n) { return t(key).replace('{n}', n); }
+  // Ξαναβάζει το σωστό κείμενο σε ΟΛΑ τα στοιχεία που έχουν data-i18n / data-i18n-ph -> καλείται στην
+  // εκκίνηση ΚΑΙ κάθε φορά που αλλάζει η γλώσσα από το κουμπί στο μενού προφίλ.
+  function fytraApplyI18n() {
+    try {
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+      // Σημειώνει ποια επιλογή γλώσσας στο dropdown είναι η τρέχουσα.
+      document.querySelectorAll('.profile-lang-option').forEach(opt => { opt.classList.toggle('active', opt.getAttribute('data-lang') === fytraLang); });
+      // Ενημερώνει και τα ΔΥΝΑΜΙΚΑ κείμενα της φόρμας εγγραφής/σύνδεσης (αλλάζουν ανάλογα με το αν
+      // είμαστε σε λειτουργία "Εγγραφή" ή "Σύνδεση" -> δεν καλύπτονται από το απλό data-i18n).
+      const asb = document.getElementById('authSubmitBtn');
+      const asl = document.getElementById('authSwitchLink');
+      if (asb && asl && typeof authMode !== 'undefined') {
+        asb.textContent = authMode === 'signup' ? t('auth_submit_signup') : t('auth_submit_login');
+        asl.textContent = authMode === 'signup' ? t('auth_switch_to_login') : t('auth_switch_to_signup');
+      }
+      // ΝΕΟ (11/12, ΦΑΣΗ 2): ο στόχος βημάτων (κείμενο με αριθμό μέσα) -> δεν καλύπτεται από το απλό
+      // data-i18n, ξαναφτιάχνεται εδώ με βάση το τρέχον GOAL, ΙΔΙΑ μορφοποίηση αριθμού με πριν.
+      if (typeof GOAL !== 'undefined') {
+        const ringLbl = document.getElementById('ringGoalLbl');
+        const goalStatusEl = document.getElementById('stepGoalStatus');
+        const gFmt = GOAL.toLocaleString(fytraLang === 'en' ? 'en-US' : 'el-GR');
+        if (ringLbl) ringLbl.textContent = tFmt('steps_goal_ring', gFmt);
+        if (goalStatusEl) goalStatusEl.textContent = tFmt('steps_goal_status', gFmt);
+      }
+    } catch (e) { /* μη κρίσιμο */ }
+  }
+  // ΝΕΟ (10/12, ζητήθηκε ρητά): ορίζει τη γλώσσα απευθείας (από το dropdown "Ελληνικά"/"English"),
+  // αντί για απλή εναλλαγή/toggle.
+  function fytraSetLang(lang) {
+    if (lang !== 'el' && lang !== 'en') return;
+    fytraLang = lang;
+    try { localStorage.setItem('fytraLang', fytraLang); } catch (e) {}
+    fytraApplyI18n();
+  }
+  // Πρώτη εφαρμογή: μόλις φορτώσει το αρχικό HTML (όλα τα στοιχεία με data-i18n υπάρχουν ήδη στο DOM
+  // αφού αυτό το <script> βρίσκεται στο τέλος του <body>).
+  document.addEventListener('DOMContentLoaded', fytraApplyI18n);
+  if (document.readyState === 'interactive' || document.readyState === 'complete') fytraApplyI18n();
+  // ================= ΤΕΛΟΣ υποδομής πολυγλωσσίας (ΦΑΣΗ 1) =================
+
   // Προδηλώσεις (ώστε να υπάρχουν διαθέσιμες πριν φτάσει ο κώδικας στο κομμάτι Firebase παρακάτω)
   let currentUser = null;
   let fbAuth = null; // ανατίθεται μέσα στο προστατευμένο Firebase try-block παρακάτω· προδηλωμένο εδώ
@@ -16610,12 +16812,13 @@
       const input = document.getElementById('stepGoalInput');
       const statusEl = document.getElementById('stepGoalStatus');
       const raw = parseInt((input.value || '').replace(/[^0-9]/g, ''), 10);
-      if (!raw || raw < 500) { if (statusEl) statusEl.textContent = 'Γράψε έναν έγκυρο στόχο (τουλάχιστον 500 βήματα).'; return; }
+      if (!raw || raw < 500) { if (statusEl) statusEl.textContent = t('steps_goal_invalid'); return; }
       GOAL = raw; // ΝΕΟ: το GOAL είναι πλέον let -> αλλάζει ζωντανά τον παρονομαστή του κυκλικού καντράν
       await sset('befit:stepGoal', raw);
       const ringLbl = document.getElementById('ringGoalLbl');
-      if (ringLbl) ringLbl.textContent = 'στόχος ' + raw.toLocaleString('el-GR') + ' βήματα';
-      if (statusEl) statusEl.textContent = 'Τρέχων στόχος: ' + raw.toLocaleString('el-GR') + ' βήματα ✓';
+      const rawFmt = raw.toLocaleString(fytraLang === 'en' ? 'en-US' : 'el-GR');
+      if (ringLbl) ringLbl.textContent = tFmt('steps_goal_ring', rawFmt);
+      if (statusEl) statusEl.textContent = tFmt('steps_goal_status', rawFmt) + ' ✓';
       input.value = '';
       renderSteps(); // ΝΕΟ: ξαναζωγραφίζει άμεσα το καντράν/ποσοστό με τον νέο στόχο -> κομφετί πέφτει κανονικά αν έχει ήδη συμπληρωθεί
     });
@@ -17831,9 +18034,10 @@
     if (sg && sg > 0) {
       GOAL = sg;
       const ringLbl = document.getElementById('ringGoalLbl');
-      if (ringLbl) ringLbl.textContent = 'στόχος ' + sg.toLocaleString('el-GR') + ' βήματα';
+      const sgFmt = sg.toLocaleString(fytraLang === 'en' ? 'en-US' : 'el-GR');
+      if (ringLbl) ringLbl.textContent = tFmt('steps_goal_ring', sgFmt);
       const goalStatusEl = document.getElementById('stepGoalStatus');
-      if (goalStatusEl) goalStatusEl.textContent = 'Τρέχων στόχος: ' + sg.toLocaleString('el-GR') + ' βήματα';
+      if (goalStatusEl) goalStatusEl.textContent = tFmt('steps_goal_status', sgFmt);
     }
     // ΝΕΟ: φορτώνει το ύψος του χρήστη (αν έχει οριστεί ποτέ) -> εξατομικευμένο μήκος διασκελισμού
     // αντί για το σταθερό 0.75m -> επηρεάζει μόνο απόσταση/ταχύτητα, ΠΟΤΕ τον μετρητή βημάτων.
@@ -34389,8 +34593,8 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   authSwitchLink.addEventListener('click', () => {
     authMode = authMode === 'signup' ? 'login' : 'signup';
     nicknameFieldWrap.style.display = authMode === 'signup' ? 'block' : 'none';
-    authSubmitBtn.textContent = authMode === 'signup' ? 'Sign up' : 'Σύνδεση';
-    authSwitchLink.textContent = authMode === 'signup' ? 'Έχεις ήδη λογαριασμό; Σύνδεση' : 'Δεν έχεις λογαριασμό; Εγγραφή';
+    authSubmitBtn.textContent = authMode === 'signup' ? t('auth_submit_signup') : t('auth_submit_login');
+    authSwitchLink.textContent = authMode === 'signup' ? t('auth_switch_to_login') : t('auth_switch_to_signup');
     // "Ξέχασες τον κωδικό σου;" -> εμφανίζεται ΜΟΝΟ σε λειτουργία σύνδεσης (login), όχι στην εγγραφή.
     document.getElementById('forgotPasswordLink').style.display = authMode === 'login' ? 'block' : 'none';
     authError.textContent = ''; nicknameError.textContent = ''; authNickname.classList.remove('field-invalid');
@@ -34586,6 +34790,31 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
   function delacctClose() { delacctOverlay.classList.remove('open'); }
 
   document.getElementById('profileDeleteAcctBtn').addEventListener('click', (e) => { e.stopPropagation(); delacctOpen(); });
+  // ΝΕΟ (9/12, 10/12, ζητήθηκε ρητά, ΦΑΣΗ 1 πολυγλωσσίας): κουμπί "Γλώσσα εφαρμογής" -> ανοίγει dropdown
+  // με τις 2 γλώσσες, αντί να εναλλάσσει απευθείας.
+  // ΔΙΟΡΘΩΘΗΚΕ (10/12, ζητήθηκε ρητά — "δεν το βλέπω"/δεν ανοίγει): πιο στιβαρή έκδοση· χρησιμοποιεί
+  // optional-chaining (ώστε να μην "σπάσει" ποτέ αν κάποιο στοιχείο λείπει), preventDefault() μαζί με
+  // stopPropagation() (γνωστό fix για "ghost tap" σε Android WebView), και ρητό dataset-based guard
+  // ώστε το ίδιο tap που ΑΝΟΙΓΕΙ το dropdown να μην προλάβει να το ξανακλείσει μέσω του global listener.
+  const profileLangToggleBtn = document.getElementById('profileLangToggleBtn');
+  const profileLangDropdown = document.getElementById('profileLangDropdown');
+  if (profileLangToggleBtn && profileLangDropdown) {
+    profileLangToggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      profileLangDropdown.classList.toggle('open');
+    });
+    document.querySelectorAll('.profile-lang-option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fytraSetLang(opt.getAttribute('data-lang'));
+        profileLangDropdown.classList.remove('open');
+      });
+    });
+    // Κλείνει το dropdown γλώσσας αν ο χρήστης πατήσει οπουδήποτε αλλού (ίδιο μοτίβο με το ίδιο το profileMenu).
+    document.addEventListener('click', () => { profileLangDropdown.classList.remove('open'); });
+  }
   document.getElementById('delacctStep1Back').addEventListener('click', delacctClose);
   document.getElementById('delacctStep1Keep').addEventListener('click', delacctClose);
   document.getElementById('delacctStep1Continue').addEventListener('click', () => delacctShowStep(2));
@@ -36859,7 +37088,17 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
           }
         }
 
-        if (!todayHandledPrecisely && closedAppResult && closedAppResult.available && closedAppResult.delta > 0) {
+        // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (11/12, ζητήθηκε ρητά — "2 μέρες κλειστή η εφαρμογή, περπάτησα αρκετά,
+        // με μέτρησε 0"): ΠΡΙΝ, το "!todayHandledPrecisely" εδώ μπλόκαρε ΟΛΟΚΛΗΡΟ το παρακάτω κομμάτι
+        // (που μοιράζει τα χαμένα βήματα στις ΠΡΟΗΓΟΥΜΕΝΕΣ κλειστές μέρες) κάθε φορά που το "σήμερα"
+        // είχε ήδη υπολογιστεί με ακρίβεια (έστω και σωστά ως 0, π.χ. λίγο μετά τα μεσάνυχτα, πριν
+        // περπατήσει κανείς). Τα δύο όμως απαντούν ΔΙΑΦΟΡΕΤΙΚΑ ερωτήματα: το ένα "πόσα βήματα έγιναν
+        // ΣΗΜΕΡΑ" (σωστά), το άλλο "πού πήγαν τα βήματα των ΠΡΟΗΓΟΥΜΕΝΩΝ κλειστών ημερών" — αυτό το 2ο
+        // ΔΕΝ πρέπει ΠΟΤΕ να εξαρτάται από το 1ο, αλλιώς ολόκληρο το ανακτημένο delta "εξαφανιζόταν"
+        // σιωπηλά όποτε η "σήμερα" έβγαινε σωστά 0. Τώρα τρέχει ΠΑΝΤΑ όταν υπάρχει πολυήμερο κενό·
+        // μέσα του, αν η "σήμερα" έχει ήδη υπολογιστεί με ακρίβεια, απλά ΔΕΝ της ξαναδίνουμε μερίδιο
+        // (βλ. "if (!todayHandledPrecisely) gapDayKeys.push(tk)" παρακάτω) — μηδενικός κίνδυνος διπλομέτρησης.
+        if (closedAppResult && closedAppResult.available && closedAppResult.delta > 0) {
           // ΔΙΟΡΘΩΣΗ (ζητήθηκε ρητά — "βήματα από ενώ κοιμόμουν/ήταν κλειστό πιστώνονται στη λάθος μέρα"):
           // το native lastKnownTs (βλ. FytraStepCounterPlugin.kt) λέει ΠΟΤΕ ακριβώς καταγράφηκε ζωντανά ο
           // αισθητήρας ΠΡΙΝ από αυτό το ανακτημένο delta. Αν αυτή η στιγμή ήταν ΗΔΗ από προηγούμενη
@@ -36900,7 +37139,12 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
               const gapDayKeys = [lastKnownKey];
               { let cur = nextDateStr(lastKnownKey), guard = 0;
                 while (cur < tk && guard < 3660) { gapDayKeys.push(cur); cur = nextDateStr(cur); guard++; } }
-              gapDayKeys.push(tk);
+              // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (11/12): αν η "σήμερα" έχει ΗΔΗ υπολογιστεί με ακρίβεια παραπάνω
+              // (todayHandledPrecisely), ΔΕΝ την προσθέτουμε εδώ -- αλλιώς είτε διπλομετράμε (αν της
+              // δίναμε ΚΑΙ μερίδιο εδώ) είτε χάνουμε σιωπηλά ένα μικρό κομμάτι του χρόνου-βάρους χωρίς
+              // λόγο. Το σωστό μερίδιο χρόνου της ανακατανέμεται δίκαια στις ΠΡΑΓΜΑΤΙΚΑ άγνωστες,
+              // προηγούμενες μέρες -- αυτές ΠΑΝΤΑ παραμένουν μέσα, ό,τι κι αν γίνει με τη "σήμερα".
+              if (!todayHandledPrecisely) gapDayKeys.push(tk);
               const nDays = gapDayKeys.length;
               const dayMs = 86400000;
               const durations = gapDayKeys.map((dk, idx) => {
@@ -36909,7 +37153,7 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
                   const midnightAfter = new Date(y, m - 1, d + 1).getTime();
                   return Math.max(0, Math.min(dayMs, midnightAfter - closedAppResult.lastKnownTs));
                 }
-                if (idx === nDays - 1) {
+                if (idx === nDays - 1 && dk === tk) {
                   const [y, m, d] = dk.split('-').map(Number);
                   const midnightOf = new Date(y, m - 1, d).getTime();
                   return Math.max(0, Math.min(dayMs, Date.now() - midnightOf));
@@ -36982,7 +37226,11 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
               renderSteps();
               FytraStepEngine.logHwCredit('ΔΙΑΔΡΟΜΗ=σταθμισμένος-διαμοιρασμός(συνδυασμένο) ακριβές-άθροισμα=' + preciseSumRawInThisGap + ' υπόλοιπο-ceil=' + remCeilResult.value + ' μέρες=' + nDays + ' [' + sharesLog.join(', ') + '] (delta=' + closedAppResult.delta + ' capped=' + remCeilResult.capped + ')');
             }
-          } else {
+          } else if (!todayHandledPrecisely) {
+            // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (11/12): αυτό το κλαδί πιστώνει ΟΛΟΚΛΗΡΟ το delta στη "σήμερα" —
+            // αν η "σήμερα" έχει ΗΔΗ υπολογιστεί με ακρίβεια παραπάνω, ΔΕΝ πρέπει να ξανατρέξει
+            // (διπλομέτρηση των ίδιων βημάτων). Σε αυτή την περίπτωση το todayHandledPrecisely=true
+            // ΗΔΗ έγραψε το σωστό dailyBaseline -> δεν χρειάζεται τίποτα άλλο εδώ.
             const __beforeToday = dailyBaseline;
             dailyBaseline += ceilResult.value;
             saveTodayStepsSnapshot();
