@@ -8470,7 +8470,7 @@
       <button class="daily-log-btn" id="yearlyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#F0A15C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path></svg>
-          <span class="e-txt">Yearly steps</span>
+          <span class="e-txt" data-i18n="yearly_steps_btn">Yearly steps</span>
         </span>
         <span class="chev" id="yearlyLogChev"></span>
       </button>
@@ -8675,17 +8675,17 @@
     </div>
     <div class="day-night-toggle" id="dayNightToggle">day</div>
     </div>
-    <div class="status" id="stepStatus">Η καταμέτρηση βημάτων είναι πάντα ενεργή αυτόματα</div>
+    <div class="status" id="stepStatus" data-i18n="step_status_default">Η καταμέτρηση βημάτων είναι πάντα ενεργή αυτόματα</div>
     <div class="note" id="sensorDebug" style="margin-bottom:12px;"></div>
-    <div class="steps-section-divider">Εργαλεία Δοκιμής</div>
+    <div class="steps-section-divider" data-i18n="steps_debug_divider">Εργαλεία Δοκιμής</div>
     <div class="btn-row steps-debug-row">
-      <button class="ghost" id="testStepBtn"><span class="e-txt">+1 βήμα (δοκιμή)</span></button>
-      <button class="ghost" id="testConfettiBtn"><span class="e-txt">🎉 Δες κομφετί (δοκιμή)</span></button>
+      <button class="ghost" id="testStepBtn"><span class="e-txt" data-i18n="test_step_btn">+1 βήμα (δοκιμή)</span></button>
+      <button class="ghost" id="testConfettiBtn"><span class="e-txt" data-i18n="test_confetti_btn">🎉 Δες κομφετί (δοκιμή)</span></button>
     </div>
     <!-- ΠΡΟΣΩΡΙΝΟ, ΓΙΑ ΔΙΑΓΝΩΣΗ: κουμπί που διαβάζει τα πραγματικά logs της συσκευής (χωρίς υπολογιστή/root) -->
-    <button class="ghost" id="showDebugLogsBtn" style="margin-top:10px; font-size:12px; opacity:0.7;">🔧 Δες logs (debug)</button>
+    <button class="ghost" id="showDebugLogsBtn" data-i18n="show_debug_logs_btn" style="margin-top:10px; font-size:12px; opacity:0.7;">🔧 Δες logs (debug)</button>
     <div id="fytraDebugLogBox" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#000; color:#0f0; font-size:10px; line-height:1.4; overflow:auto; z-index:99999; padding:14px; white-space:pre-wrap; font-family:monospace;"></div>
-    <div class="note">Η καταμέτρηση βημάτων ξεκινάει αυτόματα μόλις ανοίξεις την εφαρμογή και συνεχίζει αδιάλειπτα όλη μέρα — δεν χρειάζεται να πατήσεις τίποτα.</div>
+    <div class="note" data-i18n="steps_auto_note">Η καταμέτρηση βημάτων ξεκινάει αυτόματα μόλις ανοίξεις την εφαρμογή και συνεχίζει αδιάλειπτα όλη μέρα — δεν χρειάζεται να πατήσεις τίποτα.</div>
   </div>
 
   <div class="panel" id="panel-together">
@@ -9323,27 +9323,27 @@
          καθόλου τον μετρητή βημάτων (God Mode) -> μόνο τη μετατροπή βήματα->απόσταση/ταχύτητα (STEP_LENGTH_M). -->
     <div class="run-height-gate" id="runHeightGate">
       <div class="run-height-gate-row">
-        <label class="run-height-gate-label" for="runHeightGateInput">Πληκτρολόγησε το ύψος σου</label>
-        <button type="button" class="tg-mode-info-btn" id="runHeightInfoBtn" aria-label="Πληροφορίες">i</button>
+        <label class="run-height-gate-label" for="runHeightGateInput" data-i18n="run_height_label">Πληκτρολόγησε το ύψος σου</label>
+        <button type="button" class="tg-mode-info-btn" id="runHeightInfoBtn" data-i18n-aria="info_aria" aria-label="Πληροφορίες">i</button>
       </div>
       <div class="run-height-gate-input-row">
-        <input type="number" min="100" max="230" step="1" id="runHeightGateInput" class="tg-goal-input" placeholder="π.χ. 175 (cm)">
+        <input type="number" min="100" max="230" step="1" id="runHeightGateInput" class="tg-goal-input" placeholder="π.χ. 175 (cm)" data-i18n-ph="run_height_input_ph">
         <button type="button" class="tg-meet-set-btn run-height-gate-btn" id="runHeightGateSaveBtn">OK</button>
-        <button type="button" class="run-height-edit-btn" id="runHeightGateEditBtn" style="display:none;" aria-label="Επεξεργασία ύψους">✏️</button>
+        <button type="button" class="run-height-edit-btn" id="runHeightGateEditBtn" style="display:none;" data-i18n-aria="run_height_edit_aria" aria-label="Επεξεργασία ύψους">✏️</button>
       </div>
-      <div class="tg-mode-gps-notice run-height-required-notice" id="runHeightRequiredNotice">Για να προχωρήσουμε στο session του τρεξίματος, είναι απαραίτητη η καταγραφή του ύψους.</div>
+      <div class="tg-mode-gps-notice run-height-required-notice" id="runHeightRequiredNotice" data-i18n="run_height_required_notice">Για να προχωρήσουμε στο session του τρεξίματος, είναι απαραίτητη η καταγραφή του ύψους.</div>
     </div>
     <div class="tg-info-modal-overlay" id="runHeightInfoModal">
       <div class="tg-info-modal-box">
-        <div class="tg-info-modal-title">📏 Ύψος</div>
-        <div class="tg-info-modal-text">Για μεγαλύτερη ακρίβεια στον υπολογισμό των δεδομένων είναι απαραίτητη η καταγραφή του ύψους.</div>
-        <button type="button" class="tg-info-modal-close" id="runHeightInfoModalClose">Κατάλαβα</button>
+        <div class="tg-info-modal-title" data-i18n="run_height_info_title">📏 Ύψος</div>
+        <div class="tg-info-modal-text" data-i18n="run_height_info_text">Για μεγαλύτερη ακρίβεια στον υπολογισμό των δεδομένων είναι απαραίτητη η καταγραφή του ύψους.</div>
+        <button type="button" class="tg-info-modal-close" id="runHeightInfoModalClose" data-i18n="got_it_btn">Κατάλαβα</button>
       </div>
     </div>
 
     <div id="runSessionArea">
-    <button class="act run-start-btn" id="startRunBtn"><span id="startRunBtnTxt">Εκκίνηση Τρεξίματος</span></button>
-    <div class="note" id="runStatus">Πάτησε «Εκκίνηση Τρεξίματος» για να ξεκινήσεις</div>
+    <button class="act run-start-btn" id="startRunBtn"><span id="startRunBtnTxt" data-i18n="run_start_btn">Εκκίνηση Τρεξίματος</span></button>
+    <div class="note" id="runStatus" data-i18n="run_start_prompt">Πάτησε «Εκκίνηση Τρεξίματος» για να ξεκινήσεις</div>
 
     <!-- ΝΕΟ: προαιρετική συναίνεση τοποθεσίας (GPS) -> ΔΕΝ μπλοκάρει τίποτα σε καμία επιλογή, ΜΟΝΟ
          επηρεάζει αν θα ζητηθεί το OS permission για πιο ακριβή ταχύτητα (βλ. runGpsStartWatch).
@@ -9353,7 +9353,7 @@
     <div class="run-gps-consent" id="runGpsConsent">
       <div class="run-gps-consent-saved" id="runGpsConsentSaved" style="display:none;">
         <span id="runGpsConsentSavedTxt"></span>
-        <button type="button" class="run-height-edit-btn" id="runGpsConsentEditBtn" aria-label="Αλλαγή επιλογής τοποθεσίας">✏️</button>
+        <button type="button" class="run-height-edit-btn" id="runGpsConsentEditBtn" data-i18n-aria="run_gps_edit_aria" aria-label="Αλλαγή επιλογής τοποθεσίας">✏️</button>
       </div>
     </div>
     <!-- ΝΕΟ: η ερώτηση "Επιτρέπω/Δεν επιτρέπω" εμφανίζεται πλέον σαν pop-up (μπροστά από όλα, σαν του
@@ -9361,21 +9361,21 @@
          αν πατηθεί "Επιτρέπω", ΤΟΤΕ ζητείται το πραγματικό permission του Android/browser. -->
     <div class="gps-consent-modal-overlay" id="runGpsConsentModal">
       <div class="gps-consent-modal-box">
-        <div class="gps-consent-modal-title">📍 Τοποθεσία
-          <button type="button" class="tg-mode-info-btn" id="runGpsInfoBtn" aria-label="Πληροφορίες" style="margin-top:0;">i</button>
+        <div class="gps-consent-modal-title"><span data-i18n="gps_title">📍 Τοποθεσία</span>
+          <button type="button" class="tg-mode-info-btn" id="runGpsInfoBtn" data-i18n-aria="info_aria" aria-label="Πληροφορίες" style="margin-top:0;">i</button>
         </div>
-        <div class="gps-consent-modal-text">Για μεγαλύτερη ακρίβεια στην ταχύτητα, το FYTRA ζητάει πρόσβαση στην τοποθεσία σου και θα πρέπει να ενεργοποιήσεις την τοποθεσία από τις ρυθμίσεις της συσκευής.<br><br>Αν δεν την επιτρέψεις ή δεν έχεις ενεργή τη «Τοποθεσία» στη συσκευή, τα δεδομένα της ταχύτητας θα υπολογίζονται με μικρότερη ακρίβεια.</div>
+        <div class="gps-consent-modal-text" data-i18n-html="gps_consent_html">Για μεγαλύτερη ακρίβεια στην ταχύτητα, το FYTRA ζητάει πρόσβαση στην τοποθεσία σου και θα πρέπει να ενεργοποιήσεις την τοποθεσία από τις ρυθμίσεις της συσκευής.<br><br>Αν δεν την επιτρέψεις ή δεν έχεις ενεργή τη «Τοποθεσία» στη συσκευή, τα δεδομένα της ταχύτητας θα υπολογίζονται με μικρότερη ακρίβεια.</div>
         <div class="gps-consent-modal-btns">
-          <button type="button" class="gps-consent-modal-allow-btn" id="runGpsAllowBtn">Επιτρέπω</button>
-          <button type="button" class="gps-consent-modal-deny-btn" id="runGpsDenyBtn">Δεν επιτρέπω</button>
+          <button type="button" class="gps-consent-modal-allow-btn" id="runGpsAllowBtn" data-i18n="allow_btn">Επιτρέπω</button>
+          <button type="button" class="gps-consent-modal-deny-btn" id="runGpsDenyBtn" data-i18n="deny_btn">Δεν επιτρέπω</button>
         </div>
       </div>
     </div>
     <div class="tg-info-modal-overlay" id="runGpsInfoModal">
       <div class="tg-info-modal-box">
-        <div class="tg-info-modal-title">📍 Τοποθεσία</div>
-        <div class="tg-info-modal-text">Η τοποθεσία χρησιμοποιείται ΜΟΝΟ τοπικά στη συσκευή σου, για να υπολογίζεται πιο ακριβής ταχύτητα όσο τρέχεις έξω. Δεν αποθηκεύεται πουθενά και δεν στέλνεται σε κανέναν. Αν προτιμάς να μην τη χρησιμοποιήσεις, το τρέξιμο λειτουργεί κανονικά με λίγο λιγότερη ακρίβεια στην ταχύτητα.</div>
-        <button type="button" class="tg-info-modal-close" id="runGpsInfoModalClose">Κατάλαβα</button>
+        <div class="tg-info-modal-title" data-i18n="gps_title">📍 Τοποθεσία</div>
+        <div class="tg-info-modal-text" data-i18n="gps_info_text">Η τοποθεσία χρησιμοποιείται ΜΟΝΟ τοπικά στη συσκευή σου, για να υπολογίζεται πιο ακριβής ταχύτητα όσο τρέχεις έξω. Δεν αποθηκεύεται πουθενά και δεν στέλνεται σε κανέναν. Αν προτιμάς να μην τη χρησιμοποιήσεις, το τρέξιμο λειτουργεί κανονικά με λίγο λιγότερη ακρίβεια στην ταχύτητα.</div>
+        <button type="button" class="tg-info-modal-close" id="runGpsInfoModalClose" data-i18n="got_it_btn">Κατάλαβα</button>
       </div>
     </div>
 
@@ -9386,8 +9386,8 @@
          αν ο χρήστης κλείσει το pop-up με το Χ, και παραμένει εδώ μέχρι να έρθει GPS fix. -->
     <div class="tg-location-reminder run-gps-reminder-glow" id="runLocationReminder" style="display:none;">
       <span class="tg-location-reminder-icon">⚠️</span>
-      <span class="tg-location-reminder-text" id="runLocationReminderText">Ενεργοποίησε τη «Τοποθεσία» από τις ρυθμίσεις της συσκευής για μεγαλύτερη ακρίβεια στην ταχύτητα.</span>
-      <button type="button" class="run-gps-reminder-settings-btn" id="runOpenLocationSettingsBtnInline" style="display:none;">Άνοιγμα Ρυθμίσεων</button>
+      <span class="tg-location-reminder-text" id="runLocationReminderText" data-i18n="location_reminder_text">Ενεργοποίησε τη «Τοποθεσία» από τις ρυθμίσεις της συσκευής για μεγαλύτερη ακρίβεια στην ταχύτητα.</span>
+      <button type="button" class="run-gps-reminder-settings-btn" id="runOpenLocationSettingsBtnInline" data-i18n="open_settings_btn" style="display:none;">Άνοιγμα Ρυθμίσεων</button>
     </div>
 
     <!-- ΝΕΟ: pop-up (μπροστά από όλα) version της υπενθύμισης τοποθεσίας -> σκάει αυτόματα ~3'' μετά την
@@ -9395,12 +9395,12 @@
          το τρέξιμο -> τότε αναλαμβάνει το inline #runLocationReminder με glow παραπάνω. -->
     <div class="run-gps-reminder-modal-overlay" id="runLocationReminderModal">
       <div class="run-gps-reminder-modal-box">
-        <button type="button" class="run-gps-reminder-modal-close" id="runLocationReminderModalClose" aria-label="Κλείσιμο">✕</button>
+        <button type="button" class="run-gps-reminder-modal-close" id="runLocationReminderModalClose" data-i18n-aria="close_aria" aria-label="Κλείσιμο">✕</button>
         <span class="tg-location-reminder-icon run-gps-reminder-modal-icon">⚠️</span>
-        <div class="run-gps-reminder-modal-text" id="runLocationReminderModalText">Ενεργοποίησε τη «Τοποθεσία» από τις ρυθμίσεις της συσκευής για μεγαλύτερη ακρίβεια στην ταχύτητα.</div>
+        <div class="run-gps-reminder-modal-text" id="runLocationReminderModalText" data-i18n="location_reminder_text">Ενεργοποίησε τη «Τοποθεσία» από τις ρυθμίσεις της συσκευής για μεγαλύτερη ακρίβεια στην ταχύτητα.</div>
         <!-- ΝΕΟ: εμφανίζεται ΜΟΝΟ όταν είναι ρητή άρνηση άδειας (runGpsPermissionDenied) -> ανοίγει
              κατευθείαν την οθόνη δικαιωμάτων της εφαρμογής (native settings), βλ. openAppLocationSettings(). -->
-        <button type="button" class="run-gps-reminder-settings-btn" id="runOpenLocationSettingsBtn" style="display:none;">Άνοιγμα Ρυθμίσεων</button>
+        <button type="button" class="run-gps-reminder-settings-btn" id="runOpenLocationSettingsBtn" data-i18n="open_settings_btn" style="display:none;">Άνοιγμα Ρυθμίσεων</button>
       </div>
     </div>
 
@@ -9408,8 +9408,8 @@
          μέτρησης (πριν ήταν από κάτω) -> ίδια ακριβώς κουμπιά/IDs/handlers, μόνο η θέση τους στη σελίδα
          άλλαξε, καμία επίδραση στη λειτουργία τους. -->
     <div class="btn-row" style="margin-top:6px;">
-      <button class="ghost run-pause-btn" id="pauseRunBtn"><span id="pauseRunBtnTxt">Παύση</span></button>
-      <button class="ghost run-reset-btn" id="resetRunBtn">Μηδενισμός όλων</button>
+      <button class="ghost run-pause-btn" id="pauseRunBtn"><span id="pauseRunBtnTxt" data-i18n="run_pause_btn">Παύση</span></button>
+      <button class="ghost run-reset-btn" id="resetRunBtn" data-i18n="run_reset_btn">Μηδενισμός όλων</button>
     </div>
 
     <!-- ΔΙΟΡΘΩΣΗ (ζητήθηκε ρητά): το κουμπί "Ταχύτητα-Ρεκόρ ημέρας" αφαιρέθηκε από την οθόνη. Κρατήθηκε στο
@@ -9418,7 +9418,7 @@
          κίνδυνος σφάλματος, το κουμπί απλά δεν εμφανίζεται πουθενά πλέον. -->
     <button class="ghost run-record-btn" id="openSpeedRecordBtn" style="display:none;">Ταχύτητα-Ρεκόρ ημέρας</button>
 
-    <div class="note">Η ταχύτητα υπολογίζεται live από τον ρυθμό των τελευταίων ~8 δευτερολέπτων (όχι μέσος όρος όλης της συνεδρίας) — μηδενίζει αμέσως μόλις σταματήσεις.</div>
+    <div class="note" data-i18n="run_speed_note">Η ταχύτητα υπολογίζεται live από τον ρυθμό των τελευταίων ~8 δευτερολέπτων (όχι μέσος όρος όλης της συνεδρίας) — μηδενίζει αμέσως μόλις σταματήσεις.</div>
 
     <div class="run-rings-grid run-rings-top">
       <div class="run-ring-box">
@@ -9427,7 +9427,7 @@
           <circle class="run-ring-fg" id="runRingSteps" cx="70" cy="70" r="58" stroke="url(#runGradSteps)"></circle>
           <defs><linearGradient id="runGradSteps" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F0A15C"></stop><stop offset="100%" stop-color="#B3562A"></stop></linearGradient></defs>
         </svg>
-        <div class="run-ring-center"><div class="run-ring-val" id="runValSteps">0</div><div class="run-ring-lbl">Βήματα</div></div>
+        <div class="run-ring-center"><div class="run-ring-val" id="runValSteps">0</div><div class="run-ring-lbl" data-i18n="ring_lbl_steps">Βήματα</div></div>
       </div>
       <div class="run-ring-box">
         <svg class="run-ring" viewBox="0 0 140 140">
@@ -9454,7 +9454,7 @@
           <circle class="run-ring-fg" id="runRingTimer" cx="70" cy="70" r="58" stroke="url(#runGradTimer)"></circle>
           <defs><linearGradient id="runGradTimer" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C9A6FF"></stop><stop offset="100%" stop-color="#8B5CF6"></stop></linearGradient></defs>
         </svg>
-        <div class="run-ring-center"><div class="run-ring-val" id="runValTimer" style="font-size:16px;">00:00</div><div class="run-ring-lbl">Χρόνος</div></div>
+        <div class="run-ring-center"><div class="run-ring-val" id="runValTimer" style="font-size:16px;">00:00</div><div class="run-ring-lbl" data-i18n="ring_lbl_time">Χρόνος</div></div>
       </div>
       <div class="run-ring-box run-ring-box-sm">
         <svg class="run-ring" viewBox="0 0 140 140">
@@ -9476,21 +9476,21 @@
       <button class="daily-log-btn" id="runHistoryToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-hist"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 1 1 2 8"></path><path d="M4 4v4h4"></path><path d="M12 8v4.5l3 2"></path></svg></span>
-          <span class="e-txt">Ιστορικό</span>
+          <span class="e-txt" data-i18n="steps_history_btn">Ιστορικό</span>
         </span>
         <span class="chev" id="runHistoryToggleChev"></span>
       </button>
       <button class="daily-log-btn" id="runStatsToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-stats"><svg viewBox="0 0 24 24" fill="none" stroke="#071726" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M12 20V4"></path><path d="M20 20v-7"></path><path d="M3 20h18"></path></svg></span>
-          <span class="e-txt">Στατιστικά</span>
+          <span class="e-txt" data-i18n="steps_stats_btn">Στατιστικά</span>
         </span>
         <span class="chev" id="runStatsToggleChev"></span>
       </button>
       <button class="daily-log-btn" id="runRoutineToggleBtn">
         <span class="lbl">
           <span class="steps-icon-badge badge-routine"><svg viewBox="0 0 24 24" fill="none" stroke="#2A050C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.8 9.2l-2 5.6-5.6 2 2-5.6z" fill="#2A050C" stroke="#2A050C" stroke-width="1"></path></svg></span>
-          <span class="e-txt">Η ρουτίνα μου</span>
+          <span class="e-txt" data-i18n="steps_routine_btn">Η ρουτίνα μου</span>
         </span>
         <span class="chev" id="runRoutineToggleChev"></span>
       </button>
@@ -9500,7 +9500,7 @@
       <button class="daily-log-btn" id="runDailyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path></svg>
-          <span class="e-txt">Το ημερήσιο τρέξιμό μου</span>
+          <span class="e-txt" data-i18n="run_daily_log_btn">Το ημερήσιο τρέξιμό μου</span>
         </span>
         <span class="chev" id="runDailyLogChev"></span>
       </button>
@@ -9510,7 +9510,7 @@
       <button class="daily-log-btn" id="runWeeklyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path><path d="M7 14h10"></path></svg>
-          <span class="e-txt">Εβδομαδιαίο τρέξιμο</span>
+          <span class="e-txt" data-i18n="run_weekly_log_btn">Εβδομαδιαίο τρέξιμο</span>
         </span>
         <span class="chev" id="runWeeklyLogChev"></span>
       </button>
@@ -9520,7 +9520,7 @@
       <button class="daily-log-btn" id="runMonthlyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path><path d="M7 14h2M11 14h2M15 14h2M7 17h2"></path></svg>
-          <span class="e-txt">Το μηνιαίο τρέξιμό μου</span>
+          <span class="e-txt" data-i18n="run_monthly_log_btn">Το μηνιαίο τρέξιμό μου</span>
         </span>
         <span class="chev" id="runMonthlyLogChev"></span>
       </button>
@@ -9530,7 +9530,7 @@
       <button class="daily-log-btn" id="runYearlyLogBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18"></path><path d="M8 3v4M16 3v4"></path></svg>
-          <span class="e-txt">Ετήσιο τρέξιμο</span>
+          <span class="e-txt" data-i18n="run_yearly_log_btn">Ετήσιο τρέξιμο</span>
         </span>
         <span class="chev" id="runYearlyLogChev"></span>
       </button>
@@ -9540,7 +9540,7 @@
       <button class="daily-log-btn" id="runStatsChartBtn">
         <span class="lbl">
           <svg viewBox="0 0 24 24" fill="none" stroke="#FF8FA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"></path><path d="M8 15l3-4 3 3 4-6"></path></svg>
-          <span class="e-txt">Γράφημα Μηνιαίου Μέσου Όρου</span>
+          <span class="e-txt" data-i18n="run_stats_chart_btn">Γράφημα Μηνιαίου Μέσου Όρου</span>
         </span>
         <span class="chev" id="runStatsChartChev"></span>
       </button>
@@ -9558,15 +9558,15 @@
       <div class="run-red-scope">
         <div class="wr-hero">
           <button type="button" class="wr-info-btn" data-wr-info="heroKm">i</button>
-          <span class="wr-eyebrow"><span class="wr-live-dot"></span>Ζωντανή ανάλυση</span>
+          <span class="wr-eyebrow"><span class="wr-live-dot"></span><span data-i18n="wr_live_analysis">Ζωντανή ανάλυση</span></span>
           <div class="wr-hero-icon">🏃</div>
-          <div class="wr-hero-label">Χιλιόμετρα σήμερα</div>
+          <div class="wr-hero-label" data-i18n="wr_km_today_label">Χιλιόμετρα σήμερα</div>
           <div class="wr-hero-value" id="runRoutineTodayKmVal">—</div>
           <div class="wr-hero-divider"></div>
           <div class="wr-hero-sub-row">
             <div class="wr-hero-sub-icon">⏱️</div>
             <div>
-              <div class="wr-hero-sub-label">Συνολικός χρόνος τρεξίματος σήμερα</div>
+              <div class="wr-hero-sub-label" data-i18n="wr_total_time_today_label">Συνολικός χρόνος τρεξίματος σήμερα</div>
               <div class="wr-hero-sub-value" id="runRoutineTodayDurVal">—</div>
             </div>
           </div>
@@ -9576,31 +9576,31 @@
           <button type="button" class="wr-info-btn" data-wr-info="insight">i</button>
           <div class="wr-insight-icon">🧠</div>
           <div>
-            <div class="wr-insight-title">Ανάλυση</div>
+            <div class="wr-insight-title" data-i18n="wr_insight_title">Ανάλυση</div>
             <div class="wr-insight-text" id="runRoutineInsightBody">—</div>
           </div>
         </div>
 
-        <div class="wr-section-title">🏆 Ρεκόρ &amp; Σύγκριση</div>
+        <div class="wr-section-title" data-i18n="wr_section_records_compare">🏆 Ρεκόρ &amp; Σύγκριση</div>
         <div class="wr-stat-grid">
           <div class="wr-stat-tile wr-stat-tile-wide">
             <button type="button" class="wr-info-btn" data-wr-info="recordKm">i</button>
             <div class="wr-stat-icon">🏆</div>
             <div class="wr-stat-info">
-              <div class="wr-stat-label">Περισσότερα χιλιόμετρα σε μία ημέρα</div>
+              <div class="wr-stat-label" data-i18n="wr_record_km_label">Περισσότερα χιλιόμετρα σε μία ημέρα</div>
               <div class="wr-stat-value rhl-val-stacked" id="runRoutineRecordVal">—</div>
             </div>
           </div>
           <div class="wr-stat-tile">
             <button type="button" class="wr-info-btn" data-wr-info="topSpeed">i</button>
             <div class="wr-stat-icon">⚡</div>
-            <div class="wr-stat-label">Ρεκόρ ταχύτητας (όλων των εποχών)</div>
+            <div class="wr-stat-label" data-i18n="wr_top_speed_label">Ρεκόρ ταχύτητας (όλων των εποχών)</div>
             <div class="wr-stat-value" id="runRoutineTopSpeedVal">—</div>
           </div>
           <div class="wr-stat-tile">
             <button type="button" class="wr-info-btn" data-wr-info="vsAvgKm">i</button>
             <div class="wr-stat-icon">⚖️</div>
-            <div class="wr-stat-label">vs μέσο όρο σου</div>
+            <div class="wr-stat-label" data-i18n="wr_vs_avg_label">vs μέσο όρο σου</div>
             <div class="wr-stat-value" id="runRoutineVsAvgVal">—</div>
           </div>
           <!-- ΝΕΟ: ανώνυμη σύγκριση με τον παγκόσμιο μέσο όρο ΟΛΩΝ των χρηστών της εφαρμογής σήμερα (χιλιόμετρα
@@ -9610,7 +9610,7 @@
             <button type="button" class="wr-info-btn" data-wr-info="vsGlobalKm">i</button>
             <div class="wr-stat-icon">🌍</div>
             <div class="wr-stat-info">
-              <div class="wr-stat-label">Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα</div>
+              <div class="wr-stat-label" data-i18n="wr_vs_global_label">Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα</div>
               <div class="wr-stat-value rhl-val-stacked" id="runRoutineVsGlobalVal">—</div>
             </div>
           </div>
@@ -9622,13 +9622,13 @@
              σχέση με τον δικό σου μέσο όρο, ΚΑΙ ανώνυμη σύγκριση με τον παγκόσμιο μέσο όρο χρηστών σήμερα
              (ίδιο, δοκιμασμένο pattern με το global compare των χιλιομέτρων παραπάνω -> ΠΟΤΕ δεν
              αποκαλύπτεται αριθμός χρηστών). -->
-        <div class="wr-section-title">🏁 Ρεκόρ 100μ (εκτίμηση)</div>
+        <div class="wr-section-title" data-i18n="wr_section_100m">🏁 Ρεκόρ 100μ (εκτίμηση)</div>
         <div class="wr-insight-card" style="margin-top:0;">
           <button type="button" class="wr-info-btn" data-wr-info="record100mHow">i</button>
           <div class="wr-insight-icon">🧮</div>
           <div>
-            <div class="wr-insight-title">Πώς υπολογίζεται</div>
-            <div class="wr-insight-text">Συνδυάζει ταχύτητα &amp; χρόνο ζωντανά κατά το τρέξιμο για να βρει το ταχύτερο συνεχόμενο κομμάτι 100 μέτρων που έχεις καλύψει — αξιόπιστη εκτίμηση, όχι επίσημη χρονομέτρηση σε πίστα.</div>
+            <div class="wr-insight-title" data-i18n="wr_how_calculated_title">Πώς υπολογίζεται</div>
+            <div class="wr-insight-text" data-i18n="wr_100m_how_text">Συνδυάζει ταχύτητα &amp; χρόνο ζωντανά κατά το τρέξιμο για να βρει το ταχύτερο συνεχόμενο κομμάτι 100 μέτρων που έχεις καλύψει — αξιόπιστη εκτίμηση, όχι επίσημη χρονομέτρηση σε πίστα.</div>
           </div>
         </div>
         <div class="wr-stat-grid" style="margin-top:10px;">
@@ -9636,31 +9636,31 @@
             <button type="button" class="wr-info-btn" data-wr-info="record100m">i</button>
             <div class="wr-stat-icon">🏁</div>
             <div class="wr-stat-info">
-              <div class="wr-stat-label">Καλύτερος χρόνος 100μ</div>
+              <div class="wr-stat-label" data-i18n="wr_best_100m_time_label">Καλύτερος χρόνος 100μ</div>
               <div class="wr-stat-value rhl-val-stacked" id="run100mRecordVal">—</div>
             </div>
           </div>
           <div class="wr-stat-tile">
             <button type="button" class="wr-info-btn" data-wr-info="vsAvg100m">i</button>
             <div class="wr-stat-icon">⚖️</div>
-            <div class="wr-stat-label">vs μέσο όρο σου</div>
+            <div class="wr-stat-label" data-i18n="wr_vs_avg_label">vs μέσο όρο σου</div>
             <div class="wr-stat-value" id="run100mVsAvgVal">—</div>
           </div>
           <div class="wr-stat-tile wr-stat-tile-wide wr-stat-tile-global">
             <button type="button" class="wr-info-btn" data-wr-info="vsGlobal100m">i</button>
             <div class="wr-stat-icon">🌍</div>
             <div class="wr-stat-info">
-              <div class="wr-stat-label">Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα (100μ)</div>
+              <div class="wr-stat-label" data-i18n="wr_vs_global_100m_label">Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα (100μ)</div>
               <div class="wr-stat-value rhl-val-stacked" id="run100mVsGlobalVal">—</div>
             </div>
           </div>
         </div>
 
-        <div class="wr-section-title">📈 Τάσεις &amp; Συνέπεια</div>
+        <div class="wr-section-title" data-i18n="wr_section_trends">📈 Τάσεις &amp; Συνέπεια</div>
         <div class="wr-trend-card">
           <button type="button" class="wr-info-btn" data-wr-info="trend7d">i</button>
           <div class="wr-trend-card-head">
-            <div class="wr-trend-card-title">Τελευταίες 7 ημέρες</div>
+            <div class="wr-trend-card-title" data-i18n="wr_last7days_title">Τελευταίες 7 ημέρες</div>
             <div class="wr-trend-badge wr-trend-flat" id="runRoutineTrendBadge">—</div>
           </div>
           <div class="wr-sparkline-wrap" id="runRoutineSparkline"></div>
@@ -9669,20 +9669,20 @@
           <div class="wr-stat-tile">
             <button type="button" class="wr-info-btn" data-wr-info="weekCompare">i</button>
             <div class="wr-stat-icon">📅</div>
-            <div class="wr-stat-label">Εβδομάδα vs προηγούμενη</div>
+            <div class="wr-stat-label" data-i18n="wr_week_vs_prev_label">Εβδομάδα vs προηγούμενη</div>
             <div class="wr-stat-value" id="runRoutineWeekCompareVal">—</div>
           </div>
           <div class="wr-stat-tile wr-stat-tile-streak">
             <button type="button" class="wr-info-btn" data-wr-info="streak">i</button>
             <div class="wr-stat-icon">🔥</div>
-            <div class="wr-stat-label">Συνεχόμενες μέρες τρεξίματος</div>
+            <div class="wr-stat-label" data-i18n="wr_streak_label">Συνεχόμενες μέρες τρεξίματος</div>
             <div class="wr-stat-value" id="runRoutineStreakVal">—</div>
           </div>
           <div class="wr-stat-tile wr-stat-tile-wide">
             <button type="button" class="wr-info-btn" data-wr-info="activeDays30">i</button>
             <div class="wr-stat-icon">📆</div>
             <div class="wr-stat-info">
-              <div class="wr-stat-label">Ενεργές μέρες τρεξίματος (τελευταίες 30 ημέρες)</div>
+              <div class="wr-stat-label" data-i18n="wr_active_days30_label">Ενεργές μέρες τρεξίματος (τελευταίες 30 ημέρες)</div>
               <div class="wr-stat-value" id="runRoutineGoal30Val">—</div>
               <div class="wr-goal30-bar-track"><div class="wr-goal30-bar-fill" id="runRoutineGoal30Bar"></div></div>
             </div>
@@ -11914,7 +11914,119 @@
       daily_steps_btn: 'Τα ημερήσια βήματά μου',
       weekly_steps_btn: 'Εβδομαδιαία βήματα',
       monthly_steps_btn: 'Τα μηνιαία βήματά μου',
-      yearly_steps_btn: 'Ετήσια βήματα'
+      yearly_steps_btn: 'Ετήσια βήματα',
+      step_status_default: 'Η καταμέτρηση βημάτων είναι πάντα ενεργή αυτόματα',
+      step_status_walking: 'Περπατάς — η καταμέτρηση τρέχει αυτόματα',
+      step_status_still: 'Ακίνητο — θα ξεκινήσει μόνη της μόλις περπατήσεις',
+      step_status_active_waiting: 'Καταμέτρηση ενεργή — η μέτρηση θα ξεκινήσει μόλις περπατήσεις',
+      step_status_active_native: 'Καταμέτρηση ενεργή (ακριβής, native αισθητήρας)',
+      step_status_no_permission: 'Δεν δόθηκε άδεια πρόσβασης',
+      step_status_no_sensor_access: 'Δεν ήταν δυνατή η πρόσβαση στους αισθητήρες',
+      step_status_no_motion_support: 'Η συσκευή δεν υποστηρίζει αισθητήρες κίνησης',
+      steps_debug_divider: 'Εργαλεία Δοκιμής',
+      test_step_btn: '+1 βήμα (δοκιμή)',
+      test_confetti_btn: '🎉 Δες κομφετί (δοκιμή)',
+      show_debug_logs_btn: '🔧 Δες logs (debug)',
+      steps_auto_note: 'Η καταμέτρηση βημάτων ξεκινάει αυτόματα μόλις ανοίξεις την εφαρμογή και συνεχίζει αδιάλειπτα όλη μέρα — δεν χρειάζεται να πατήσεις τίποτα.',
+      // ΝΕΟ (11/12, ΦΑΣΗ 3 πολυγλωσσίας): οθόνη "Τρέξιμο" (κύριο μέρος — καταγραφή ύψους, συναίνεση
+      // τοποθεσίας, εκκίνηση/παύση/μηδενισμός, δαχτυλίδια μέτρησης, πλοήγηση ιστορικού). Η ενότητα
+      // "Η ρουτίνα μου" (βαθιά ανάλυση) μένει για επόμενο, ξεχωριστό βήμα.
+      run_height_label: 'Πληκτρολόγησε το ύψος σου',
+      info_aria: 'Πληροφορίες',
+      run_height_input_ph: 'π.χ. 175 (cm)',
+      run_height_edit_aria: 'Επεξεργασία ύψους',
+      run_height_required_notice: 'Για να προχωρήσουμε στο session του τρεξίματος, είναι απαραίτητη η καταγραφή του ύψους.',
+      run_height_info_title: '📏 Ύψος',
+      run_height_info_text: 'Για μεγαλύτερη ακρίβεια στον υπολογισμό των δεδομένων είναι απαραίτητη η καταγραφή του ύψους.',
+      got_it_btn: 'Κατάλαβα',
+      run_start_btn: 'Εκκίνηση Τρεξίματος',
+      run_start_prompt: 'Πάτησε «Εκκίνηση Τρεξίματος» για να ξεκινήσεις',
+      run_active_btn: 'Τρέξιμο ενεργό ✓',
+      run_status_recording: 'Το τρέξιμο καταγράφεται — συγχρονισμένο και με το tab Βήματα',
+      run_status_paused: 'Σε παύση',
+      run_gps_edit_aria: 'Αλλαγή επιλογής τοποθεσίας',
+      gps_title: '📍 Τοποθεσία',
+      gps_consent_html: 'Για μεγαλύτερη ακρίβεια στην ταχύτητα, το FYTRA ζητάει πρόσβαση στην τοποθεσία σου και θα πρέπει να ενεργοποιήσεις την τοποθεσία από τις ρυθμίσεις της συσκευής.<br><br>Αν δεν την επιτρέψεις ή δεν έχεις ενεργή τη «Τοποθεσία» στη συσκευή, τα δεδομένα της ταχύτητας θα υπολογίζονται με μικρότερη ακρίβεια.',
+      allow_btn: 'Επιτρέπω',
+      deny_btn: 'Δεν επιτρέπω',
+      gps_info_text: 'Η τοποθεσία χρησιμοποιείται ΜΟΝΟ τοπικά στη συσκευή σου, για να υπολογίζεται πιο ακριβής ταχύτητα όσο τρέχεις έξω. Δεν αποθηκεύεται πουθενά και δεν στέλνεται σε κανέναν. Αν προτιμάς να μην τη χρησιμοποιήσεις, το τρέξιμο λειτουργεί κανονικά με λίγο λιγότερη ακρίβεια στην ταχύτητα.',
+      gps_allowed_txt: '📍 Τοποθεσία: Επιτρέπεται ✓',
+      gps_denied_txt: '📍 Τοποθεσία: Δεν επιτρέπεται',
+      location_reminder_text: 'Ενεργοποίησε τη «Τοποθεσία» από τις ρυθμίσεις της συσκευής για μεγαλύτερη ακρίβεια στην ταχύτητα.',
+      open_settings_btn: 'Άνοιγμα Ρυθμίσεων',
+      close_aria: 'Κλείσιμο',
+      run_pause_btn: 'Παύση',
+      run_resume_btn: 'Συνέχεια',
+      run_reset_btn: 'Μηδενισμός όλων',
+      run_speed_note: 'Η ταχύτητα υπολογίζεται live από τον ρυθμό των τελευταίων ~8 δευτερολέπτων (όχι μέσος όρος όλης της συνεδρίας) — μηδενίζει αμέσως μόλις σταματήσεις.',
+      ring_lbl_steps: 'Βήματα',
+      ring_lbl_time: 'Χρόνος',
+      speed_source_step: 'Βήμα',
+      run_daily_log_btn: 'Το ημερήσιο τρέξιμό μου',
+      run_weekly_log_btn: 'Εβδομαδιαίο τρέξιμο',
+      run_monthly_log_btn: 'Το μηνιαίο τρέξιμό μου',
+      run_yearly_log_btn: 'Ετήσιο τρέξιμο',
+      run_stats_chart_btn: 'Γράφημα Μηνιαίου Μέσου Όρου',
+      wr_live_analysis: 'Ζωντανή ανάλυση',
+      wr_km_today_label: 'Χιλιόμετρα σήμερα',
+      wr_total_time_today_label: 'Συνολικός χρόνος τρεξίματος σήμερα',
+      wr_insight_title: 'Ανάλυση',
+      wr_section_records_compare: '🏆 Ρεκόρ & Σύγκριση',
+      wr_record_km_label: 'Περισσότερα χιλιόμετρα σε μία ημέρα',
+      wr_top_speed_label: 'Ρεκόρ ταχύτητας (όλων των εποχών)',
+      wr_vs_avg_label: 'vs μέσο όρο σου',
+      wr_vs_global_label: 'Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα',
+      wr_section_100m: '🏁 Ρεκόρ 100μ (εκτίμηση)',
+      wr_how_calculated_title: 'Πώς υπολογίζεται',
+      wr_100m_how_text: 'Συνδυάζει ταχύτητα & χρόνο ζωντανά κατά το τρέξιμο για να βρει το ταχύτερο συνεχόμενο κομμάτι 100 μέτρων που έχεις καλύψει — αξιόπιστη εκτίμηση, όχι επίσημη χρονομέτρηση σε πίστα.',
+      wr_best_100m_time_label: 'Καλύτερος χρόνος 100μ',
+      wr_vs_global_100m_label: 'Σε σχέση με τον παγκόσμιο μέσο όρο χρηστών σήμερα (100μ)',
+      wr_section_trends: '📈 Τάσεις & Συνέπεια',
+      wr_last7days_title: 'Τελευταίες 7 ημέρες',
+      wr_week_vs_prev_label: 'Εβδομάδα vs προηγούμενη',
+      wr_streak_label: 'Συνεχόμενες μέρες τρεξίματος',
+      wr_active_days30_label: 'Ενεργές μέρες τρεξίματος (τελευταίες 30 ημέρες)',
+      wr_info_heroKm_text: 'Τα χιλιόμετρα και ο συνολικός χρόνος τρεξίματος που έχεις καταγράψει σήμερα. Ενημερώνεται ζωντανά όσο τρέχεις.',
+      wr_info_insight_text: 'Ένα σύντομο, προσωποποιημένο σχόλιο για τη σημερινή σου απόδοση στο τρέξιμο, με βάση το ιστορικό σου.',
+      wr_info_recordKm_text: 'Η καλύτερη ημέρα σου μέχρι σήμερα σε χιλιόμετρα τρεξίματος, με την ημερομηνία που την πέτυχες.',
+      wr_info_topSpeed_text: 'Η υψηλότερη στιγμιαία ταχύτητα που έχεις καταγράψει ποτέ σε κάποιο τρέξιμό σου.',
+      wr_info_vsAvgKm_text: 'Πόσο πιο πάνω ή πιο κάτω είναι η σημερινή σου απόδοση σε σχέση με τον δικό σου ιστορικό μέσο όρο χιλιομέτρων ανά ημέρα τρεξίματος.',
+      wr_info_vsGlobalKm_title: 'Παγκόσμιος μέσος όρος χρηστών',
+      wr_info_vsGlobalKm_text: 'Ανώνυμη σύγκριση της σημερινής σου απόδοσης με τον μέσο όρο όλων των άλλων χρηστών της εφαρμογής σήμερα. Ο αριθμός των χρηστών δεν εμφανίζεται ποτέ πουθενά.',
+      wr_info_record100m_text: 'Ο ταχύτερος χρόνος σου σε ένα συνεχόμενο κομμάτι 100 μέτρων, υπολογισμένος από την ταχύτητα που έπιασες σε κάποιο τρέξιμό σου.',
+      wr_info_vsAvg100m_title: 'vs μέσο όρο σου (100μ)',
+      wr_info_vsAvg100m_text: 'Πόσο πιο γρήγορο ή πιο αργό είναι το σημερινό σου καλύτερο 100μ σε σχέση με τον δικό σου ιστορικό μέσο όρο.',
+      wr_info_vsGlobal100m_title: 'Παγκόσμιος μέσος όρος χρηστών (100μ)',
+      wr_info_vsGlobal100m_text: 'Ανώνυμη σύγκριση του καλύτερου 100μ σου σήμερα με τον μέσο όρο όλων των άλλων χρηστών σήμερα. Ο αριθμός των χρηστών δεν εμφανίζεται ποτέ πουθενά.',
+      wr_info_trend7d_text: 'Η πορεία των χιλιομέτρων τρεξίματός σου τις τελευταίες 7 ημέρες, με ένδειξη αν η τάση είναι ανοδική, καθοδική ή σταθερή.',
+      wr_info_weekCompare_text: 'Σύγκριση των χιλιομέτρων αυτής της εβδομάδας με την προηγούμενη εβδομάδα.',
+      wr_info_streak_text: 'Πόσες συνεχόμενες ημέρες έχεις τρέξει τουλάχιστον μία φορά, χωρίς καμία διακοπή.',
+      wr_info_activeDays30_text: 'Σε πόσες από τις τελευταίες 30 ημέρες έτρεξες τουλάχιστον μία φορά.',
+      wr_need_more_run_days: 'Θα χρειαστούν λίγες ακόμα μέρες τρεξίματος για μια αξιόπιστη ανάλυση ρουτίνας.',
+      wr_insight_no_run_today: 'Δεν έχεις τρέξει καθόλου ακόμα σήμερα — ο συνηθισμένος μέσος όρος σου ανά ημέρα τρεξίματος είναι {n}.',
+      wr_insight_less_than_usual: 'Έτρεξες λιγότερο απ\' ό,τι συνήθως σήμερα (μέσος όρος: {n}).',
+      wr_insight_usual_level: 'Σήμερα κινείσαι στα συνηθισμένα σου επίπεδα τρεξίματος (μέσος όρος: {n}).',
+      wr_insight_above_avg: 'Έτρεξες σήμερα πολύ πάνω από τον συνηθισμένο μέσο όρο σου ({n}) — μπράβο! 💪',
+      wr_today_label: 'Σήμερα',
+      wr_no_run_yet: 'Δεν έχεις τρέξει ακόμα',
+      wr_vs_your_avg_suffix: 'απ\' τον μ.ο. σου',
+      wr_day_singular: 'ημέρα',
+      wr_day_plural: 'ημέρες',
+      wr_need_more_data_days: 'Θα χρειαστούν λίγες ακόμα ημέρες δεδομένων',
+      wr_days_word: 'ημέρες',
+      wr_global_need_more_data: 'Θα εμφανιστεί μόλις υπάρξουν αρκετά δεδομένα από άλλους χρήστες σήμερα',
+      wr_global_no_run_today: 'Δεν έχεις τρέξει ακόμα σήμερα',
+      wr_above_global: 'Πάνω από τον παγκόσμιο μέσο όρο 🔥',
+      wr_below_global: 'Κάτω από τον παγκόσμιο μέσο όρο',
+      wr_equal_global: 'Στα ίδια επίπεδα με τον παγκόσμιο μέσο όρο',
+      wr_no_100m_today: 'Δεν έχεις καλύψει ακόμα 100μ συνεχόμενα σήμερα',
+      wr_100m_empty: 'Θα εμφανιστεί μόλις καλύψεις 100μ συνεχόμενα σε ένα τρέξιμο',
+      wr_sec_abbr: 'δευτ.',
+      wr_kmh_abbr: 'χλμ/ώ',
+      wr_hour_abbr: 'ω',
+      wr_min_abbr: 'λ',
+      wr_minutes_word: 'λεπτά',
+      wr_need_more_data_chart: 'Θα χρειαστούν λίγες ακόμα μέρες δεδομένων για το γράφημα.'
     },
     en: {
       welcome_title: 'Welcome!',
@@ -11964,7 +12076,116 @@
       daily_steps_btn: 'My daily steps',
       weekly_steps_btn: 'Weekly steps',
       monthly_steps_btn: 'My monthly steps',
-      yearly_steps_btn: 'Yearly steps'
+      yearly_steps_btn: 'Yearly steps',
+      step_status_default: 'Step counting is always active automatically',
+      step_status_walking: "You're walking — counting is running automatically",
+      step_status_still: "Still — it'll start again automatically once you walk",
+      step_status_active_waiting: "Counting active — it'll start once you walk",
+      step_status_active_native: 'Counting active (precise, native sensor)',
+      step_status_no_permission: 'Access permission was not granted',
+      step_status_no_sensor_access: 'Could not access the motion sensors',
+      step_status_no_motion_support: 'This device does not support motion sensors',
+      steps_debug_divider: 'Testing Tools',
+      test_step_btn: '+1 step (test)',
+      test_confetti_btn: '🎉 See confetti (test)',
+      show_debug_logs_btn: '🔧 View logs (debug)',
+      steps_auto_note: "Step counting starts automatically as soon as you open the app and keeps running all day — you don't need to press anything.",
+      run_height_label: 'Enter your height',
+      info_aria: 'Information',
+      run_height_input_ph: 'e.g. 175 (cm)',
+      run_height_edit_aria: 'Edit height',
+      run_height_required_notice: 'To continue with the running session, recording your height is required.',
+      run_height_info_title: '📏 Height',
+      run_height_info_text: 'Recording your height is required for more accurate calculation of your data.',
+      got_it_btn: 'Got it',
+      run_start_btn: 'Start Run',
+      run_start_prompt: 'Tap "Start Run" to begin',
+      run_active_btn: 'Run active ✓',
+      run_status_recording: 'Your run is being recorded — in sync with the Steps tab',
+      run_status_paused: 'Paused',
+      run_gps_edit_aria: 'Change location choice',
+      gps_title: '📍 Location',
+      gps_consent_html: "For more accurate speed, FYTRA requests access to your location and you'll need to turn on location in your device settings.<br><br>If you don't allow it, or location is off on your device, speed data will be calculated with less accuracy.",
+      allow_btn: 'Allow',
+      deny_btn: "Don't allow",
+      gps_info_text: "Location is used ONLY locally on your device, to calculate more accurate speed while you run outside. It's never stored anywhere and never sent to anyone. If you'd rather not use it, running still works normally, with slightly less accurate speed.",
+      gps_allowed_txt: '📍 Location: Allowed ✓',
+      gps_denied_txt: '📍 Location: Not allowed',
+      location_reminder_text: 'Turn on "Location" in your device settings for more accurate speed.',
+      open_settings_btn: 'Open Settings',
+      close_aria: 'Close',
+      run_pause_btn: 'Pause',
+      run_resume_btn: 'Resume',
+      run_reset_btn: 'Reset all',
+      run_speed_note: "Speed is calculated live from the pace of the last ~8 seconds (not the average of the whole session) — it resets immediately once you stop.",
+      ring_lbl_steps: 'Steps',
+      ring_lbl_time: 'Time',
+      speed_source_step: 'Step',
+      run_daily_log_btn: 'My daily running',
+      run_weekly_log_btn: 'Weekly running',
+      run_monthly_log_btn: 'My monthly running',
+      run_yearly_log_btn: 'Yearly running',
+      run_stats_chart_btn: 'Monthly Average Chart',
+      wr_live_analysis: 'Live analysis',
+      wr_km_today_label: 'Kilometers today',
+      wr_total_time_today_label: 'Total running time today',
+      wr_insight_title: 'Analysis',
+      wr_section_records_compare: '🏆 Records & Comparison',
+      wr_record_km_label: 'Most kilometers in one day',
+      wr_top_speed_label: 'All-time speed record',
+      wr_vs_avg_label: 'vs your average',
+      wr_vs_global_label: "Compared to today's global user average",
+      wr_section_100m: '🏁 100m Record (estimate)',
+      wr_how_calculated_title: "How it's calculated",
+      wr_100m_how_text: "Combines live speed and time during your run to find the fastest continuous 100-meter stretch you've covered — a reliable estimate, not official track timing.",
+      wr_best_100m_time_label: 'Best 100m time',
+      wr_vs_global_100m_label: "Compared to today's global user average (100m)",
+      wr_section_trends: '📈 Trends & Consistency',
+      wr_last7days_title: 'Last 7 days',
+      wr_week_vs_prev_label: 'This week vs previous',
+      wr_streak_label: 'Consecutive running days',
+      wr_active_days30_label: 'Active running days (last 30 days)',
+      wr_info_heroKm_text: "The kilometers and total running time you've logged today. Updates live while you run.",
+      wr_info_insight_text: "A short, personalized comment on today's running performance, based on your history.",
+      wr_info_recordKm_text: 'Your best day so far in running kilometers, with the date you achieved it.',
+      wr_info_topSpeed_text: "The highest instantaneous speed you've ever recorded during a run.",
+      wr_info_vsAvgKm_text: "How much higher or lower today's performance is compared to your own historical average kilometers per running day.",
+      wr_info_vsGlobalKm_title: 'Global user average',
+      wr_info_vsGlobalKm_text: "An anonymous comparison of today's performance with the average of all other app users today. The number of users is never shown anywhere.",
+      wr_info_record100m_text: 'Your fastest time over a continuous 100-meter stretch, calculated from the speed you reached during a run.',
+      wr_info_vsAvg100m_title: 'vs your average (100m)',
+      wr_info_vsAvg100m_text: "How much faster or slower today's best 100m is compared to your own historical average.",
+      wr_info_vsGlobal100m_title: 'Global user average (100m)',
+      wr_info_vsGlobal100m_text: "An anonymous comparison of your best 100m today with the average of all other users today. The number of users is never shown anywhere.",
+      wr_info_trend7d_text: "The trend of your running kilometers over the last 7 days, showing whether it's rising, falling, or steady.",
+      wr_info_weekCompare_text: "A comparison of this week's kilometers with the previous week.",
+      wr_info_streak_text: "How many consecutive days you've run at least once, without a break.",
+      wr_info_activeDays30_text: 'In how many of the last 30 days you ran at least once.',
+      wr_need_more_run_days: 'A few more running days are needed for a reliable routine analysis.',
+      wr_insight_no_run_today: "You haven't run at all yet today — your usual average per running day is {n}.",
+      wr_insight_less_than_usual: 'You ran less than usual today (average: {n}).',
+      wr_insight_usual_level: "Today you're at your usual running level (average: {n}).",
+      wr_insight_above_avg: 'You ran well above your usual average today ({n}) — great job! 💪',
+      wr_today_label: 'Today',
+      wr_no_run_yet: "You haven't run yet",
+      wr_vs_your_avg_suffix: 'vs your average',
+      wr_day_singular: 'day',
+      wr_day_plural: 'days',
+      wr_need_more_data_days: 'A few more days of data are needed',
+      wr_days_word: 'days',
+      wr_global_need_more_data: "This will appear once there's enough data from other users today",
+      wr_global_no_run_today: "You haven't run yet today",
+      wr_above_global: 'Above the global average 🔥',
+      wr_below_global: 'Below the global average',
+      wr_equal_global: 'At the same level as the global average',
+      wr_no_100m_today: "You haven't covered a continuous 100m today yet",
+      wr_100m_empty: "This will appear once you cover a continuous 100m during a run",
+      wr_sec_abbr: 'sec',
+      wr_kmh_abbr: 'km/h',
+      wr_hour_abbr: 'h',
+      wr_min_abbr: 'min',
+      wr_minutes_word: 'minutes',
+      wr_need_more_data_chart: 'A few more days of data are needed for the chart.'
     }
   };
   function fytraDetectInitialLang() {
@@ -11990,6 +12211,11 @@
     try {
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
       document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+      // ΝΕΟ (11/12, ΦΑΣΗ 3 — "Τρέξιμο"): υποστήριξη ΚΑΙ για aria-label (προσβασιμότητα, screen readers)
+      // ΚΑΙ για κείμενο που περιέχει ασφαλές, δικό μας HTML (π.χ. <br><br> σε ενημερωτικά μηνύματα) -> το
+      // δεύτερο μέσω innerHTML, ΜΟΝΟ με δικό μας, στατικό, προκαθορισμένο κείμενο (ΠΟΤΕ δεδομένα χρήστη).
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
       // Σημειώνει ποια επιλογή γλώσσας στο dropdown είναι η τρέχουσα.
       document.querySelectorAll('.profile-lang-option').forEach(opt => { opt.classList.toggle('active', opt.getAttribute('data-lang') === fytraLang); });
       // Ενημερώνει και τα ΔΥΝΑΜΙΚΑ κείμενα της φόρμας εγγραφής/σύνδεσης (αλλάζουν ανάλογα με το αν
@@ -17108,7 +17334,7 @@
     if (runGpsConsent === 'allow' || runGpsConsent === 'deny') {
       if (modal) modal.classList.remove('show');
       savedRow.style.display = 'flex';
-      if (savedTxt) savedTxt.textContent = runGpsConsent === 'allow' ? '📍 Τοποθεσία: Επιτρέπεται ✓' : '📍 Τοποθεσία: Δεν επιτρέπεται';
+      if (savedTxt) savedTxt.textContent = runGpsConsent === 'allow' ? t('gps_allowed_txt') : t('gps_denied_txt');
     } else {
       if (modal) modal.classList.add('show');
       savedRow.style.display = 'none';
@@ -19793,19 +20019,19 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     if (!isWalking) {
       isWalking = true;
       roadWrap.classList.add('running');
-      stepStatus.textContent = 'Περπατάς — η καταμέτρηση τρέχει αυτόματα';
+      stepStatus.textContent = t('step_status_walking');
     }
     stillnessTimer = setTimeout(() => {
       isWalking = false;
       roadWrap.classList.remove('running');
-      stepStatus.textContent = 'Ακίνητο — θα ξεκινήσει μόνη της μόλις περπατήσεις';
+      stepStatus.textContent = t('step_status_still');
     }, 4000);
   }
   function startListening() {
     window.addEventListener('devicemotion', handleMotion);
     running = true; motionEventCount = 0;
     lowPass = 0; ampEstimate = 1.2; rising = false; isWalking = false; activityLevel = 0;
-    stepStatus.textContent = 'Καταμέτρηση ενεργή — η μέτρηση θα ξεκινήσει μόλις περπατήσεις';
+    stepStatus.textContent = t('step_status_active_waiting');
     sensorDebug.textContent = 'Αναμονή δεδομένων από τον αισθητήρα...';
     setTimeout(() => {
       if (motionEventCount === 0) {
@@ -19855,7 +20081,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     usingNativeSteps = true;
     running = true; motionEventCount = 1; // "1" ώστε να μην εμφανιστεί ποτέ το μήνυμα "δεν λαμβάνονται δεδομένα" του DeviceMotion path
     isWalking = false; activityLevel = 0;
-    stepStatus.textContent = 'Καταμέτρηση ενεργή (ακριβής, native αισθητήρας)';
+    stepStatus.textContent = t('step_status_active_native');
     sensorDebug.textContent = '[TEST-D] Σύνδεση με τον native αισθητήρα βημάτων…';
     // ΝΕΟ: ΟΛΟΚΛΗΡΟ το υπόλοιπο τυλιγμένο σε try/catch — αν κάτι σκάσει εδώ (π.χ. ένα στοιχείο id δεν
     // βρέθηκε), ΔΕΝ θα σταματήσει πια σιωπηλά χωρίς να φτάσει ποτέ στο FytraStepEngine.startStepTracking().
@@ -19943,10 +20169,10 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
       return;
     }
     if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-      try { const p = await DeviceMotionEvent.requestPermission(); p === 'granted' ? startListening() : (stepStatus.textContent = 'Δεν δόθηκε άδεια πρόσβασης', stepsEngineStarted = false); }
-      catch(e) { stepStatus.textContent = 'Δεν ήταν δυνατή η πρόσβαση στους αισθητήρες'; stepsEngineStarted = false; }
+      try { const p = await DeviceMotionEvent.requestPermission(); p === 'granted' ? startListening() : (stepStatus.textContent = t('step_status_no_permission'), stepsEngineStarted = false); }
+      catch(e) { stepStatus.textContent = t('step_status_no_sensor_access'); stepsEngineStarted = false; }
     } else if (typeof DeviceMotionEvent !== 'undefined') { startListening(); }
-    else { stepStatus.textContent = 'Η συσκευή δεν υποστηρίζει αισθητήρες κίνησης'; stepsEngineStarted = false; }
+    else { stepStatus.textContent = t('step_status_no_motion_support'); stepsEngineStarted = false; }
   }
   // ΠΡΟΣΩΡΙΝΟ, ΓΙΑ ΔΙΑΓΝΩΣΗ: πατώντας αυτό το κουμπί, διαβάζουμε τα πραγματικά logs της συσκευής
   // (μέσω logcat, χωρίς υπολογιστή/root) και τα δείχνουμε απευθείας στην οθόνη για screenshot.
@@ -20135,7 +20361,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     }
     document.getElementById('runValSpeed').textContent = speed.toLocaleString('el-GR', {minimumFractionDigits:1, maximumFractionDigits:1});
     const runSpeedSourceLblEl = document.getElementById('runSpeedSourceLbl');
-    if (runSpeedSourceLblEl) runSpeedSourceLblEl.textContent = 'Speed/H' + (runSessionStartTime && !runIsPaused ? (runSpeedSource === 'gps' ? ' · GPS' : ' · Βήμα') : '');
+    if (runSpeedSourceLblEl) runSpeedSourceLblEl.textContent = 'Speed/H' + (runSessionStartTime && !runIsPaused ? (runSpeedSource === 'gps' ? ' · GPS' : ' · ' + t('speed_source_step')) : '');
     if (typeof runCheckLocationReminder === 'function') runCheckLocationReminder(); // ΝΕΟ: ζωντανός έλεγχος -> κρύβεται αυτόματα μόλις έρθει GPS fix
     setRunRing('runRingSpeed', speed / RUN_SPEED_MAX);
     // χρονόμετρο
@@ -20213,9 +20439,9 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
       run100mTrack = []; run100mLeftIdx = 0; // ΝΕΟ: καθαρή εκκίνηση του sliding-window "Ρεκόρ 100μ" για το νέο τρέξιμο
       runGpsStartWatch(); // ΝΕΟ: ενεργοποίηση GPS (ίδιος δωρεάν μηχανισμός με FYTRA Together) -> κύρια πηγή ταχύτητας όταν υπάρχει καλό σήμα
       runResetLocationReminderGrace(); // ΝΕΟ: άμεσος έλεγχος -> η υπενθύμιση τοποθεσίας εμφανίζεται κατευθείαν στην Εκκίνηση (αν χρειαστεί)
-      document.getElementById('startRunBtnTxt').textContent = 'Τρέξιμο ενεργό ✓';
+      document.getElementById('startRunBtnTxt').textContent = t('run_active_btn');
       document.getElementById('startRunBtn').disabled = true;
-      document.getElementById('runStatus').textContent = 'Το τρέξιμο καταγράφεται — συγχρονισμένο και με το tab Βήματα';
+      document.getElementById('runStatus').textContent = t('run_status_recording');
       renderRunTab();
       clearInterval(runSpeedTicker);
       runSpeedTicker = setInterval(renderRunTab, 1000); // ώστε η ταχύτητα/το χρονόμετρο να ενημερώνονται ζωντανά ακόμα κι όταν δεν πέφτει νέο βήμα
@@ -20228,14 +20454,14 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
   });
   document.getElementById('pauseRunBtn').addEventListener('click', () => {
     runIsPaused = !runIsPaused;
-    document.getElementById('pauseRunBtnTxt').textContent = runIsPaused ? 'Συνέχεια' : 'Παύση';
+    document.getElementById('pauseRunBtnTxt').textContent = runIsPaused ? t('run_resume_btn') : t('run_pause_btn');
     runSpeedStepTimestamps = []; runSpeedSmoothed = 0; // ΝΕΟ: καθαρό παράθυρο ταχύτητας σε κάθε Παύση/Συνέχεια
     runSpeedSource = 'pedometer'; runSourceCandidate = null; runGpsFrozenSpeed = 0;
     if (!runIsPaused) {
       runTimerLastTick = Date.now();
       runGpsStartWatch(); // ΝΕΟ: επανεκκίνηση GPS στη Συνέχεια
       runResetLocationReminderGrace(); // ΝΕΟ: ξανά άμεσος έλεγχος υπενθύμισης τοποθεσίας μετά τη Συνέχεια
-      document.getElementById('runStatus').textContent = 'Το τρέξιμο καταγράφεται — συγχρονισμένο και με το tab Βήματα';
+      document.getElementById('runStatus').textContent = t('run_status_recording');
     } else {
       runGpsStopWatch(); // ΝΕΟ: σταμάτημα GPS στην Παύση -> εξοικονόμηση μπαταρίας
       clearTimeout(runGpsGraceTimer);
@@ -20243,7 +20469,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
       if (rlrEl) rlrEl.style.display = 'none'; // ΝΕΟ: καμία υπενθύμιση σε Παύση
       const rlrModalEl = document.getElementById('runLocationReminderModal');
       if (rlrModalEl) rlrModalEl.classList.remove('show'); // ΝΕΟ: κλείνει και το pop-up (αν έτυχε να είναι ανοιχτό) σε Παύση
-      document.getElementById('runStatus').textContent = 'Σε παύση'; roadWrap.classList.remove('running');
+      document.getElementById('runStatus').textContent = t('run_status_paused'); roadWrap.classList.remove('running');
     }
     renderRunTab();
   });
@@ -20278,21 +20504,24 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
   // ΝΕΟ (ζητήθηκε ρητά): κείμενα επεξήγησης για τα κουμπάκια "i" σε κάθε καρτέλα της "Η ρουτίνα μου"
   // (Τρέξιμο) -> ένα κοινό, ξαναχρησιμοποιήσιμο info παράθυρο (#wrInfoOverlay) ανοίγει με τον τίτλο/κείμενο
   // που αντιστοιχεί στο data-wr-info του κουμπιού που πατήθηκε.
+  // ΔΙΟΡΘΩΣΗ (i18n): τα κείμενα ΔΕΝ είναι πλέον "παγωμένα" strings, αλλά κλειδιά μετάφρασης -> το showWrInfo
+  // τα μεταφράζει με t(...) ΤΗ ΣΤΙΓΜΗ που ανοίγει το info παράθυρο, ώστε να δείχνει πάντα στη ΤΡΕΧΟΥΣΑ γλώσσα
+  // ακόμα κι αν ο χρήστης άλλαξε γλώσσα αφού φορτώθηκε η σελίδα.
   const wrRunInfoTexts = {
-    heroKm: { title: 'Χιλιόμετρα σήμερα', text: 'Τα χιλιόμετρα και ο συνολικός χρόνος τρεξίματος που έχεις καταγράψει σήμερα. Ενημερώνεται ζωντανά όσο τρέχεις.' },
-    insight: { title: 'Ανάλυση', text: 'Ένα σύντομο, προσωποποιημένο σχόλιο για τη σημερινή σου απόδοση στο τρέξιμο, με βάση το ιστορικό σου.' },
-    recordKm: { title: 'Περισσότερα χιλιόμετρα σε μία ημέρα', text: 'Η καλύτερη ημέρα σου μέχρι σήμερα σε χιλιόμετρα τρεξίματος, με την ημερομηνία που την πέτυχες.' },
-    topSpeed: { title: 'Ρεκόρ ταχύτητας (όλων των εποχών)', text: 'Η υψηλότερη στιγμιαία ταχύτητα που έχεις καταγράψει ποτέ σε κάποιο τρέξιμό σου.' },
-    vsAvgKm: { title: 'vs μέσο όρο σου', text: 'Πόσο πιο πάνω ή πιο κάτω είναι η σημερινή σου απόδοση σε σχέση με τον δικό σου ιστορικό μέσο όρο χιλιομέτρων ανά ημέρα τρεξίματος.' },
-    vsGlobalKm: { title: 'Παγκόσμιος μέσος όρος χρηστών', text: 'Ανώνυμη σύγκριση της σημερινής σου απόδοσης με τον μέσο όρο όλων των άλλων χρηστών της εφαρμογής σήμερα. Ο αριθμός των χρηστών δεν εμφανίζεται ποτέ πουθενά.' },
-    record100mHow: { title: 'Πώς υπολογίζεται το Ρεκόρ 100μ', text: 'Συνδυάζει ταχύτητα και χρόνο ζωντανά κατά το τρέξιμο για να βρει το ταχύτερο συνεχόμενο κομμάτι 100 μέτρων που έχεις καλύψει. Είναι αξιόπιστη εκτίμηση, όχι επίσημη χρονομέτρηση σε πίστα.' },
-    record100m: { title: 'Καλύτερος χρόνος 100μ', text: 'Ο ταχύτερος χρόνος σου σε ένα συνεχόμενο κομμάτι 100 μέτρων, υπολογισμένος από την ταχύτητα που έπιασες σε κάποιο τρέξιμό σου.' },
-    vsAvg100m: { title: 'vs μέσο όρο σου (100μ)', text: 'Πόσο πιο γρήγορο ή πιο αργό είναι το σημερινό σου καλύτερο 100μ σε σχέση με τον δικό σου ιστορικό μέσο όρο.' },
-    vsGlobal100m: { title: 'Παγκόσμιος μέσος όρος χρηστών (100μ)', text: 'Ανώνυμη σύγκριση του καλύτερου 100μ σου σήμερα με τον μέσο όρο όλων των άλλων χρηστών σήμερα. Ο αριθμός των χρηστών δεν εμφανίζεται ποτέ πουθενά.' },
-    trend7d: { title: 'Τελευταίες 7 ημέρες', text: 'Η πορεία των χιλιομέτρων τρεξίματός σου τις τελευταίες 7 ημέρες, με ένδειξη αν η τάση είναι ανοδική, καθοδική ή σταθερή.' },
-    weekCompare: { title: 'Εβδομάδα vs προηγούμενη', text: 'Σύγκριση των χιλιομέτρων αυτής της εβδομάδας με την προηγούμενη εβδομάδα.' },
-    streak: { title: 'Συνεχόμενες μέρες τρεξίματος', text: 'Πόσες συνεχόμενες ημέρες έχεις τρέξει τουλάχιστον μία φορά, χωρίς καμία διακοπή.' },
-    activeDays30: { title: 'Ενεργές μέρες τρεξίματος (τελευταίες 30 ημέρες)', text: 'Σε πόσες από τις τελευταίες 30 ημέρες έτρεξες τουλάχιστον μία φορά.' }
+    heroKm: { titleKey: 'wr_km_today_label', textKey: 'wr_info_heroKm_text' },
+    insight: { titleKey: 'wr_insight_title', textKey: 'wr_info_insight_text' },
+    recordKm: { titleKey: 'wr_record_km_label', textKey: 'wr_info_recordKm_text' },
+    topSpeed: { titleKey: 'wr_top_speed_label', textKey: 'wr_info_topSpeed_text' },
+    vsAvgKm: { titleKey: 'wr_vs_avg_label', textKey: 'wr_info_vsAvgKm_text' },
+    vsGlobalKm: { titleKey: 'wr_info_vsGlobalKm_title', textKey: 'wr_info_vsGlobalKm_text' },
+    record100mHow: { titleKey: 'wr_how_calculated_title', textKey: 'wr_100m_how_text' },
+    record100m: { titleKey: 'wr_best_100m_time_label', textKey: 'wr_info_record100m_text' },
+    vsAvg100m: { titleKey: 'wr_info_vsAvg100m_title', textKey: 'wr_info_vsAvg100m_text' },
+    vsGlobal100m: { titleKey: 'wr_info_vsGlobal100m_title', textKey: 'wr_info_vsGlobal100m_text' },
+    trend7d: { titleKey: 'wr_last7days_title', textKey: 'wr_info_trend7d_text' },
+    weekCompare: { titleKey: 'wr_week_vs_prev_label', textKey: 'wr_info_weekCompare_text' },
+    streak: { titleKey: 'wr_streak_label', textKey: 'wr_info_streak_text' },
+    activeDays30: { titleKey: 'wr_active_days30_label', textKey: 'wr_info_activeDays30_text' }
   };
   // ΝΕΟ (ζητήθηκε ρητά): τα ΙΔΙΑ κουμπάκια "i" τώρα και στην "Η ρουτίνα μου" των Βημάτων -> ξεχωριστό
   // λεξικό κειμένων (wrStepsInfoTexts), ΙΔΙΟ επαναχρησιμοποιήσιμο παράθυρο (#wrInfoOverlay).
@@ -20312,8 +20541,10 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
   function showWrInfo(key, dict) {
     const d = dict[key];
     if (!d || !wrInfoOverlay) return;
-    document.getElementById('wrInfoTitle').textContent = d.title;
-    document.getElementById('wrInfoBody').textContent = d.text;
+    // ΔΙΟΡΘΩΣΗ (i18n): αν το λεξικό δίνει titleKey/textKey (π.χ. wrRunInfoTexts), μεταφράζουμε ζωντανά με t(...)·
+    // αν δίνει έτοιμο title/text (παλιό μοτίβο, π.χ. wrStepsInfoTexts -> δεν έχει μεταφραστεί ακόμα), το δείχνουμε όπως είναι.
+    document.getElementById('wrInfoTitle').textContent = d.titleKey ? t(d.titleKey) : d.title;
+    document.getElementById('wrInfoBody').textContent = d.textKey ? t(d.textKey) : d.text;
     wrInfoOverlay.classList.add('open');
   }
   function showWrRunInfo(key) { showWrInfo(key, wrRunInfoTexts); }
@@ -20575,8 +20806,11 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
   function fmtRunDuration(ms) {
     const totalMin = Math.round(ms / 60000);
     const h = Math.floor(totalMin / 60), m = totalMin % 60;
-    return h > 0 ? (h + 'ω ' + m + 'λ') : (m + ' λεπτά');
+    return h > 0 ? (h + t('wr_hour_abbr') + ' ' + m + t('wr_min_abbr')) : (m + ' ' + t('wr_minutes_word'));
   }
+  // ΝΕΟ (i18n): κοινό helper -> επιστρέφει το σωστό locale ('el-GR'/'en-US') για μορφοποίηση αριθμών/ημερομηνιών
+  // στην ενότητα "Η ρουτίνα μου" του Τρεξίματος, ανάλογα με την τρέχουσα επιλεγμένη γλώσσα.
+  function wrLocale() { return fytraLang === 'en' ? 'en-US' : 'el-GR'; }
 
   function renderRunRoutineTab() {
     const todayKmEl = document.getElementById('runRoutineTodayKmVal');
@@ -20587,35 +20821,36 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     const vsAvgEl = document.getElementById('runRoutineVsAvgVal');
     if (!todayKmEl || !insightEl || !recordEl) return;
 
+    const wrLoc = wrLocale();
     const todayKm = runKmOnDate(stepsDayKey);
     const todayDur = runDurationMsOnDate(stepsDayKey);
-    todayKmEl.textContent = todayKm.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
+    todayKmEl.textContent = todayKm.toLocaleString(wrLoc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
     if (todayDurEl) todayDurEl.textContent = todayDur > 0 ? fmtRunDuration(todayDur) : '—';
 
     // ---- Ρεκόρ ταχύτητας όλων των εποχών (ξαναχρησιμοποιεί το ήδη υπάρχον speedRecords) ----
     if (topSpeedEl) {
       const spKeys = Object.keys(speedRecords);
       const topSpeed = spKeys.length ? Math.max.apply(null, spKeys.map(k => speedRecords[k] || 0)) : 0;
-      topSpeedEl.textContent = topSpeed > 0 ? topSpeed.toLocaleString('el-GR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km/h' : '—';
+      topSpeedEl.textContent = topSpeed > 0 ? topSpeed.toLocaleString(wrLoc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km/h' : '—';
     }
 
     // ---- Ανάλυση/insight + μέσος όρος χιλιομέτρων ανά ημέρα που έτρεξε ο χρήστης ----
     const runDayKeys = Object.keys(runHistory).filter(k => k !== stepsDayKey && runKmOnDate(k) > 0);
     let lifetimeAvgKm = null;
     if (runDayKeys.length < 3) {
-      insightEl.textContent = 'Θα χρειαστούν λίγες ακόμα μέρες τρεξίματος για μια αξιόπιστη ανάλυση ρουτίνας.';
+      insightEl.textContent = t('wr_need_more_run_days');
     } else {
       const avg = runDayKeys.reduce((s, k) => s + runKmOnDate(k), 0) / runDayKeys.length;
       lifetimeAvgKm = avg;
-      const avgTxt = avg.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
+      const avgTxt = avg.toLocaleString(wrLoc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
       if (todayKm === 0) {
-        insightEl.textContent = 'Δεν έχεις τρέξει καθόλου ακόμα σήμερα — ο συνηθισμένος μέσος όρος σου ανά ημέρα τρεξίματος είναι ' + avgTxt + '.';
+        insightEl.textContent = tFmt('wr_insight_no_run_today', avgTxt);
       } else if (todayKm < avg * 0.85) {
-        insightEl.textContent = 'Έτρεξες λιγότερο απ\' ό,τι συνήθως σήμερα (μέσος όρος: ' + avgTxt + ').';
+        insightEl.textContent = tFmt('wr_insight_less_than_usual', avgTxt);
       } else if (todayKm <= avg * 1.3) {
-        insightEl.textContent = 'Σήμερα κινείσαι στα συνηθισμένα σου επίπεδα τρεξίματος (μέσος όρος: ' + avgTxt + ').';
+        insightEl.textContent = tFmt('wr_insight_usual_level', avgTxt);
       } else {
-        insightEl.textContent = 'Έτρεξες σήμερα πολύ πάνω από τον συνηθισμένο μέσο όρο σου (' + avgTxt + ') — μπράβο! 💪';
+        insightEl.textContent = tFmt('wr_insight_above_avg', avgTxt);
       }
     }
 
@@ -20623,18 +20858,18 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     let bestKey = stepsDayKey, bestVal = todayKm;
     Object.keys(runHistory).forEach(k => { const v = runKmOnDate(k); if (v > bestVal) { bestVal = v; bestKey = k; } });
     if (bestVal > 0) {
-      const numHtml = '<span class="rhl-val-num">' + bestVal.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km' + (bestKey === stepsDayKey ? ' 🏆' : '') + '</span>';
+      const numHtml = '<span class="rhl-val-num">' + bestVal.toLocaleString(wrLoc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km' + (bestKey === stepsDayKey ? ' 🏆' : '') + '</span>';
       let dateHtml;
       if (bestKey === stepsDayKey) {
-        dateHtml = '<span class="rhl-val-date">Σήμερα</span>';
+        dateHtml = '<span class="rhl-val-date">' + t('wr_today_label') + '</span>';
       } else {
         const [ry, rm, rd] = bestKey.split('-').map(Number);
-        const niceDate = new Date(ry, rm - 1, rd).toLocaleDateString('el-GR', { day: 'numeric', month: 'short', year: 'numeric' });
+        const niceDate = new Date(ry, rm - 1, rd).toLocaleDateString(wrLoc, { day: 'numeric', month: 'short', year: 'numeric' });
         dateHtml = '<span class="rhl-val-date">' + niceDate + '</span>';
       }
       recordEl.innerHTML = numHtml + dateHtml;
     } else {
-      recordEl.innerHTML = '<span class="rhl-val-num">—</span><span class="rhl-val-date">Δεν έχεις τρέξει ακόμα</span>';
+      recordEl.innerHTML = '<span class="rhl-val-num">—</span><span class="rhl-val-date">' + t('wr_no_run_yet') + '</span>';
     }
 
     if (vsAvgEl) {
@@ -20642,7 +20877,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         const pctAvg = Math.round((todayKm / lifetimeAvgKm) * 100);
         const diff = pctAvg - 100;
         const sign = diff > 0 ? '+' : '';
-        vsAvgEl.textContent = pctAvg.toLocaleString('el-GR') + '% (' + sign + diff.toLocaleString('el-GR') + '% απ\' τον μ.ο. σου)';
+        vsAvgEl.textContent = pctAvg.toLocaleString(wrLoc) + '% (' + sign + diff.toLocaleString(wrLoc) + '% ' + t('wr_vs_your_avg_suffix') + ')';
       } else {
         vsAvgEl.textContent = '—';
       }
@@ -20670,7 +20905,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
     const daysWithData7 = last7.filter(v => v > 0).length;
     if (sparkEl) {
       if (daysWithData7 < 2) {
-        sparkEl.innerHTML = '<div class="wr-sparkline-empty">Θα χρειαστούν λίγες ακόμα μέρες δεδομένων για το γράφημα.</div>';
+        sparkEl.innerHTML = '<div class="wr-sparkline-empty">' + t('wr_need_more_data_chart') + '</div>';
       } else {
         sparkEl.innerHTML = buildWrSparklineSVG(last7);
       }
@@ -20694,7 +20929,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         weekCompareEl.className = 'wr-stat-value';
       } else {
         const sign = weekPctDiff > 0 ? '+' : '';
-        weekCompareEl.textContent = sign + weekPctDiff.toLocaleString('el-GR') + '%';
+        weekCompareEl.textContent = sign + weekPctDiff.toLocaleString(wrLocale()) + '%';
         weekCompareEl.className = 'wr-stat-value ' + (weekPctDiff > 0 ? 'wr-trend-up' : weekPctDiff < 0 ? 'wr-trend-down' : '');
       }
     }
@@ -20703,10 +20938,10 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         badgeEl.textContent = '—';
         badgeEl.className = 'wr-trend-badge wr-trend-flat';
       } else if (weekPctDiff > 0) {
-        badgeEl.textContent = '▲ ' + weekPctDiff.toLocaleString('el-GR') + '%';
+        badgeEl.textContent = '▲ ' + weekPctDiff.toLocaleString(wrLocale()) + '%';
         badgeEl.className = 'wr-trend-badge wr-trend-up';
       } else if (weekPctDiff < 0) {
-        badgeEl.textContent = '▼ ' + Math.abs(weekPctDiff).toLocaleString('el-GR') + '%';
+        badgeEl.textContent = '▼ ' + Math.abs(weekPctDiff).toLocaleString(wrLocale()) + '%';
         badgeEl.className = 'wr-trend-badge wr-trend-down';
       } else {
         badgeEl.textContent = '— 0%';
@@ -20723,7 +20958,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         const v = kmOnDate(runDaysAgoKey(cursor));
         if (v > 0) { streak++; cursor++; guard++; } else break;
       }
-      streakEl.textContent = streak.toLocaleString('el-GR') + (streak === 1 ? ' ημέρα' : ' ημέρες');
+      streakEl.textContent = streak.toLocaleString(wrLocale()) + ' ' + (streak === 1 ? t('wr_day_singular') : t('wr_day_plural'));
     }
 
     // ---- (4) Ενεργές μέρες τρεξίματος τις τελευταίες 30 ημέρες ----
@@ -20740,11 +20975,11 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         }
       }
       if (consideredDays < 3) {
-        goal30El.textContent = 'Θα χρειαστούν λίγες ακόμα ημέρες δεδομένων';
+        goal30El.textContent = t('wr_need_more_data_days');
         if (goal30BarEl) goal30BarEl.style.width = '0%';
       } else {
         const pct = Math.round((activeCount / consideredDays) * 100);
-        goal30El.textContent = activeCount.toLocaleString('el-GR') + '/' + consideredDays.toLocaleString('el-GR') + ' ημέρες (' + pct.toLocaleString('el-GR') + '%)';
+        goal30El.textContent = activeCount.toLocaleString(wrLocale()) + '/' + consideredDays.toLocaleString(wrLocale()) + ' ' + t('wr_days_word') + ' (' + pct.toLocaleString(wrLocale()) + '%)';
         if (goal30BarEl) goal30BarEl.style.width = pct + '%';
       }
     }
@@ -20785,23 +21020,23 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
       const snap = await fbDb.ref('stats/globalRunAvg/' + stepsDayKey).get();
       const agg = snap.val();
       if (!agg || !agg.count || agg.count < 3 || !agg.sum || agg.sum <= 0) {
-        el.innerHTML = '<span class="rhl-val-date">Θα εμφανιστεί μόλις υπάρξουν αρκετά δεδομένα από άλλους χρήστες σήμερα</span>';
+        el.innerHTML = '<span class="rhl-val-date">' + t('wr_global_need_more_data') + '</span>';
         return;
       }
       const globalAvg = agg.sum / agg.count;
       const todayKmTotal = runKmOnDate(stepsDayKey);
       if (todayKmTotal <= 0) {
-        el.innerHTML = '<span class="rhl-val-date">Δεν έχεις τρέξει ακόμα σήμερα</span>';
+        el.innerHTML = '<span class="rhl-val-date">' + t('wr_global_no_run_today') + '</span>';
         return;
       }
       const pct = Math.round((todayKmTotal / globalAvg) * 100);
       const diff = pct - 100;
       const sign = diff > 0 ? '+' : '';
       let phrase;
-      if (diff > 15) phrase = 'Πάνω από τον παγκόσμιο μέσο όρο 🔥';
-      else if (diff < -15) phrase = 'Κάτω από τον παγκόσμιο μέσο όρο';
-      else phrase = 'Στα ίδια επίπεδα με τον παγκόσμιο μέσο όρο';
-      el.innerHTML = '<span class="rhl-val-num">' + sign + diff.toLocaleString('el-GR') + '%</span>' +
+      if (diff > 15) phrase = t('wr_above_global');
+      else if (diff < -15) phrase = t('wr_below_global');
+      else phrase = t('wr_equal_global');
+      el.innerHTML = '<span class="rhl-val-num">' + sign + diff.toLocaleString(wrLocale()) + '%</span>' +
                       '<span class="rhl-val-date">' + phrase + '</span>';
     } catch (e) {
       console.error('Σφάλμα φόρτωσης παγκόσμιου μ.ο. τρεξίματος:', e);
@@ -20843,23 +21078,23 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
       const snap = await fbDb.ref('stats/global100mAvg/' + stepsDayKey).get();
       const agg = snap.val();
       if (!agg || !agg.count || agg.count < 3 || !agg.sum || agg.sum <= 0) {
-        el.innerHTML = '<span class="rhl-val-date">Θα εμφανιστεί μόλις υπάρξουν αρκετά δεδομένα από άλλους χρήστες σήμερα</span>';
+        el.innerHTML = '<span class="rhl-val-date">' + t('wr_global_need_more_data') + '</span>';
         return;
       }
       const globalAvgKmh = agg.sum / agg.count;
       const todayBestKmh = run100mHistory[stepsDayKey] || 0;
       if (todayBestKmh <= 0) {
-        el.innerHTML = '<span class="rhl-val-date">Δεν έχεις καλύψει ακόμα 100μ συνεχόμενα σήμερα</span>';
+        el.innerHTML = '<span class="rhl-val-date">' + t('wr_no_100m_today') + '</span>';
         return;
       }
       const pct = Math.round((todayBestKmh / globalAvgKmh) * 100);
       const diff = pct - 100;
       const sign = diff > 0 ? '+' : '';
       let phrase;
-      if (diff > 15) phrase = 'Πάνω από τον παγκόσμιο μέσο όρο 🔥';
-      else if (diff < -15) phrase = 'Κάτω από τον παγκόσμιο μέσο όρο';
-      else phrase = 'Στα ίδια επίπεδα με τον παγκόσμιο μέσο όρο';
-      el.innerHTML = '<span class="rhl-val-num">' + sign + diff.toLocaleString('el-GR') + '%</span>' +
+      if (diff > 15) phrase = t('wr_above_global');
+      else if (diff < -15) phrase = t('wr_below_global');
+      else phrase = t('wr_equal_global');
+      el.innerHTML = '<span class="rhl-val-num">' + sign + diff.toLocaleString(wrLocale()) + '%</span>' +
                       '<span class="rhl-val-date">' + phrase + '</span>';
     } catch (e) {
       console.error('Σφάλμα φόρτωσης παγκόσμιου μ.ο. ρεκόρ 100μ:', e);
@@ -20878,18 +21113,18 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         // ΔΙΟΡΘΩΣΗ (ζητήθηκε ρητά): το μήνυμα-κενό ήταν πολύ μακρύ και, με το προεπιλεγμένο white-space:nowrap
         // του .rhl-val-date, "ξεχείλιζε" έξω από το πλαίσιο του tile -> εδώ, μόνο για αυτό το στοιχείο,
         // επιτρέπουμε στο κείμενο να "σπάει" κανονικά σε πολλές γραμμές ώστε να χωράει πάντα μέσα στο πλαίσιο.
-        recordEl.innerHTML = '<span class="rhl-val-date" style="white-space:normal; text-align:left; display:block;">Θα εμφανιστεί μόλις καλύψεις 100μ συνεχόμενα σε ένα τρέξιμο</span>';
+        recordEl.innerHTML = '<span class="rhl-val-date" style="white-space:normal; text-align:left; display:block;">' + t('wr_100m_empty') + '</span>';
       } else {
         let bestDate = entries[0];
         entries.forEach(k => { if (run100mHistory[k] > run100mHistory[bestDate]) bestDate = k; });
         const bestKmh = run100mHistory[bestDate];
         const timeSec = 360 / bestKmh;
         const d = new Date(bestDate + 'T00:00:00');
-        const dateLabel = d.toLocaleDateString('el-GR', { day: 'numeric', month: 'short' });
+        const dateLabel = d.toLocaleDateString(wrLocale(), { day: 'numeric', month: 'short' });
         // ΔΙΟΡΘΩΣΗ: ίδιος λόγος όπως παραπάνω -> επιτρέπουμε wrap στη 2η γραμμή (ημερομηνία + ταχύτητα) ώστε
         // να μη βγαίνει ποτέ έξω από το πλαίσιο του tile, ό,τι πλάτος οθόνης κι αν έχει ο χρήστης.
-        recordEl.innerHTML = '<span class="rhl-val-num">' + timeSec.toLocaleString('el-GR', { maximumFractionDigits: 1 }) + ' δευτ.</span>' +
-                              '<span class="rhl-val-date" style="white-space:normal; text-align:left; display:block;">' + dateLabel + ' · ' + bestKmh.toLocaleString('el-GR') + ' χλμ/ώ</span>';
+        recordEl.innerHTML = '<span class="rhl-val-num">' + timeSec.toLocaleString(wrLocale(), { maximumFractionDigits: 1 }) + ' ' + t('wr_sec_abbr') + '</span>' +
+                              '<span class="rhl-val-date" style="white-space:normal; text-align:left; display:block;">' + dateLabel + ' · ' + bestKmh.toLocaleString(wrLocale()) + ' ' + t('wr_kmh_abbr') + '</span>';
       }
     }
     if (vsAvgEl) {
@@ -20902,7 +21137,7 @@ const ASSET_TG_RUN_VIDEO = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2
         const pct = Math.round((todayBest / avg) * 100);
         const diff = pct - 100;
         const sign = diff > 0 ? '+' : '';
-        vsAvgEl.textContent = sign + diff.toLocaleString('el-GR') + '%';
+        vsAvgEl.textContent = sign + diff.toLocaleString(wrLocale()) + '%';
       }
     }
     renderRun100mGlobalCompare();
