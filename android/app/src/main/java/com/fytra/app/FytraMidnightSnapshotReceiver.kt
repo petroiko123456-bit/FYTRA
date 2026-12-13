@@ -138,6 +138,17 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
     // αποθήκευση, ξαναπρογραμματίζει πρώτα το επόμενο alarm ώστε η αλυσίδα να μη σπάει ποτέ.
     private fun takeHourlySample(context: Context) {
         FytraStepCounterPlugin.scheduleHourlySampleAlarm(context)
+        // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (12/12 — βλ. πλήρες σχόλιο στο readFreshCachedRawCounter στο
+        // FytraStepCounterPlugin.kt): δοκιμάζουμε ΠΡΩΤΑ την ήδη γνωστή, έγκυρη τιμή από τον μόνιμο
+        // listener -- εξίσου ακριβής με φρέσκια ανάγνωση αισθητήρα, αλλά ΧΩΡΙΣ κανένα ρίσκο timeout.
+        // Μόνο αν δεν υπάρχει (π.χ. πρώτη εκκίνηση ever, ή μόλις μετά από reboot) πέφτουμε στο ΠΑΛΙΟ,
+        // ανέπαφο μονοπάτι listener+timeout παρακάτω.
+        val cachedNow = FytraStepCounterPlugin.readFreshCachedRawCounter(context)
+        if (cachedNow != null) {
+            FytraStepCounterPlugin.appendHourlySample(context, System.currentTimeMillis(), cachedNow.first)
+            Log.d(TAG, "takeHourlySample: χρησιμοποιήθηκε ήδη γνωστή τιμή (χωρίς αναμονή αισθητήρα) raw=" + cachedNow.first)
+            return
+        }
         val pendingResult = goAsync()
         val wakeLock = acquireShortWakeLock(context, "HourlySample")
         try {
@@ -284,6 +295,27 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
         // μηχανισμό για όλες τις επόμενες μέρες.
         FytraStepCounterPlugin.scheduleMidnightSnapshotAlarm(context)
 
+        // "Χθες" σε σχέση με ΤΩΡΑ (τη στιγμή που πυροδοτήθηκε το alarm, λίγο μετά τα μεσάνυχτα) —
+        // δηλαδή η ημέρα που μόλις έληξε.
+        val yesterdayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(
+            Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }.time
+        )
+        // ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG (12/12 — βλ. πλήρες σχόλιο στο readFreshCachedRawCounter στο
+        // FytraStepCounterPlugin.kt): ίδιο τέχνασμα με το takeHourlySample παραπάνω -- δοκιμάζουμε
+        // ΠΡΩΤΑ την ήδη γνωστή, έγκυρη τιμή πριν περιμένουμε ένα γνήσιο νέο sensor event. Αυτό ήταν
+        // η ΚΥΡΙΑ αιτία που το μεσονύκτιο στιγμιότυπο ΔΕΝ αποθηκευόταν σχεδόν ΠΟΤΕ σε αυτή τη συσκευή
+        // (TIMEOUT -- κανείς δεν περπατούσε ΑΚΡΙΒΩΣ τα μεσάνυχτα), αφήνοντας το JS χωρίς αξιόπιστο
+        // σημείο αναφοράς για να μοιράσει σωστά τα βήματα στις σωστές μέρες.
+        val cachedNow = FytraStepCounterPlugin.readFreshCachedRawCounter(context)
+        if (cachedNow != null) {
+            val prefs = context.getSharedPreferences(FytraStepCounterPlugin.DAILY_SNAPSHOT_PREFS_NAME, Context.MODE_PRIVATE)
+            prefs.edit().putFloat(FytraStepCounterPlugin.DAILY_SNAPSHOT_KEY_PREFIX + yesterdayKey, cachedNow.first).apply()
+            Log.d(TAG, "takeSnapshotAndReschedule: αποθηκεύτηκε στιγμιότυπο $yesterdayKey = " + cachedNow.first + " (ήδη γνωστή τιμή, χωρίς αναμονή αισθητήρα)")
+            FytraStepCounterPlugin.appendSnapshotDiag(context, "στιγμιότυπο $yesterdayKey = " + cachedNow.first + " ΑΠΟΘΗΚΕΥΤΗΚΕ (cached, χωρίς αναμονή)")
+            FytraStepCounterPlugin.appendHourlySample(context, System.currentTimeMillis(), cachedNow.first)
+            return
+        }
+
         val pendingResult = goAsync()
         val wakeLock = acquireShortWakeLock(context, "MidnightSnapshot")
         try {
@@ -295,11 +327,6 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
                 pendingResult.finish()
                 return
             }
-            // "Χθες" σε σχέση με ΤΩΡΑ (τη στιγμή που πυροδοτήθηκε το alarm, λίγο μετά τα μεσάνυχτα) —
-            // δηλαδή η ημέρα που μόλις έληξε.
-            val yesterdayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(
-                Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }.time
-            )
             val resolved = AtomicBoolean(false)
             val timeoutHandler = Handler(Looper.getMainLooper())
             val retryRunnables = mutableListOf<Runnable>()

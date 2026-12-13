@@ -204,6 +204,56 @@ class FytraStepCounterPlugin : Plugin(), SensorEventListener {
             } catch (e: Exception) { /* μη κρίσιμο */ }
         }
 
+        // ΝΕΟ (ΔΙΟΡΘΩΣΗ ΚΡΙΣΙΜΟΥ BUG, 12/12 — "περπάτησα πολύ, καταγράφηκαν 0 βήματα"): τα πραγματικά logs
+        // έδειξαν ότι το ωριαίο/μεσονύκτιο στιγμιότυπο (takeHourlySample/takeSnapshotAndReschedule στο
+        // FytraMidnightSnapshotReceiver.kt) ΑΠΟΤΥΓΧΑΝΕ ΣΥΣΤΗΜΑΤΙΚΑ με TIMEOUT σε αυτή τη συσκευή — ο
+        // TYPE_STEP_COUNTER αισθητήρας απλά δεν στέλνει ΤΙΠΟΤΑ αν δεν γίνει ΑΚΡΙΒΩΣ εκείνη τη στιγμή
+        // κάποιο νέο βήμα (π.χ. τα μεσάνυχτα, ενώ ο χρήστης κοιμάται — δεν περπατάει κανείς ποτέ ΑΚΡΙΒΩΣ
+        // 00:01). Αποτέλεσμα: ΚΑΝΕΝΑ στιγμιότυπο ποτέ αποθηκευμένο (getDailyStepSnapshots άδειο), οπότε
+        // το JS δεν είχε ΤΙΠΟΤΑ αξιόπιστο να μοιράσει τα βήματα σωστά στις μέρες μετά από επανεκκίνηση.
+        // ΛΥΣΗ: ο ΗΔΗ υπάρχων, μόνιμος listener στο start() (βλ. onSensorChanged/TYPE_STEP_COUNTER
+        // παραπάνω) ενημερώνει ΣΥΝΕΧΩΣ το KEY_LAST_RAW_STEP_COUNTER σε ΚΑΘΕ πραγματικό βήμα, όσο ζει η
+        // εφαρμογή/το foreground service — ΑΚΟΜΑ ΚΙ ΜΕ ΚΛΕΙΣΤΗ ΟΘΟΝΗ. Επειδή ο μετρητής είναι ΜΟΝΟΤΟΝΙΚΑ
+        // αύξων μέσα στο ΙΔΙΟ boot session και αλλάζει ΜΟΝΟ σε πραγματικό βήμα, η ΗΔΗ αποθηκευμένη τιμή
+        // είναι ΕΓΓΥΗΜΕΝΑ ακριβώς η "τρέχουσα τιμή ΤΩΡΑ" όσο δεν έχει μεσολαβήσει επανεκκίνηση συσκευής
+        // από τότε — δεν χρειάζεται καθόλου νέος listener/αναμονή αισθητήρα για να τη "διαβάσουμε", απλά
+        // τη διαβάζουμε απευθείας εδώ. Αυτό εξαλείφει το σενάριο timeout. Επιστρέφει null ΜΟΝΟ αν δεν
+        // υπάρχει καμία προηγούμενη τιμή, ή αν έχει μεσολαβήσει επανεκκίνηση συσκευής μετά την
+        // αποθήκευσή της (οπότε η τιμή δεν είναι πλέον έγκυρη και ΠΡΕΠΕΙ να ζητηθεί γνήσια φρέσκια τιμή
+        // από τον αισθητήρα — ακριβώς όπως πριν, το ΥΠΑΡΧΟΝ timeout-based fallback παραμένει ανέπαφο για
+        // αυτή την περίπτωση). ΔΕΝ αγγίζει ΚΑΘΟΛΟΥ το God Mode/v1/v2 filter — μόνο διαβάζει μια τιμή που
+        // ΗΔΗ γράφεται από τον ήδη υπάρχοντα διαγνωστικό side-channel.
+        //
+        // ΔΙΟΡΘΩΣΗ/ΑΣΦΑΛΕΙΑ (ζητήθηκε έμμεσα από την ίδια παρατήρηση — "μήπως μια παλιά τιμή χρησιμοποιηθεί
+        // λάθος σαν φρέσκια"): ΔΕΝ αρκεί η τιμή να είναι απλώς "μέσα στο ίδιο boot session" -- αν η
+        // εφαρμογή/το foreground service ΔΕΝ ήταν πραγματικά ζωντανά (π.χ. η εφαρμογή ήταν ΕΝΤΕΛΩΣ κλειστή
+        // για ώρες, το Android σκότωσε το service λόγω μπαταρίας κ.λπ.), ο μόνιμος listener ΔΕΝ θα είχε
+        // καμία ευκαιρία να ενημερώσει την τιμή, οπότε αυτή θα ήταν ΨΕΥΔΩΣ "τρέχουσα" ενώ στην
+        // πραγματικότητα είναι ώρες παλιά — χειρότερο από το ΠΑΛΙΟ timeout fallback, που τουλάχιστον
+        // προσπαθούσε για μια γνήσια φρέσκια τιμή. Γι' αυτό προστίθεται ΕΠΙΠΛΕΟΝ όριο φρεσκάδας
+        // (maxAgeMs, προεπιλογή 20 λεπτά — λίγο πάνω από το διάστημα ωριαίας δειγματοληψίας των 15'):
+        // η cached τιμή χρησιμοποιείται ΜΟΝΟ αν γράφτηκε πρόσφατα, πράγμα που συμβαίνει αξιόπιστα ΜΟΝΟ
+        // όσο η εφαρμογή/το service είναι πράγματι ζωντανά. Διαφορετικά, πέφτουμε στο ΥΠΑΡΧΟΝ,
+        // ανέπαφο listener+timeout fallback -- ΚΑΜΙΑ αλλαγή συμπεριφοράς σε εκείνη την περίπτωση.
+        @JvmStatic
+        fun readFreshCachedRawCounter(context: android.content.Context, maxAgeMs: Long = 20 * 60 * 1000L): Pair<Float, Long>? {
+            return try {
+                val prefs = context.getSharedPreferences(CLOSED_APP_PREFS_NAME, android.content.Context.MODE_PRIVATE)
+                if (!prefs.contains(KEY_LAST_RAW_STEP_COUNTER)) return null
+                val cachedValue = prefs.getFloat(KEY_LAST_RAW_STEP_COUNTER, 0f)
+                val cachedTs = prefs.getLong(KEY_LAST_RAW_STEP_COUNTER_TS, 0L)
+                if (cachedTs <= 0L) return null
+                val nowMs = System.currentTimeMillis()
+                // Όριο φρεσκάδας: αν δεν ενημερώθηκε πρόσφατα, δεν την εμπιστευόμαστε (βλ. σχόλιο πάνω).
+                if (nowMs - cachedTs > maxAgeMs) return null
+                val bootTs = nowMs - android.os.SystemClock.elapsedRealtime()
+                // Μικρό περιθώριο ασφαλείας (5s) για ατέλειες συγχρονισμού ανάμεσα στα δύο ρολόγια
+                // (wall-clock vs elapsedRealtime) — όχι για να "συγχωρέσουμε" πραγματική επανεκκίνηση.
+                if (cachedTs < bootTs - 5000L) return null
+                Pair(cachedValue, cachedTs)
+            } catch (e: Exception) { null }
+        }
+
         @JvmStatic
         fun scheduleMidnightSnapshotAlarm(context: android.content.Context) {
             try {
