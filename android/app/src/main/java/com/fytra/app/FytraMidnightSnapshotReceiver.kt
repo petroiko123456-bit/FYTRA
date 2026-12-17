@@ -97,6 +97,14 @@ class FytraMidnightSnapshotReceiver : BroadcastReceiver() {
                 FytraStepCounterPlugin.scheduleMidnightSnapshotAlarm(context)
                 FytraStepCounterPlugin.scheduleHourlySampleAlarm(context)
                 FytraStepCounterPlugin.scheduleMidnightWidgetRolloverAlarm(context)
+                // ΝΕΟ (17/12, ζητήθηκε ρητά): παίρνουμε ΚΑΙ ένα πρώτο στιγμιότυπο ΑΜΕΣΩΣ εδώ, στο ίδιο
+                // το boot — καλεί την ΗΔΗ υπάρχουσα, ήδη δοκιμασμένη takeHourlySample() από κάτω (ΙΔΙΑ
+                // ακριβώς συνάρτηση/διαδρομή με το κανονικό ωριαίο alarm, καμία νέα λογική/παραλλαγή).
+                // ΣΚΟΠΟΣ: να μην μένει κανένα κενό ΧΩΡΙΣ σημείο αναφοράς μέχρι να πυροδοτηθεί το πρώτο
+                // προγραμματισμένο ωριαίο alarm μετά το reboot. ΔΕΝ αγγίζει, ΔΕΝ εισάγει και ΔΕΝ καλεί
+                // ΤΙΠΟΤΑ από το FytraStepForegroundService.kt ή το ζωντανό God Mode/v1/v2 filter μέσα
+                // στο FytraStepCounterPlugin.kt — ίδιος, απομονωμένος side-channel (Σενάριο Γ) όπως πριν.
+                takeHourlySample(context)
                 return
             }
             if (action == FytraStepCounterPlugin.ACTION_HOURLY_SAMPLE) {
