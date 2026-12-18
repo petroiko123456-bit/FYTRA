@@ -7098,11 +7098,13 @@
      "paused-feature" από το/τα αντίστοιχο/α στοιχείο/α παρακάτω στο HTML, τίποτα άλλο. */
   .award-bar-wrap.paused-feature,
   .xp-top-row.paused-feature { display: none !important; }
-  body.show-paused-features .award-bar-wrap.paused-feature { display: flex !important; opacity: 0.38; filter: grayscale(75%); }
-  body.show-paused-features .xp-top-row.paused-feature { display: flex !important; opacity: 0.42; filter: grayscale(75%); }
+  body.show-paused-features .award-bar-wrap.paused-feature { display: flex !important; }
+  body.show-paused-features .xp-top-row.paused-feature { display: flex !important; }
   .paused-feature-lock-badge {
-    font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.03em;
-    color: #6B4400; margin-top: 2px; text-transform: none; opacity: 0.9;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.03em;
+    color: #FFDDA8; margin-top: 4px; text-transform: none;
+    background: rgba(0,0,0,0.55); border: 1px solid rgba(255,180,60,0.6);
+    border-radius: 8px; padding: 2px 8px; display: inline-block;
   }
   /* ΝΕΟ (ζητήθηκε ρητά, 17/12): tab "Avatars" προσωρινά παροπλισμένο -> ίδιο ακριβώς μοτίβο
      paused-feature/show-paused-features με το Bonus/XP παραπάνω. ΚΡΥΦΟ εντελώς από τους κανονικούς
@@ -7113,8 +7115,8 @@
      κείμενο) από τα #avatarsHomeBox / #avatarsTab, τίποτα άλλο. */
   .home-box[data-tab="avatars"].paused-feature,
   .tab[data-tab="avatars"].paused-feature { display: none !important; }
-  body.show-paused-features .home-box[data-tab="avatars"].paused-feature { display: flex !important; opacity: 0.4; filter: grayscale(75%); }
-  body.show-paused-features .tab[data-tab="avatars"].paused-feature { display: block !important; opacity: 0.45; filter: grayscale(75%); }
+  body.show-paused-features .home-box[data-tab="avatars"].paused-feature { display: flex !important; }
+  body.show-paused-features .tab[data-tab="avatars"].paused-feature { display: block !important; }
 
   .award-bar-wrap.align-l { display: flex; justify-content: flex-start; }
   .award-bar-wrap.align-l .award-bar { border-radius: 0 18px 18px 0; flex-direction: row; }
@@ -7879,7 +7881,6 @@
     <div class="home-box" data-tab="sleep" data-i18n="tab_sleep">Ύπνος</div>
     <div class="home-box" data-tab="food" data-i18n="tab_food">Φαγητό</div>
     <div class="home-box" data-tab="awards" data-i18n="tab_awards">Βραβεία-Bonus</div>
-    <div class="home-box paused-feature" data-tab="avatars" id="avatarsHomeBox">🔒 Avatars</div>
     <div class="home-box" data-tab="exercise" data-i18n="tab_exercise">Γυμναστική</div>
     <!-- ΝΕΟ (3/11, ζητήθηκε ρητά): "Ημερολόγιο" + "Προσωπικές Σημειώσεις" συγχωνεύτηκαν σε ΕΝΑ tab -> το
          ξεχωριστό home-box "Προσωπικές Σημειώσεις" αφαιρέθηκε, το "Ημερολόγιο" μετονομάστηκε. -->
@@ -7899,6 +7900,12 @@
     <div class="home-box" data-tab="support" id="supportHomeBox" style="display:none;">Support</div>
     <div class="home-box" data-tab="adminstats" id="adminStatsHomeBox" style="display:none;">📊 Στατιστικά Χρηστών</div>
     <div class="home-box" data-tab="geoadmin" id="geoAdminHomeBox" style="display:none;">📍 GeoAPI</div>
+    <!-- ΔΙΟΡΘΩΣΗ (18/12, ζητήθηκε ρητά — "γιατί τα boxes μετά το 8ο αλλάζουν σχήμα/χρώμα"): το
+         avatarsHomeBox μετακινήθηκε ΕΔΩ, στο ΤΕΛΟΣ της λίστας, γιατί το CSS .home-box:nth-child(odd/even)
+         μετράει θέση στο DOM -> όταν ήταν display:none ανάμεσα σε ορατά boxes, μετατόπιζε την parity
+         όλων των επόμενων boxes. Ακριβώς το ίδιο pattern με support/adminstats/geoadmin παρακάτω.
+         ΚΑΜΙΑ αλλαγή σε λειτουργικότητα/ορατότητα, μόνο σειρά στον κώδικα. -->
+    <div class="home-box paused-feature" data-tab="avatars" id="avatarsHomeBox"><span style="font-size:26px;display:block;line-height:1;margin-bottom:4px;">🔒</span>Avatars</div>
   </div>
 
   <div class="tabs">
@@ -14264,6 +14271,18 @@
       if (tgFriendImgEl) tgFriendImgEl.setAttribute('alt', t('tg_friend_word2'));
       const tgMeImgEl = document.getElementById('tgMeAvatarImg');
       if (tgMeImgEl) tgMeImgEl.setAttribute('alt', t('tg_you_name'));
+      // ΝΕΟ (18/12, ζητήθηκε ρητά — "οι κατηγορίες φαγητού έμειναν στα ελληνικά μετά την αλλαγή γλώσσας"):
+      // το #foodCatRow (chips κατηγοριών: Όλα/Φρούτα/Λαχανικά/...) και το #foodResultsList (ονόματα
+      // τροφίμων) φτιάχνονται μία φορά με renderFoodCats()/renderFoodResults() στην αρχική φόρτωση και
+      // ΔΕΝ ανανεώνονταν αυτόματα όταν η γλώσσα άλλαζε αργότερα (π.χ. ασύγχρονα, από αποθηκευμένη
+      // προτίμηση στο Firebase profile) -> τα ξανατρέχουμε εδώ, ΜΟΝΟ αν υπάρχουν ήδη στο DOM, ώστε να
+      // ανανεωθεί η ΕΜΦΑΝΙΣΗ τους στη νέα γλώσσα. ΚΑΜΙΑ αλλαγή σε δεδομένα/λογική/φίλτρα, ίδιες ακριβώς
+      // renderFoodCats()/renderFoodResults() που ήδη υπάρχουν και καλούνται αλλού στο αρχείο.
+      if (typeof renderFoodCats === 'function' && document.getElementById('foodCatRow')) renderFoodCats();
+      if (typeof renderFoodResults === 'function' && document.getElementById('foodResultsList')) {
+        const fsiEl = document.getElementById('foodSearchInput');
+        renderFoodResults(fsiEl ? fsiEl.value : '');
+      }
     } catch (e) { /* μη κρίσιμο */ }
   }
   // ΝΕΟ (10/12, ζητήθηκε ρητά): ορίζει τη γλώσσα απευθείας (από το dropdown "Ελληνικά"/"English"),
@@ -38812,7 +38831,19 @@ EMBLEM_LIGHTBOX_SRC.foodlogmythic = 'data:image/webp;base64,UklGRq5VAQBXRUJQVlA4
     document.body.classList.toggle('show-paused-features', admin);
     if (admin) {
       document.querySelectorAll('.paused-feature').forEach(el => {
-        if (el.classList.contains('xp-top-row')) return; // εκεί η ένδειξη είναι το native tooltip (title=), όχι badge
+        if (el.classList.contains('xp-top-row')) {
+          // ΔΙΟΡΘΩΣΗ (18/12, ζητήθηκε ρητά): πριν εδώ είχαμε μόνο το native tooltip (title=), αόρατο
+          // χωρίς hover -> τώρα εισάγουμε ΚΑΙ ορατό badge, ίδιο μοτίβο με τα Bonus/XP items παρακάτω.
+          if (!el.querySelector('.paused-feature-lock-badge')) {
+            const xpBadge = document.createElement('div');
+            xpBadge.className = 'paused-feature-lock-badge';
+            xpBadge.style.marginTop = '0';
+            xpBadge.style.marginBottom = '4px';
+            xpBadge.textContent = '🔒 ' + t('award_inactive_for_users');
+            el.prepend(xpBadge);
+          }
+          return;
+        }
         const txt = el.querySelector('.award-bar-txt');
         if (txt && !txt.querySelector('.paused-feature-lock-badge')) {
           const badge = document.createElement('div');
