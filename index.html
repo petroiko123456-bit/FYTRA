@@ -18201,6 +18201,12 @@
       t.classList.add('active');
       document.getElementById('panel-' + t.dataset.tab).classList.add('active');
       document.body.className = t.dataset.tab === 'steps' ? '' : 'theme-' + t.dataset.tab;
+      // ΔΙΟΡΘΩΣΗ (18/12, ζητήθηκε ρητά — "το Avatars box/λουκέτα εξαφανίζονται μόλις αλλάξω tab"): η
+      // παραπάνω γραμμή αντικαθιστά ΟΛΟΚΛΗΡΟ το body.className ως string, που σβήνει ΚΑΙ την κλάση
+      // "show-paused-features" (προσθέτεται ξεχωριστά από applyPausedFeaturesVisibility() στο enterApp()).
+      // Την ξαναεφαρμόζουμε εδώ, ΜΟΝΟ αν υπάρχει η συνάρτηση (ασφαλές no-op πριν το login) -> ΚΑΜΙΑ άλλη
+      // αλλαγή σε λογική/δεδομένα, μόνο διατήρηση της admin ορατότητας μετά από αλλαγή tab.
+      if (typeof applyPausedFeaturesVisibility === 'function') applyPausedFeaturesVisibility();
       const taglines = { steps: 'ο προσωπικός σου βοηθός φροντίδας', run: 'τρέξε, μέτρα, ξεπέρασε τον εαυτό σου', water: 'μείνε ενυδατωμένος όλη μέρα', cig: 'λίγο λίγο, το κόβεις', exercise: 'κάθε λεπτό μετράει', cal: 'όλα όσα θες να θυμάσαι, σε ένα μέρος', friends: 'παρακολουθήστε την πρόοδο μαζί', relax: 'ήρεμος νους, ήρεμο σώμα', alc: 'μέτρο και συνείδηση', sleep: 'ξεκούραση για σώμα και μυαλό', food: 'ξέρε τι τρως, χωρίς άγχος', awards: 'η πρόοδός σου, ανταμειβόμενη', avatars: 'ο χαρακτήρας σου, ζωντανός', suggestions: 'η φωνή σου μετράει', tutorials: 'μάθε την εφαρμογή, βήμα-βήμα', support: 'μηνύματα υποστήριξης χρηστών', adminstats: 'συγκεντρωτική εικόνα όλων των χρηστών', geoadmin: 'κόστος & χρήση Geocoding API' };
       document.getElementById('tagline').textContent = taglines[t.dataset.tab];
       if (t.dataset.tab === 'sleep' && typeof sleepTotalsCloseAll === 'function') sleepTotalsCloseAll(); // ΝΕΟ: η καρτέλα "Σύνολα ύπνου" ξεκινά πάντα κλειστή κάθε φορά που μπαίνεις στο tab Ύπνος
@@ -18234,6 +18240,9 @@
   });
   document.getElementById('backToMenuBtn').addEventListener('click', () => {
     document.body.className = 'home-view';
+    // ΔΙΟΡΘΩΣΗ (18/12, ζητήθηκε ρητά): ίδιο ζήτημα με το tab click handler παραπάνω -> το
+    // body.className = 'home-view' σβήνει την κλάση "show-paused-features", την ξαναεφαρμόζουμε εδώ.
+    if (typeof applyPausedFeaturesVisibility === 'function') applyPausedFeaturesVisibility();
     // ΝΕΟ: το "Επιστροφή στο Κεντρικό Μενού" βγάζει τον χρήστη από το Together χωρίς να περάσει από το
     // click handler των .tab -> ξαναϋπολογίζουμε κι εδώ το πάνω μπάνερ ειδοποίησης ανοιχτής πρόσκλησης.
     if (typeof tgUpdateOpenInviteUI === 'function' && typeof tgHasOpenInvite !== 'undefined') tgUpdateOpenInviteUI(tgHasOpenInvite);
